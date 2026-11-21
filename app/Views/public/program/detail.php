@@ -12,10 +12,12 @@ if ($gallery === [] && !empty($program['cover_image'])) {
     $gallery[] = ['file_path' => $program['cover_image'], 'caption' => ''];
 }
 ?>
-<section class="hero-mini program-detail-hero">
+<section class="hero-mini pfp-page-hero program-detail-hero" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner program <?= e($program['title']) ?>">
+    <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
     <div class="program-detail-hero-copy">
         <h1><?= e($program['title']) ?></h1>
         <?php if (trim((string) ($program['tagline'] ?? '')) !== ''): ?><p><?= e($program['tagline']) ?></p><?php endif; ?>
+        <?php require APP_ROOT . '/app/Views/partials/public/hero-slider-indicators.php'; ?>
     </div>
 </section>
 

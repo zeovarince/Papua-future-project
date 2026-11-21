@@ -39,43 +39,44 @@
 </div>
 </div>
 <?php
-$galleryPhotos = [
-    ['order' => 1, 'src' => 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami1', 'caption' => 'Belajar bersama anak-anak', 'ratio' => 'landscape'],
-    ['order' => 2, 'src' => 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami2', 'caption' => 'Kegiatan relawan di lapangan', 'ratio' => 'portrait'],
-    ['order' => 3, 'src' => 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami3', 'caption' => 'Aksi lingkungan di lapangan', 'ratio' => 'landscape'],
-    ['order' => 4, 'src' => 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami4', 'caption' => 'Relawan bersama anak-anak', 'ratio' => 'portrait'],
-    ['order' => 5, 'src' => 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami5', 'caption' => 'Kegiatan belajar di kampung', 'ratio' => 'wide'],
-    ['order' => 6, 'src' => 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami6', 'caption' => 'Nonton bersama anak-anak', 'ratio' => 'square'],
-    ['order' => 7, 'src' => 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tenatangkami7', 'caption' => 'Kebersamaan para relawan', 'ratio' => 'landscape'],
-    ['order' => 8, 'src' => 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami8', 'caption' => 'Membaca bersama anak-anak', 'ratio' => 'portrait-short'],
-    ['order' => 9, 'src' => 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami9', 'caption' => 'Foto bersama di pesisir', 'ratio' => 'landscape'],
-];
-$galleryColumns = [
-    [$galleryPhotos[0], $galleryPhotos[3], $galleryPhotos[6]],
-    [$galleryPhotos[1], $galleryPhotos[4], $galleryPhotos[7]],
-    [$galleryPhotos[2], $galleryPhotos[5], $galleryPhotos[8]],
-];
+$galleryPhotos = is_array($galleryPhotos ?? null) ? $galleryPhotos : [];
+$galleryColumnCount = min(3, count($galleryPhotos));
+$galleryColumns = array_fill(0, $galleryColumnCount, []);
+foreach ($galleryPhotos as $index => $photo) {
+    $galleryColumns[$index % $galleryColumnCount][] = $photo;
+}
 ?>
 <!-- Sub B: Masonry Foto Grid -->
-<div class="masonry-grid">
+<?php if ($galleryPhotos !== []): ?>
+<div class="masonry-grid masonry-grid--columns-<?= $galleryColumnCount ?>">
     <?php foreach ($galleryColumns as $column): ?>
     <div class="masonry-column">
         <?php foreach ($column as $photo): ?>
-        <div class="masonry-item" data-order="<?= (int) $photo['order'] ?>" style="--gallery-order: <?= (int) $photo['order'] ?>" data-caption="<?= e($photo['caption']) ?>" data-src="<?= e($photo['src']) ?>">
-            <div class="masonry-photo-frame masonry-photo-frame--<?= e($photo['ratio']) ?>">
-                <img class="masonry-photo" src="<?= e($photo['src']) ?>" alt="<?= e($photo['caption']) ?>" loading="lazy" decoding="async" />
+        <?php
+            $imageSource = (string) ($photo['image_source'] ?? '');
+            $imageUrl = preg_match('~^https?://~i', $imageSource) === 1
+                ? $imageSource
+                : url('/uploads/' . ltrim($imageSource, '/'));
+            $imageWidth = max(1, (int) ($photo['image_width'] ?? 4));
+            $imageHeight = max(1, (int) ($photo['image_height'] ?? 3));
+            $photoCaption = (string) ($photo['caption'] ?? '');
+        ?>
+        <div class="masonry-item" data-order="<?= (int) $photo['sort_order'] ?>" style="--gallery-order: <?= (int) $photo['sort_order'] ?>" data-caption="<?= e($photoCaption) ?>" data-src="<?= e($imageUrl) ?>">
+            <div class="masonry-photo-frame" style="aspect-ratio: <?= $imageWidth ?> / <?= $imageHeight ?>">
+                <img class="masonry-photo" src="<?= e($imageUrl) ?>" alt="<?= e($photoCaption) ?>" loading="lazy" decoding="async" />
             </div>
             <div class="masonry-overlay" aria-hidden="true">
                 <div class="masonry-overlay-icon">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                 </div>
             </div>
-            <div class="masonry-caption"><?= e($photo['caption']) ?></div>
+            <div class="masonry-caption"><?= e($photoCaption) ?></div>
         </div>
         <?php endforeach; ?>
     </div>
     <?php endforeach; ?>
 </div><!-- /masonry-grid -->
+<?php endif; ?>
 <!-- LIGHTBOX -->
 <div data-inline-style="about-44" id="lightbox">
 <button aria-label="Tutup" data-inline-style="about-45" id="lb-close">

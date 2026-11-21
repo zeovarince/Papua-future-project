@@ -17,10 +17,12 @@ $categoryLabel = $categoryLabels[$post['category']] ?? 'Berita';
 $dateLabel = !empty($post['published_at']) ? date('d F Y', strtotime((string) $post['published_at'])) : '';
 $paragraphs = preg_split('/\R\s*\R/', trim((string) ($post['content'] ?? ''))) ?: [];
 ?>
-<section class="hero-mini news-detail-hero">
+<section class="hero-mini pfp-page-hero news-detail-hero" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner berita <?= e($post['title']) ?>">
+    <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
     <div class="news-detail-hero-copy">
         <h1><?= e($post['title']) ?></h1>
         <div class="news-detail-meta"><span><?= e($dateLabel) ?></span><span><?= e($post['author_name']) ?></span></div>
+        <?php require APP_ROOT . '/app/Views/partials/public/hero-slider-indicators.php'; ?>
     </div>
 </section>
 

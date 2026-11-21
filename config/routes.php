@@ -11,6 +11,7 @@ use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\ProgramController as AdminProgramController;
 use App\Controllers\Admin\PostController as AdminPostController;
 use App\Controllers\Admin\FaqController;
+use App\Controllers\Admin\GalleryController;
 use App\Controllers\Admin\MessageController;
 use App\Controllers\Admin\TeamController;
 use App\Controllers\Public\AboutController;
@@ -82,6 +83,10 @@ $router->post('/admin/berita/{id}/galeri', static fn ($request, string $id) => (
 $router->post('/admin/berita/{id}/galeri/{photo}/ubah', static fn ($request, string $id, string $photo) => (new AdminPostController())->updatePhoto($request, (int) $id, (int) $photo), [$auth, $csrf]);
 $router->post('/admin/berita/{id}/galeri/{photo}/hapus', static fn ($request, string $id, string $photo) => (new AdminPostController())->deletePhoto($request, (int) $id, (int) $photo), [$auth, $csrf]);
 $router->get('/admin/faq', static fn () => (new FaqController())->index(), [$auth]);
+$router->get('/admin/galeri', static fn () => (new GalleryController())->index(), [$auth]);
+$router->post('/admin/galeri', static fn ($request) => (new GalleryController())->store($request), [$auth, $csrf]);
+$router->post('/admin/galeri/{id}', static fn ($request, string $id) => (new GalleryController())->update($request, (int) $id), [$auth, $csrf]);
+$router->post('/admin/galeri/{id}/hapus', static fn ($request, string $id) => (new GalleryController())->destroy($request, (int) $id), [$auth, $csrf]);
 $router->get('/admin/faq/tambah', static fn () => (new FaqController())->create(), [$auth]);
 $router->post('/admin/faq', static fn ($request) => (new FaqController())->store($request), [$auth, $csrf]);
 $router->get('/admin/faq/{id}/ubah', static fn ($request, string $id) => (new FaqController())->edit((int) $id), [$auth]);

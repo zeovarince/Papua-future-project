@@ -45,6 +45,7 @@ final class Icon
             'check' => '<path d="M20 6 9 17l-5-5"/>',
             'x' => '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
             'camera' => '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+            'crop' => '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
             'chevron-right' => '<path d="m9 18 6-6-6-6"/>',
             'chevron-left' => '<path d="m15 18-6-6 6-6"/>',
             'chevron-down' => '<path d="m6 9 6 6 6-6"/>',

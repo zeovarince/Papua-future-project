@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="<?= asset('css/admin/admin-base.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/admin/admin-layout.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/admin/admin-components.css') ?>">
+    <?php if (($page ?? null) === 'gallery'): ?>
+        <link rel="stylesheet" href="<?= asset('css/admin/admin-gallery.css') ?>">
+    <?php endif; ?>
 </head>
 <body class="admin-shell" data-page="<?= e($page ?? 'admin') ?>">
     <?php require APP_ROOT . '/app/Views/partials/admin/sidebar.php'; ?>
@@ -27,5 +30,8 @@
     <?php require APP_ROOT . '/app/Views/partials/admin/toast.php'; ?>
 
     <script src="<?= asset('js/admin/admin-ui.js') ?>" defer></script>
+    <?php if (($page ?? null) === 'gallery'): ?>
+        <script src="<?= asset('js/admin/admin-gallery.js') ?>" defer></script>
+    <?php endif; ?>
 </body>
 </html>

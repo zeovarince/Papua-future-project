@@ -53,11 +53,11 @@ $isLocked = ($isEdit && (int) ($batch['member_count'] ?? 0) > 0);
 
                 <div class="form-group" style="margin-bottom: 0;">
                     <label class="form-label" for="batchRegistrationUrlField">Link Pendaftaran</label>
-                    <input type="url" id="batchRegistrationUrlField" name="google_form_url" maxlength="500" value="<?= e($values['google_form_url'] ?? '') ?>" class="form-control" placeholder="https://...">
+                    <input type="text" inputmode="url" autocomplete="url" id="batchRegistrationUrlField" name="google_form_url" maxlength="500" value="<?= e($values['google_form_url'] ?? '') ?>" class="form-control" placeholder="Tempel link pendaftaran di sini">
                     <?php if (isset($errors['google_form_url'])): ?>
                         <small class="field-error"><?= e($errors['google_form_url']) ?></small>
                     <?php endif; ?>
-                    <small class="field-hint">Masukkan link dari layanan formulir apa pun. Gunakan alamat http:// atau https://. Tombol buka pendaftaran aktif setelah link disimpan.</small>
+                    <small class="field-hint">Tempel link pendaftaran dari layanan apa pun. Jika tidak diawali http:// atau https://, sistem otomatis menambahkan https://.</small>
                 </div>
             </div>
         </div>

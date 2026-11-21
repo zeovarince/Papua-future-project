@@ -1,4 +1,5 @@
-<section class="hero-bg h-[95vh] relative flex flex-col justify-center items-center text-center px-4 pt-20">
+<section class="hero-bg pfp-page-hero h-[95vh] relative flex flex-col justify-center items-center text-center px-4 pt-20" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Tentang Kami">
+<?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
 <div class="max-w-4xl relative z-10">
 <p class="text-white/70 font-semibold text-sm tracking-widest uppercase mb-4">
         Papua Future Project
@@ -9,6 +10,7 @@
 <p data-inline-style="about-13">
         Bersama kami, setiap anak Papua punya hak dan kesempatan untuk meraih masa depan yang lebih baik.
       </p>
+<?php require APP_ROOT . '/app/Views/partials/public/hero-slider-indicators.php'; ?>
 </div>
 <div class="wave-divider">
 <svg data-name="Layer 1" preserveaspectratio="none" viewbox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">

@@ -32,6 +32,7 @@ File di `database/migrations/` adalah riwayat internal untuk `bin/migrate.php`. 
 | `0012_expand_application_questions.sql` | Melengkapi skema pertanyaan formulir lokal versi lama (arsip saja) | Arsip |
 | `0015_add_google_form_url.sql` | URL Google Form per jenis versi lama; dipertahankan untuk migrasi data | Arsip |
 | `0016_google_forms_per_batch.sql` | Menyimpan URL dan status buka/tutup per batch; URL lama dipindahkan ke batch terbaru per jenis | Batch |
+| `0017_create_about_gallery_photos.sql` | Marker skema; DDL dan seed awal galeri dijalankan dari satu file `database/pfp.sql`, tanpa file migrasi terpisah | Galeri Tentang Kami |
 
 ## 3. Tabel infrastruktur migrasi
 
@@ -93,6 +94,28 @@ CREATE TABLE about_content (
 ```
 
 `story` berisi sejarah dan latar belakang (paragraf dipisah baris kosong). `vision` berisi satu pernyataan visi. `mission` berisi satu butir misi per baris.
+
+### Galeri dokumentasi Tentang Kami
+
+DDL dan seed foto awal berada di `database/pfp.sql` agar database tetap dikelola dari satu file SQL. Tabel ini menyimpan URL CDN atau jalur file unggahan, caption, ukuran gambar, urutan, dan status tampil.
+
+```sql
+CREATE TABLE about_gallery_photos (
+  id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  image_source VARCHAR(500) NOT NULL,
+  caption      VARCHAR(160) NOT NULL DEFAULT '',
+  image_width  SMALLINT UNSIGNED NOT NULL DEFAULT 4,
+  image_height SMALLINT UNSIGNED NOT NULL DEFAULT 3,
+  sort_order   INT NOT NULL DEFAULT 0,
+  is_published TINYINT(1) NOT NULL DEFAULT 1,
+  created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_about_gallery_public_order (is_published, sort_order, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+`database/pfp.sql` memasukkan sembilan foto yang sebelumnya tampil satu kali. Impor ulang tidak mengembalikan foto yang sudah dihapus Admin.
 
 ### 0004_create_batches_and_team_members.sql
 
@@ -439,6 +462,7 @@ Beberapa aturan tidak bisa dijaga MySQL sendiri, jadi dijaga di Validator, Model
 | --- | --- | --- |
 | Berkas formulir website lama | Jika masih ada di `STORAGE_DIR/applications/`, tetap privat dan tidak disajikan oleh halaman admin aktif. Jangan hapus saat deploy tanpa keputusan retensi data. |
 | Foto galeri program dan berita, gambar sampul | `public/uploads/programs/{program_id}/` dan `public/uploads/posts/{post_id}/` | Publik. |
+| Foto baru galeri Tentang Kami | `public/uploads/about/1/` | Publik; dioptimalkan menjadi WebP dengan sisi terpanjang maksimal 1.600 px. |
 | Foto Tim Penggerak, intern, relawan | `public/uploads/team/` | Publik. |
 
 Nama file di semua jalur dibuat sistem (acak). Nama file asli dari pengguna tidak dipakai. Eksekusi PHP di `public/uploads/` diblokir (lihat [ARCHITECTURE.md](ARCHITECTURE.md)).
@@ -450,10 +474,10 @@ Akun admin awal dibuat secara eksplisit lewat `php bin/create-admin.php <email> 
 | Seed konten yang direncanakan | Isi |
 | --- | --- |
 | `admin.php` | Satu akun admin dari `SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD`, disimpan dengan `password_hash()`. |
-| `about.php` | Satu baris `about_content`: cerita dari halaman Tentang Kami, visi, dan empat butir misi. |
+| `about.php` | Satu baris `about_content` dan sembilan foto galeri awal Tentang Kami dengan caption. |
 | `team.php` | Empat anggota `CORE`: Bhrisco Jordy Dudi Padatu (Founder dan Ketua, `is_founder = 1`, `long_bio` dari profil di Beranda), Koordinator Program, Koordinator Relawan, Koordinator Kesehatan. |
 | `programs.php` | Lima program dari halaman Program beserta isi tiap halaman detailnya. Tiga program ditandai unggulan: Bimbingan Belajar dan Literasi, Kesehatan dan Imunisasi, Pemberdayaan Pemuda Lokal. |
 | `posts.php` | Enam berita dari halaman Berita, tiga berita Penghargaan (SATU Indonesia Awards 2022, Mitra NGO Potensial UNICEF, Kolaborasi Kemenkes RI), dan dua Liputan Media tambahan (Young On Top 2024, IndoRelawan 2023) dengan tautan sumbernya. |
 | `faqs.php` | Delapan FAQ dari halaman Kontak. |
 
-Migrasi 0009 menambahkan lima data awal program. Migrasi 0010 menambahkan berita, penghargaan, liputan media, dan delapan FAQ dari konten awal situs. Baris seed ini dapat dikelola atau dihapus melalui panel admin. Batch, pendaftar, pesan kontak, dan foto dokumentasi dibuat melalui fitur aplikasi.
+Migrasi 0009 menambahkan lima data awal program. Migrasi 0010 menambahkan berita, penghargaan, liputan media, dan delapan FAQ dari konten awal situs. Baris seed ini dapat dikelola atau dihapus melalui panel admin. Perubahan galeri Tentang Kami ditambahkan ke satu file `database/pfp.sql`; seed sembilan foto awal hanya dijalankan satu kali. Batch, pendaftar, pesan kontak, dan foto dokumentasi program/berita dibuat melalui fitur aplikasi.

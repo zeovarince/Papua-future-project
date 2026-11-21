@@ -422,6 +422,7 @@ html { scroll-behavior: smooth; }
     .join-eyebrow { margin:0 0 12px; color:#52636d; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
     .join-path-section { background:#fff; }
     .join-path-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:32px; }
+    .join-path-grid.is-single { grid-template-columns:minmax(0, 675px); justify-content:center; }
     .join-path-card { display:flex; flex-direction:column; justify-content:space-between; min-height:310px; padding:28px; border:1px solid #d9dfe2; border-radius:4px; background:#fff; }
     .join-path-kicker { margin:0 0 14px; color:#62727b; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
     .join-path-card h3 { margin:0 0 12px; color:#202a30; font-size:25px; font-weight:700; }
@@ -462,6 +463,7 @@ html { scroll-behavior: smooth; }
       .join-page-intro, .join-form-intro { padding:100px 0 54px; }
       .join-page-intro h1, .join-form-intro h1 { font-size:clamp(34px,10vw,48px); }
       .join-path-grid { grid-template-columns:1fr; gap:14px; }
+      .join-path-grid.is-single { grid-template-columns:1fr; }
       .join-path-card { min-height:0; padding:22px; }
       .application-form { padding:18px; }
     }
@@ -500,6 +502,7 @@ html { scroll-behavior: smooth; }
       .join-hero h1 { font-size:clamp(36px,10vw,50px); }
       .benefit-grid { grid-template-columns:1fr; }
       .join-path-grid { grid-template-columns:1fr; gap:18px; }
+      .join-path-grid.is-single { grid-template-columns:1fr; }
       .join-path-card { min-height:0; padding:24px; }
       .join-section-heading { margin-bottom:34px; }
     }
@@ -632,6 +635,27 @@ html { scroll-behavior: smooth; }
 
 .join-batch-row .join-path-status {
     margin: 5px 0 0;
+}
+
+/* Current open registration options use the PFP light blue accent. */
+body[data-page="join"] .join-path-card { border-color: rgba(56, 182, 255, .55); }
+body[data-page="join"] .join-path-card:hover { border-color: #38b6ff; }
+body[data-page="join"] .join-path-button,
+body[data-page="join"] .join-path-button:hover { border-color: #38b6ff; background: #38b6ff; color: #fff; }
+body[data-page="join"] .join-path-button:focus-visible { outline-color: rgba(56, 182, 255, .45); }
+body[data-page="join"] .timeline-wrap::before { background: #38b6ff; }
+body[data-page="join"] .pfp-tag { color: #38b6ff; }
+body[data-page="join"] .tl-badge.step-1,
+body[data-page="join"] .tl-badge.step-2,
+body[data-page="join"] .tl-badge.step-3 { background: rgba(56, 182, 255, .14); color: #168bcf; }
+body[data-page="join"] .pfp-divider { background: #38b6ff; }
+
+.join-no-open-batches {
+    margin: 0;
+    padding: 24px;
+    border: 1px solid rgba(56, 182, 255, .45);
+    color: #53616b;
+    text-align: center;
 }
 
 @media (max-width: 480px) {

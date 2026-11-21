@@ -79,7 +79,14 @@ final class BatchController
             Batch::save($values['batch_type'], $values['name'], $id, $values['google_form_url']);
             Flash::set('success', 'Batch berhasil disimpan.');
             return Response::redirect('/admin/batch');
-        } catch (PDOException) {
+        } catch (PDOException $exception) {
+            // Only report the duplicate-name case as a validation error. Other
+            // database failures (for example, an outdated schema) must reach
+            // the normal error handler instead of being mislabeled.
+            if ((int) ($exception->errorInfo[1] ?? 0) !== 1062) {
+                throw $exception;
+            }
+
             Flash::set('errors', ['name' => 'Nama batch tersebut sudah digunakan untuk jenis ini.']);
             Flash::set('old', $values);
             Flash::set('error', 'Batch gagal disimpan.');

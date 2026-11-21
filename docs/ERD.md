@@ -102,6 +102,15 @@ erDiagram
     text vision
     text mission
   }
+  about_gallery_photos {
+    int id PK
+    varchar image_source "URL CDN atau jalur unggahan"
+    varchar caption
+    smallint image_width
+    smallint image_height
+    int sort_order
+    tinyint is_published
+  }
   faqs {
     int id PK
     varchar question
@@ -139,7 +148,7 @@ applications  1 ----< 0..N  application_answers (application_answers.application
 application_questions 0..1 ----< 0..N application_answers (application_answers.question_id)
 
 Tabel berdiri sendiri (tanpa relasi):
-  admin_users, about_content, faqs, contact_messages, rate_limits,
+  admin_users, about_content, about_gallery_photos, faqs, contact_messages, rate_limits,
   application_form_settings (arsip)
 ```
 
@@ -161,6 +170,7 @@ Tabel berdiri sendiri (tanpa relasi):
 | `admin_users` | Akun admin. | Login admin. |
 | `rate_limits` | Pencatat percobaan untuk pembatasan laju. | Login dan form kontak. |
 | `about_content` | Satu baris berisi cerita, visi, dan misi. | Tentang Kami. |
+| `about_gallery_photos` | Foto dokumentasi Tentang Kami beserta caption, rasio asli, urutan, dan status tampil. Dapat memakai URL CDN atau file WebP hasil unggahan Admin. | Kolase di Tentang Kami; Admin Galeri. |
 | `team_members` | Tim Penggerak, intern, dan relawan. Founder ditandai `is_founder`; `photo_path` dan `home_photo_path` dapat memakai foto berbeda. | Tentang Kami dan profil founder di Beranda. |
 | `batches` | Batch Internship atau Relawan, URL formulir eksternal (disimpan pada kolom kompatibilitas `google_form_url`), dan status buka/tutup. | Tentang Kami, Bergabung, admin Batch. |
 | `programs` | Program beserta semua isian halaman detail. | Beranda, Program, detail program. |
@@ -185,4 +195,5 @@ Tabel pendukung `schema_migrations` dibuat oleh `bin/migrate.php` dan tidak term
 5. **Daftar sederhana disimpan sebagai teks per baris** (`activities`, `partners` di `programs`, dan `mission` di `about_content`). Pasangan label dan nilai di Informasi Program disimpan sebagai JSON (`info_rows`).
 6. **`applications.file_token`** adalah nama folder file pendaftar yang acak, jadi jalur file tidak bisa ditebak dari `id`.
 7. **Tombol Daftar publik memerlukan dua kondisi:** URL pendaftaran web pada batch harus valid dan tersedia, serta `batches.is_open = 1`.
-8. **Aturan yang tidak bisa dijaga MySQL** (kecocokan `member_group` dengan `batch_type`, hanya satu founder, dan kesesuaian pertanyaan dengan jenis batch) dijaga di Validator dan Model. Lihat [SCHEMA.md](SCHEMA.md) bagian 5.
+8. **Galeri Tentang Kami tidak memiliki foreign key.** Foto dan caption diatur terpisah melalui panel Admin; rasio disimpan agar campuran portrait dan landscape tetap tampil proporsional.
+9. **Aturan yang tidak bisa dijaga MySQL** (kecocokan `member_group` dengan `batch_type`, hanya satu founder, dan kesesuaian pertanyaan dengan jenis batch) dijaga di Validator dan Model. Lihat [SCHEMA.md](SCHEMA.md) bagian 7.

@@ -18,11 +18,13 @@ $dateLabel = static fn (array $post): string => !empty($post['published_at'])
     ? date('d M Y', strtotime((string) $post['published_at']))
     : '';
 ?>
-<section class="hero-bg news-archive-hero-section h-[95vh] relative flex items-center justify-center text-center px-4 pt-20">
+<section class="hero-bg pfp-page-hero news-archive-hero-section h-[95vh] relative flex items-center justify-center text-center px-4 pt-20" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Berita dan Aktivitas">
+    <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
     <div class="max-w-3xl relative z-10 news-archive-hero">
         <p>Papua Future Project</p>
         <h1>Berita &amp; Aktivitas</h1>
         <p>Cerita terbaru dari lapangan, liputan media, dan pencapaian yang kami raih bersama.</p>
+        <?php require APP_ROOT . '/app/Views/partials/public/hero-slider-indicators.php'; ?>
     </div>
     <div class="wave-divider" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg"><path class="shape-fill" d="M321.39 56.44c58-10.79 114.16-30.13 172-41.86 82.39-16.72 168.19-17.73 250.45-.39C823.78 31 906.67 72 985.66 92.83c70.05 18.48 146.53 26.09 214.34 3V120H0V95.8C59.71 118.08 130.83 123.1 192.27 110.15 237.49 100.35 280.9 82.6 321.39 56.44Z"/></svg></div>
 </section>

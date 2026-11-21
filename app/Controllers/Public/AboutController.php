@@ -8,6 +8,7 @@ use App\Core\Response;
 use App\Core\View;
 use App\Models\AboutContent;
 use App\Models\Batch;
+use App\Models\GalleryPhoto;
 use App\Models\TeamMember;
 
 final class AboutController
@@ -20,6 +21,7 @@ final class AboutController
             'stylesheet' => 'css/pages/about.css',
             'script' => 'js/pages/about.js',
             'about' => AboutContent::current(),
+            'galleryPhotos' => GalleryPhoto::publicList(),
             'coreMembers' => TeamMember::allByGroup('CORE'),
             'internBatches' => Batch::publicByType('INTERN'),
             'internMembers' => TeamMember::allByGroup('INTERN'),

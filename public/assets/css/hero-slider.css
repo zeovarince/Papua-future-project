@@ -1,0 +1,99 @@
+.pfp-page-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #152d35 !important;
+}
+
+.pfp-page-hero::before {
+  content: none !important;
+}
+
+.pfp-page-hero > .pfp-page-hero-slides,
+.pfp-page-hero > .pfp-page-hero-shade {
+  position: absolute !important;
+  inset: 0;
+}
+
+.pfp-page-hero > .pfp-page-hero-slides {
+  z-index: 0 !important;
+  overflow: hidden;
+}
+
+.pfp-page-hero-slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.1s ease-in-out, transform 1.1s ease-in-out;
+}
+
+.pfp-page-hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1.055);
+}
+
+.pfp-page-hero > .pfp-page-hero-shade {
+  z-index: 1 !important;
+  background: rgba(7, 20, 27, .56);
+  pointer-events: none;
+}
+
+.pfp-page-hero > :not(.pfp-page-hero-slides):not(.pfp-page-hero-shade):not(.pfp-page-hero-indicators):not(.wave-divider) {
+  position: relative;
+  z-index: 2;
+}
+
+.pfp-page-hero > .wave-divider {
+  z-index: 4 !important;
+}
+
+.pfp-page-hero-indicators {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 38px;
+}
+
+.pfp-page-hero-indicators button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .45);
+  cursor: pointer;
+  transition: width .25s ease, background .25s ease;
+}
+
+.pfp-page-hero-indicators button.is-active {
+  width: 28px;
+  border-radius: 5px;
+  background: #f1d98b;
+}
+
+.pfp-page-hero-indicators button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767.98px) {
+  .pfp-page-hero-slide { object-position: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pfp-page-hero-slide,
+  .pfp-page-hero-indicators button {
+    transition: none;
+  }
+
+  .pfp-page-hero-slide.is-active { transform: none; }
+}

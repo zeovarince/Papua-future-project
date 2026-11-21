@@ -155,6 +155,15 @@ final class AdminMenu
                         'is_active' => $isActive($path, '/admin/berita', $currentPage, 'post'),
                     ],
                     [
+                        'id' => 'gallery',
+                        'label' => 'Galeri Tentang Kami',
+                        'route' => '/admin/galeri',
+                        'description' => 'Foto dokumentasi dan caption di halaman Tentang Kami.',
+                        'icon' => 'camera',
+                        'badge' => 0,
+                        'is_active' => $isActive($path, '/admin/galeri', $currentPage, 'gallery'),
+                    ],
+                    [
                         'id' => 'faq',
                         'label' => 'FAQ',
                         'route' => '/admin/faq',

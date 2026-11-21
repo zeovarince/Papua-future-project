@@ -9,11 +9,13 @@ $programStats = [
     ['value' => '2020', 'label' => 'Mulai bergerak', 'sub' => 'Every Child Matters'],
 ];
 ?>
-<section class="hero-bg program-archive-hero-section h-[95vh] relative flex flex-col justify-center items-center text-center px-4 pt-20">
+<section class="hero-bg pfp-page-hero program-archive-hero-section h-[95vh] relative flex flex-col justify-center items-center text-center px-4 pt-20" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Program Kami">
+    <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
     <div class="max-w-3xl relative z-10 program-archive-hero">
         <p>Papua Future Project</p>
         <h1>Program Kami</h1>
         <p><?= count($programs) ?> program yang lahir dari kebutuhan nyata anak-anak dan komunitas di Papua Barat.</p>
+        <?php require APP_ROOT . '/app/Views/partials/public/hero-slider-indicators.php'; ?>
     </div>
     <div class="wave-divider" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg"><path class="shape-fill" d="M321.39 56.44c58-10.79 114.16-30.13 172-41.86 82.39-16.72 168.19-17.73 250.45-.39C823.78 31 906.67 72 985.66 92.83c70.05 18.48 146.53 26.09 214.34 3V120H0V95.8C59.71 118.08 130.83 123.1 192.27 110.15 237.49 100.35 280.9 82.6 321.39 56.44Z"/></svg></div>
 </section>

@@ -58,6 +58,20 @@ CREATE TABLE IF NOT EXISTS about_content (
   CONSTRAINT chk_about_content_single CHECK (id = 1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS about_gallery_photos (
+  id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  image_source VARCHAR(500) NOT NULL,
+  caption      VARCHAR(160) NOT NULL DEFAULT '',
+  image_width  SMALLINT UNSIGNED NOT NULL DEFAULT 4,
+  image_height SMALLINT UNSIGNED NOT NULL DEFAULT 3,
+  sort_order   INT NOT NULL DEFAULT 0,
+  is_published TINYINT(1) NOT NULL DEFAULT 1,
+  created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_about_gallery_public_order (is_published, sort_order, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS batches (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
   batch_type ENUM('INTERN','VOLUNTEER') NOT NULL,
@@ -437,6 +451,24 @@ INSERT IGNORE INTO about_content (id, story, vision, mission) VALUES (
   'Menyelenggarakan program bimbingan belajar gratis di kampung binaan Papua Barat\nMeningkatkan akses kesehatan dan imunisasi anak-anak Papua Barat\nMemberdayakan pemuda lokal sebagai agen perubahan di komunitas mereka\nMembangun kolaborasi lintas sektor bersama NGO, pemerintah, dan swasta'
 );
 
+-- Seed kolase Tentang Kami satu kali, sekaligus mengangkat sembilan foto yang sudah tampil di halaman lama.
+-- Impor ulang pfp.sql tidak akan membuat ulang foto yang telah dihapus Admin.
+SET @pfp_seed_about_gallery := NOT EXISTS (
+  SELECT 1 FROM schema_migrations WHERE migration = '0017_create_about_gallery_photos.sql'
+);
+
+INSERT INTO about_gallery_photos
+  (image_source, caption, image_width, image_height, sort_order, is_published)
+SELECT 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami1', 'Belajar bersama anak-anak', 1200, 900, 1, 1 FROM DUAL WHERE @pfp_seed_about_gallery = 1
+UNION ALL SELECT 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami2', 'Kegiatan relawan di lapangan', 900, 1200, 2, 1 FROM DUAL WHERE @pfp_seed_about_gallery = 1
+UNION ALL SELECT 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami3', 'Aksi lingkungan di lapangan', 1200, 900, 3, 1 FROM DUAL WHERE @pfp_seed_about_gallery = 1
+UNION ALL SELECT 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami4', 'Relawan bersama anak-anak', 900, 1200, 4, 1 FROM DUAL WHERE @pfp_seed_about_gallery = 1
+UNION ALL SELECT 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami5', 'Kegiatan belajar di kampung', 1600, 900, 5, 1 FROM DUAL WHERE @pfp_seed_about_gallery = 1
+UNION ALL SELECT 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami6', 'Nonton bersama anak-anak', 1000, 1000, 6, 1 FROM DUAL WHERE @pfp_seed_about_gallery = 1
+UNION ALL SELECT 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tenatangkami7', 'Kebersamaan para relawan', 1200, 900, 7, 1 FROM DUAL WHERE @pfp_seed_about_gallery = 1
+UNION ALL SELECT 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami8', 'Membaca bersama anak-anak', 900, 1125, 8, 1 FROM DUAL WHERE @pfp_seed_about_gallery = 1
+UNION ALL SELECT 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/tentangkami9', 'Foto bersama di pesisir', 1200, 900, 9, 1 FROM DUAL WHERE @pfp_seed_about_gallery = 1;
+
 INSERT INTO team_members
   (member_group, name, role, bio, long_bio, photo_path, is_founder, sort_order, is_published)
 SELECT 'CORE', 'Bhrisco Jordy Dudi Padatu', 'Founder & Ketua', 'Penggagas PFP sejak 2020 dari Pulau Mansinam, Papua Barat.', 'Bhrisco Jordy Dudi Padatu memulai Papua Future Project dari kepedulian terhadap akses pendidikan dan kesehatan anak-anak di Papua Barat.', 'img/team/Founder.jpg', 1, 1, 1 WHERE @pfp_is_fresh_install = 1
@@ -571,4 +603,5 @@ INSERT IGNORE INTO schema_migrations (migration) VALUES
   ('0013_seed_default_application_questions.sql'),
   ('0014_add_founder_home_photo.sql'),
   ('0015_add_google_form_url.sql'),
-  ('0016_google_forms_per_batch.sql');
+  ('0016_google_forms_per_batch.sql'),
+  ('0017_create_about_gallery_photos.sql');

@@ -14,6 +14,10 @@ final class BatchValidator
         $type = strtoupper(is_scalar($typeValue) ? trim((string) $typeValue) : '');
         $name = is_scalar($nameValue) ? trim((string) $nameValue) : '';
         $formUrl = is_scalar($formUrlValue) ? trim((string) $formUrlValue) : '';
+        // Make pasted links easier to use when the user omits the protocol.
+        if ($formUrl !== '' && !preg_match('~^https?://~i', $formUrl)) {
+            $formUrl = 'https://' . ltrim($formUrl, '/');
+        }
         $errors = [];
         if (!in_array($type, ['INTERN', 'VOLUNTEER'], true)) {
             $errors['batch_type'] = 'Pilih jenis batch yang valid.';

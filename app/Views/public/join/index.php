@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 ?>
-<section class="join-hero hero-bg relative flex flex-col items-center justify-center text-center px-4">
-    <div class="join-hero-background" aria-hidden="true"></div>
+<section class="join-hero hero-bg pfp-page-hero relative flex flex-col items-center justify-center text-center px-4" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Bergabung">
+    <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
     <div class="join-hero-copy relative z-10">
         <p class="join-hero-eyebrow">Papua Future Project</p>
         <h1>Bergabung dan bergerak bersama anak Papua.</h1>
         <p>Pilih jalur Internship atau Relawan untuk melihat formulir pendaftarannya.</p>
+        <?php require APP_ROOT . '/app/Views/partials/public/hero-slider-indicators.php'; ?>
     </div>
     <div class="wave-divider" aria-hidden="true">
         <svg preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +55,7 @@ declare(strict_types=1);
     <div class="pfp-container">
         <div class="join-section-heading">
             <span class="pfp-tag">Proses bergabung</span>
-            <h2 class="pfp-title" id="join-process-title">Dari mendaftar sampai mulai berkontribusi, ada 4 langkah.</h2>
+            <h2 class="pfp-title" id="join-process-title">Dari mendaftar sampai mulai berkontribusi, ada 3 langkah.</h2>
             <div class="pfp-divider"></div>
         </div>
 
@@ -69,10 +70,6 @@ declare(strict_types=1);
             </article>
             <article class="timeline-item">
                 <div class="tl-badge step-3" aria-hidden="true">3</div>
-                <div class="tl-content"><h3>Pembekalan sebelum berkegiatan</h3><p>Sebelum berangkat, kamu akan mengikuti sesi orientasi bersama tim dan relawan batch yang sama. Kamu akan tahu apa yang perlu dibawa, apa yang akan dihadapi, dan bagaimana menanganinya.</p><span class="tl-duration">1–2 hari</span></div>
-            </article>
-            <article class="timeline-item">
-                <div class="tl-badge step-4" aria-hidden="true">4</div>
                 <div class="tl-content"><h3>Mulai berkontribusi bersama tim</h3><p>Saatnya menjalankan peranmu bersama komunitas dan anak-anak Papua Barat sesuai program dan batch yang kamu pilih.</p></div>
             </article>
         </div>
@@ -92,8 +89,10 @@ declare(strict_types=1);
             <p class="join-form-alert" role="alert"><?= e($flashError) ?></p>
         <?php endif; ?>
 
-        <div class="join-path-grid">
-            <?php foreach ($types as $item): ?>
+        <?php $availableTypes = array_filter($types, static fn (array $item): bool => $item['batches'] !== []); ?>
+        <?php if ($availableTypes !== []): ?>
+        <div class="join-path-grid<?= count($availableTypes) === 1 ? ' is-single' : '' ?>">
+            <?php foreach ($availableTypes as $item): ?>
                 <?php
                     $description = $item['type'] === 'INTERN'
                         ? 'Belajar dan berkarya bersama tim PFP melalui penugasan sesuai bidang internship.'
@@ -122,12 +121,13 @@ declare(strict_types=1);
                                     </div>
                                 <?php endforeach; ?>
                             </div>
-                        <?php else: ?>
-                            <p class="join-path-status is-closed">Belum ada batch pendaftaran.</p>
                         <?php endif; ?>
                     </div>
                 </article>
             <?php endforeach; ?>
         </div>
+        <?php else: ?>
+            <p class="join-no-open-batches">Belum ada pendaftaran yang sedang dibuka.</p>
+        <?php endif; ?>
     </div>
 </section>

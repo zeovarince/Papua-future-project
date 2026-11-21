@@ -16,13 +16,16 @@ final class JoinController
     {
         $types = [];
         foreach (['internship' => 'INTERN', 'relawan' => 'VOLUNTEER'] as $slug => $type) {
-            $batches = Batch::publicByType($type);
-            foreach ($batches as &$batch) {
+            $batches = [];
+            $allBatches = Batch::publicByType($type);
+            foreach ($allBatches as $batch) {
                 $batchUrl = trim((string) ($batch['google_form_url'] ?? ''));
                 $batch['can_register'] = (int) ($batch['is_open'] ?? 0) === 1
                     && BatchValidator::isRegistrationUrl($batchUrl);
+                if ($batch['can_register']) {
+                    $batches[] = $batch;
+                }
             }
-            unset($batch);
 
             $types[$slug] = [
                 'type' => $type,

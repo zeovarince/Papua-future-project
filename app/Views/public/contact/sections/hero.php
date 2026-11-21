@@ -1,4 +1,5 @@
-<section class="hero-bg h-[95vh] relative flex items-center justify-center text-center pt-20">
+<section class="hero-bg pfp-page-hero h-[95vh] relative flex items-center justify-center text-center pt-20" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Hubungi Kami">
+<?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
 <div class="max-w-3xl relative z-10 px-4">
 <p data-inline-style="contact-252">
         Papua Future Project
@@ -10,6 +11,7 @@
         Ada pertanyaan, ide kolaborasi, atau ingin menjadi bagian dari pergerakan kami?
         Kami terbuka untuk diskusi.
       </p>
+<?php require APP_ROOT . '/app/Views/partials/public/hero-slider-indicators.php'; ?>
 </div>
 <div class="wave-divider">
 <svg preserveaspectratio="none" viewbox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
