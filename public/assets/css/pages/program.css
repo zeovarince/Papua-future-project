@@ -261,7 +261,7 @@ html { scroll-behavior: smooth; }
 
     .program-archive-hero > p:first-child { color:rgba(255,255,255,.78); font-size:14px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:20px; }
     .program-archive-hero h1 { color:#fff; font-size:clamp(42px,6vw,76px); font-weight:800; line-height:1.08; margin:0 0 18px; }
-    .program-archive-hero > p:last-child { max-width:720px; margin:0 auto; color:rgba(255,255,255,.86); font-size:clamp(16px,2vw,21px); line-height:1.7; }
+    .program-archive-hero > p:nth-of-type(2) { max-width:720px; margin:0 auto; color:rgba(255,255,255,.9); font-size:clamp(16px,2vw,21px); line-height:1.7; }
     .program-impact-section { padding-top:44px; padding-bottom:44px; }
     .program-impact-section .stats-grid { margin:0 auto; }
     .program-archive-intro { max-width:620px; }

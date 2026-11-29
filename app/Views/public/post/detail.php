@@ -16,8 +16,28 @@ $categoryBadge = [
 $categoryLabel = $categoryLabels[$post['category']] ?? 'Berita';
 $dateLabel = !empty($post['published_at']) ? date('d F Y', strtotime((string) $post['published_at'])) : '';
 $paragraphs = preg_split('/\R\s*\R/', trim((string) ($post['content'] ?? ''))) ?: [];
+$heroPhotos = $photos;
+if ($heroPhotos === [] && !empty($post['cover_image'])) {
+    $heroPhotos[] = ['file_path' => $post['cover_image']];
+}
+$pageHeroSlides = [];
+foreach ($heroPhotos as $photo) {
+    $path = trim((string) ($photo['file_path'] ?? ''));
+    if ($path === '') {
+        continue;
+    }
+
+    $imageUrl = url('/uploads/' . ltrim($path, '/'));
+    if (!in_array($imageUrl, $pageHeroSlides, true)) {
+        $pageHeroSlides[] = $imageUrl;
+    }
+}
+if ($pageHeroSlides === []) {
+    $pageHeroSlides[] = 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/herobanner';
+}
+$hasHeroCarousel = count($pageHeroSlides) > 1;
 ?>
-<section class="hero-mini pfp-page-hero news-detail-hero" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner berita <?= e($post['title']) ?>">
+<section class="hero-mini pfp-page-hero news-detail-hero" <?= $hasHeroCarousel ? 'data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel"' : '' ?> aria-label="Banner berita <?= e($post['title']) ?>">
     <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
     <div class="news-detail-hero-copy">
         <h1><?= e($post['title']) ?></h1>

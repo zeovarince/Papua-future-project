@@ -273,3 +273,28 @@ html { scroll-behavior: smooth; }
         padding-right: 0;
       }
     }
+
+    .contact-page-hero [data-inline-style="contact-252"] {
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, .84);
+      font-size: 13px;
+      letter-spacing: .16em;
+    }
+    .contact-page-hero [data-inline-style="contact-253"] {
+      margin: 0 auto 20px;
+      color: #fff;
+      font-size: clamp(42px, 7.5vw, 88px);
+      line-height: 1.02;
+      letter-spacing: -.035em;
+    }
+    .contact-page-hero [data-inline-style="contact-254"] {
+      max-width: 650px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, .9);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.75;
+    }
+    @media (max-width: 767.98px) {
+      .contact-page-hero [data-inline-style="contact-253"] { font-size: clamp(42px, 12vw, 62px); }
+      .contact-page-hero [data-inline-style="contact-254"] { font-size: 16px; }
+    }

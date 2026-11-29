@@ -1,8 +1,9 @@
 <?php
 declare(strict_types=1);
 
-$pageHeroSlideCount = 3;
+$pageHeroSlideCount = is_array($pageHeroSlides ?? null) ? count($pageHeroSlides) : 0;
 ?>
+<?php if ($pageHeroSlideCount > 1): ?>
 <div class="pfp-page-hero-indicators" role="group" aria-label="Pilih gambar banner">
     <?php for ($index = 0; $index < $pageHeroSlideCount; $index++): ?>
         <button
@@ -14,3 +15,4 @@ $pageHeroSlideCount = 3;
         ></button>
     <?php endfor; ?>
 </div>
+<?php endif; ?>

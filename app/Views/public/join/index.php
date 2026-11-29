@@ -3,6 +3,13 @@
 declare(strict_types=1);
 ?>
 <section class="join-hero hero-bg pfp-page-hero relative flex flex-col items-center justify-center text-center px-4" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Bergabung">
+    <?php
+    $pageHeroSlides = [
+        asset('img/join/hero-festival-relawan.jpeg'),
+        asset('img/join/hero-orientasi-relawan.jpeg'),
+        asset('img/join/hero-kunjungan-museum.jpeg'),
+    ];
+    ?>
     <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
     <div class="join-hero-copy relative z-10">
         <p class="join-hero-eyebrow">Papua Future Project</p>

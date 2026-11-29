@@ -19,6 +19,13 @@ $dateLabel = static fn (array $post): string => !empty($post['published_at'])
     : '';
 ?>
 <section class="hero-bg pfp-page-hero news-archive-hero-section h-[95vh] relative flex items-center justify-center text-center px-4 pt-20" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Berita dan Aktivitas">
+    <?php
+    $pageHeroSlides = [
+        asset('img/news/hero-together-at-reading-center.jpeg'),
+        asset('img/news/hero-school-visit.jpeg'),
+        asset('img/news/hero-community-gathering.jpeg'),
+    ];
+    ?>
     <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
     <div class="max-w-3xl relative z-10 news-archive-hero">
         <p>Papua Future Project</p>

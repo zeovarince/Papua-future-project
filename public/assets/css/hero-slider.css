@@ -5,6 +5,16 @@
   background: #152d35 !important;
 }
 
+.about-page-hero,
+.program-archive-hero-section,
+.news-archive-hero-section,
+.join-hero,
+.contact-page-hero {
+  height: auto !important;
+  min-height: clamp(640px, 100vh, 920px) !important;
+  padding: 130px 24px 138px !important;
+}
+
 .pfp-page-hero::before {
   content: none !important;
 }
@@ -87,6 +97,11 @@
 
 @media (max-width: 767.98px) {
   .pfp-page-hero-slide { object-position: center; }
+  .about-page-hero,
+  .program-archive-hero-section,
+  .news-archive-hero-section,
+  .join-hero,
+  .contact-page-hero { min-height: min(820px, 100svh) !important; padding: 118px 22px 132px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

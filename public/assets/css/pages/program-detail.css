@@ -446,7 +446,7 @@ html { scroll-behavior: smooth; }
     .sidebar-info, .sidebar-programs, .sidebar-sticky .btn-relawan { border-radius:4px; }
     .sidebar-sticky .btn-relawan, .program-detail-return .prog-link { border-radius:3px; box-shadow:none; }
     .program-detail-gallery-section .masonry-item { border-radius:3px; }
-    body[data-page="program-detail"] .nav-cta { border-radius:4px; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+    body[data-page="program-detail"] .nav-cta { border-radius:999px; box-shadow:0 4px 12px rgba(0,0,0,.15); }
     @media(max-width:767.98px) {
       body[data-page="program-detail"] .program-detail-hero { min-height:56vh; }
       .program-detail-cover { max-height:none; }

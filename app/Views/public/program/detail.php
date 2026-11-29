@@ -11,8 +11,24 @@ $gallery = $photos;
 if ($gallery === [] && !empty($program['cover_image'])) {
     $gallery[] = ['file_path' => $program['cover_image'], 'caption' => ''];
 }
+$pageHeroSlides = [];
+foreach ($gallery as $photo) {
+    $path = trim((string) ($photo['file_path'] ?? ''));
+    if ($path === '') {
+        continue;
+    }
+
+    $imageUrl = url('/uploads/' . ltrim($path, '/'));
+    if (!in_array($imageUrl, $pageHeroSlides, true)) {
+        $pageHeroSlides[] = $imageUrl;
+    }
+}
+if ($pageHeroSlides === []) {
+    $pageHeroSlides[] = 'https://res.cloudinary.com/crvzukvh/image/upload/f_auto,q_auto/herobanner';
+}
+$hasHeroCarousel = count($pageHeroSlides) > 1;
 ?>
-<section class="hero-mini pfp-page-hero program-detail-hero" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner program <?= e($program['title']) ?>">
+<section class="hero-mini pfp-page-hero program-detail-hero" <?= $hasHeroCarousel ? 'data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel"' : '' ?> aria-label="Banner program <?= e($program['title']) ?>">
     <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
     <div class="program-detail-hero-copy">
         <h1><?= e($program['title']) ?></h1>

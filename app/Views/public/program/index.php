@@ -10,6 +10,13 @@ $programStats = [
 ];
 ?>
 <section class="hero-bg pfp-page-hero program-archive-hero-section h-[95vh] relative flex flex-col justify-center items-center text-center px-4 pt-20" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Program Kami">
+    <?php
+    $pageHeroSlides = [
+        asset('img/program/hero-ocean-learning.jpeg'),
+        asset('img/program/hero-reading-together.jpeg'),
+        asset('img/program/hero-children-together.jpeg'),
+    ];
+    ?>
     <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
     <div class="max-w-3xl relative z-10 program-archive-hero">
         <p>Papua Future Project</p>

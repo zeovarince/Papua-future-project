@@ -333,7 +333,7 @@ html { scroll-behavior: smooth; }
     .news-related-section .news-card:hover { transform:none; box-shadow:none; }
     .article-share button, .article-share a { border-radius:3px; }
     .article-detail-sidebar .sidebar-news-thumb { background:#e9edef; color:#627079; }
-    body[data-page="news-detail"] .nav-cta { border-radius:4px; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+    body[data-page="news-detail"] .nav-cta { border-radius:999px; box-shadow:0 4px 12px rgba(0,0,0,.15); }
     @media(max-width:767.98px) {
       body[data-page="news-detail"] .hero-mini { min-height:56vh; }
       .article-detail-cover { max-height:none; }

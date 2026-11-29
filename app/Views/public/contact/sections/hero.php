@@ -1,4 +1,11 @@
-<section class="hero-bg pfp-page-hero h-[95vh] relative flex items-center justify-center text-center pt-20" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Hubungi Kami">
+<section class="hero-bg pfp-page-hero contact-page-hero h-[95vh] relative flex items-center justify-center text-center pt-20" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Hubungi Kami">
+<?php
+$pageHeroSlides = [
+    asset('img/contact/hero-teaching-at-community.jpeg'),
+    asset('img/contact/hero-children-smiling.jpeg'),
+    asset('img/contact/hero-papuan-storybooks.jpeg'),
+];
+?>
 <?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
 <div class="max-w-3xl relative z-10 px-4">
 <p data-inline-style="contact-252">

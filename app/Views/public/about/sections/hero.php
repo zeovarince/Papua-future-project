@@ -1,5 +1,12 @@
-<section class="hero-bg pfp-page-hero h-[95vh] relative flex flex-col justify-center items-center text-center px-4 pt-20" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Tentang Kami">
-<?php require APP_ROOT . '/app/Views/partials/public/hero-slider.php'; ?>
+<section class="hero-bg pfp-page-hero about-page-hero h-[95vh] relative flex flex-col justify-center items-center text-center px-4 pt-20" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Tentang Kami">
+<?php
+$pageHeroSlides = [
+    asset('img/about/hero-panel-muda.jpeg'),
+    asset('img/about/hero-cheer-painting.jpeg'),
+    asset('img/about/hero-astra-talks.jpeg'),
+];
+require APP_ROOT . '/app/Views/partials/public/hero-slider.php';
+?>
 <div class="max-w-4xl relative z-10">
 <p class="text-white/70 font-semibold text-sm tracking-widest uppercase mb-4">
         Papua Future Project
