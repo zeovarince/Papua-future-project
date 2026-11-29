@@ -41,6 +41,10 @@ final class App
 
     private function setSecurityHeaders(Request $request): void
     {
+        $homeMapScriptSource = $request->path() === '/' ? ' https://unpkg.com' : '';
+        $homeMapImageSource = $request->path() === '/' ? ' https://*.tile.openstreetmap.org' : '';
+        $homeMapDataSource = $request->path() === '/' ? ' https://raw.githubusercontent.com' : '';
+
         header_remove('X-Powered-By');
         header('X-Content-Type-Options: nosniff');
         header('X-Frame-Options: SAMEORIGIN');
@@ -49,10 +53,11 @@ final class App
         header(
             "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; "
             . "frame-ancestors 'self'; form-action 'self'; "
-            . "script-src 'self' https://cdn.tailwindcss.com 'unsafe-eval'; script-src-attr 'none'; "
-            . "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            . "script-src 'self' https://cdn.tailwindcss.com{$homeMapScriptSource} 'unsafe-eval'; script-src-attr 'none'; "
+            . "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com{$homeMapScriptSource}; "
             . "font-src 'self' https://fonts.gstatic.com data:; "
-            . "img-src 'self' data: blob: https://res.cloudinary.com; connect-src 'self'; "
+            . "img-src 'self' data: blob: https://res.cloudinary.com{$homeMapImageSource}; "
+            . "connect-src 'self'{$homeMapDataSource}; "
             . "frame-src 'self' https://www.openstreetmap.org"
         );
 
