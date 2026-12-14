@@ -12,7 +12,7 @@ SET @pfp_is_fresh_install := NOT EXISTS (
   WHERE table_schema = DATABASE()
     AND table_name IN (
       'schema_migrations', 'admin_users', 'batches', 'team_members',
-      'programs', 'posts', 'applications', 'application_questions'
+      'programs', 'posts'
     )
 );
 
@@ -70,6 +70,18 @@ CREATE TABLE IF NOT EXISTS about_gallery_photos (
   updated_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   KEY idx_about_gallery_public_order (is_published, sort_order, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS partners (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name        VARCHAR(160) NOT NULL,
+  logo_path   VARCHAR(500) NULL,
+  sort_order  INT NOT NULL DEFAULT 1,
+  is_active   TINYINT(1) NOT NULL DEFAULT 1,
+  created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_partners_public_order (is_active, sort_order, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS batches (
@@ -234,216 +246,6 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   KEY idx_contact_messages_read_created (is_read, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS applications (
-  id                INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  batch_id          INT UNSIGNED NULL,
-  file_token        CHAR(32) NOT NULL,
-  full_name         VARCHAR(100) NULL,
-  birth_date        DATE NULL,
-  email             VARCHAR(190) NULL,
-  whatsapp          VARCHAR(20) NULL,
-  domicile          VARCHAR(120) NULL,
-  occupation_status ENUM('STUDENT','FRESH_GRADUATE','EMPLOYEE','ENTREPRENEUR','OTHER') NULL,
-  university        VARCHAR(120) NULL,
-  duration          ENUM('TWO_WEEKS','ONE_MONTH','FLEXIBLE') NULL,
-  interest_areas    JSON NULL,
-  referral_source   ENUM('INSTAGRAM','FRIEND','ONLINE_ARTICLE','EVENT','OTHER') NULL,
-  motivation        TEXT NULL,
-  special_skills    TEXT NULL,
-  photo_path        VARCHAR(255) NULL,
-  cv_path           VARCHAR(255) NULL,
-  status            ENUM('NEW','REVIEWED','ACCEPTED','REJECTED') NOT NULL DEFAULT 'NEW',
-  created_at        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
-  UNIQUE KEY uq_applications_file_token (file_token),
-  UNIQUE KEY uq_applications_batch_email (batch_id, email),
-  KEY idx_applications_batch_status_created (batch_id, status, created_at),
-  KEY idx_applications_created (created_at),
-  KEY idx_applications_status_created (status, created_at),
-  CONSTRAINT fk_applications_batch
-    FOREIGN KEY (batch_id) REFERENCES batches (id) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Keep legacy website applications as an archive, but let admins delete unused batches.
--- Deleting a batch detaches old application records instead of deleting those records.
-SET @pfp_app_batch_nullable := (
-  SELECT is_nullable FROM information_schema.columns
-  WHERE table_schema = DATABASE() AND table_name = 'applications' AND column_name = 'batch_id'
-  LIMIT 1
-);
-SET @pfp_app_batch_fk := (
-  SELECT constraint_name FROM information_schema.key_column_usage
-  WHERE table_schema = DATABASE() AND table_name = 'applications' AND column_name = 'batch_id'
-    AND referenced_table_name = 'batches'
-  LIMIT 1
-);
-SET @pfp_app_batch_delete_rule := (
-  SELECT delete_rule FROM information_schema.referential_constraints
-  WHERE constraint_schema = DATABASE() AND table_name = 'applications'
-    AND constraint_name = @pfp_app_batch_fk
-  LIMIT 1
-);
-SET @pfp_ddl := IF(
-  @pfp_app_batch_nullable = 'YES' AND @pfp_app_batch_delete_rule = 'SET NULL',
-  'SELECT 1',
-  IF(
-    @pfp_app_batch_fk IS NULL,
-    'ALTER TABLE applications MODIFY batch_id INT UNSIGNED NULL, ADD CONSTRAINT fk_applications_batch FOREIGN KEY (batch_id) REFERENCES batches (id) ON DELETE SET NULL',
-    CONCAT(
-      'ALTER TABLE applications DROP FOREIGN KEY `', @pfp_app_batch_fk,
-      '`, MODIFY batch_id INT UNSIGNED NULL, ADD CONSTRAINT fk_applications_batch FOREIGN KEY (batch_id) REFERENCES batches (id) ON DELETE SET NULL'
-    )
-  )
-);
-PREPARE pfp_stmt FROM @pfp_ddl;
-EXECUTE pfp_stmt;
-DEALLOCATE PREPARE pfp_stmt;
-
-CREATE TABLE IF NOT EXISTS application_form_settings (
-  application_type ENUM('INTERN','VOLUNTEER') NOT NULL,
-  is_active        TINYINT(1) NOT NULL DEFAULT 0,
-  google_form_url  VARCHAR(500) NULL,
-  updated_at       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (application_type)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Add the registration URL to an existing installation without dropping data.
-SET @pfp_ddl := IF(
-  (SELECT COUNT(*) FROM information_schema.columns
-   WHERE table_schema = DATABASE() AND table_name = 'application_form_settings' AND column_name = 'google_form_url') = 0,
-  'ALTER TABLE application_form_settings ADD COLUMN google_form_url VARCHAR(500) NULL AFTER is_active',
-  'SELECT 1'
-);
-PREPARE pfp_stmt FROM @pfp_ddl;
-EXECUTE pfp_stmt;
-DEALLOCATE PREPARE pfp_stmt;
-
-INSERT IGNORE INTO application_form_settings (application_type, is_active) VALUES
-  ('INTERN', 0), ('VOLUNTEER', 0);
-
-CREATE TABLE IF NOT EXISTS application_questions (
-  id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  application_type ENUM('INTERN','VOLUNTEER') NOT NULL,
-  field_key        VARCHAR(40) NULL,
-  is_system        TINYINT(1) NOT NULL DEFAULT 0,
-  question         VARCHAR(250) NOT NULL,
-  field_type       ENUM('TEXT','TEXTAREA','RADIO','CHECKBOX','SELECT','FILE','EMAIL','TEL','DATE','URL','IMAGE','PDF') NOT NULL DEFAULT 'TEXTAREA',
-  options          TEXT NULL,
-  is_required      TINYINT(1) NOT NULL DEFAULT 1,
-  is_active        TINYINT(1) NOT NULL DEFAULT 1,
-  sort_order       INT NOT NULL DEFAULT 0,
-  created_at       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
-  UNIQUE KEY uq_application_questions_type_field (application_type, field_key),
-  KEY idx_application_questions_type_active_order (application_type, is_active, sort_order, id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Upgrade older application_questions tables in place. Each change runs only
--- when the corresponding column or index is missing.
-SET @pfp_ddl := IF(
-  (SELECT COUNT(*) FROM information_schema.columns
-   WHERE table_schema = DATABASE() AND table_name = 'application_questions' AND column_name = 'field_key') = 0,
-  'ALTER TABLE application_questions ADD COLUMN field_key VARCHAR(40) NULL AFTER application_type',
-  'SELECT 1'
-);
-PREPARE pfp_stmt FROM @pfp_ddl;
-EXECUTE pfp_stmt;
-DEALLOCATE PREPARE pfp_stmt;
-
-SET @pfp_ddl := IF(
-  (SELECT COUNT(*) FROM information_schema.columns
-   WHERE table_schema = DATABASE() AND table_name = 'application_questions' AND column_name = 'is_system') = 0,
-  'ALTER TABLE application_questions ADD COLUMN is_system TINYINT(1) NOT NULL DEFAULT 0 AFTER field_key',
-  'SELECT 1'
-);
-PREPARE pfp_stmt FROM @pfp_ddl;
-EXECUTE pfp_stmt;
-DEALLOCATE PREPARE pfp_stmt;
-
-SET @pfp_ddl := IF(
-  (SELECT COUNT(*) FROM information_schema.columns
-   WHERE table_schema = DATABASE() AND table_name = 'application_questions' AND column_name = 'options') = 0,
-  'ALTER TABLE application_questions ADD COLUMN options TEXT NULL AFTER field_type',
-  'SELECT 1'
-);
-PREPARE pfp_stmt FROM @pfp_ddl;
-EXECUTE pfp_stmt;
-DEALLOCATE PREPARE pfp_stmt;
-
-ALTER TABLE application_questions
-  MODIFY COLUMN field_type ENUM('TEXT','TEXTAREA','RADIO','CHECKBOX','SELECT','FILE','EMAIL','TEL','DATE','URL','IMAGE','PDF') NOT NULL DEFAULT 'TEXTAREA';
-
-SET @pfp_ddl := IF(
-  (SELECT COUNT(*) FROM information_schema.statistics
-   WHERE table_schema = DATABASE() AND table_name = 'application_questions'
-     AND index_name = 'uq_application_questions_type_field') = 0,
-  'ALTER TABLE application_questions ADD UNIQUE KEY uq_application_questions_type_field (application_type, field_key)',
-  'SELECT 1'
-);
-PREPARE pfp_stmt FROM @pfp_ddl;
-EXECUTE pfp_stmt;
-DEALLOCATE PREPARE pfp_stmt;
-
-SET @pfp_seed_default_questions := (NOT EXISTS (
-  SELECT 1 FROM schema_migrations WHERE migration IN (
-    '0012_expand_application_questions.sql',
-    '0013_seed_default_application_questions.sql'
-  )
-) AND NOT EXISTS (
-  SELECT 1 FROM application_questions
-));
-
-INSERT IGNORE INTO application_questions
-  (application_type, field_key, is_system, question, field_type, options, is_required, is_active, sort_order)
-SELECT 'INTERN', 'full_name', 1, 'Nama lengkap', 'TEXT', NULL, 1, 1, 1 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'birth_date', 1, 'Tanggal lahir', 'DATE', NULL, 1, 1, 2 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'email', 1, 'Email aktif', 'EMAIL', NULL, 1, 1, 3 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'whatsapp', 1, 'Nomor WhatsApp', 'TEL', NULL, 1, 1, 4 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'domicile', 1, 'Domisili saat ini', 'TEXT', NULL, 1, 1, 5 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'occupation_status', 1, 'Status saat ini', 'SELECT', CONCAT('Mahasiswa', CHAR(10), 'Fresh Graduate', CHAR(10), 'Karyawan / Profesional', CHAR(10), 'Wiraswasta', CHAR(10), 'Lainnya'), 1, 1, 6 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'university', 1, 'Universitas atau instansi', 'TEXT', NULL, 0, 1, 7 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'duration', 1, 'Durasi kontribusi', 'SELECT', CONCAT('2 minggu', CHAR(10), '1 bulan', CHAR(10), 'Fleksibel'), 1, 1, 8 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'interest_areas', 1, 'Bidang yang ingin dikontribusikan', 'CHECKBOX', CONCAT('Literasi & Bimbingan Belajar', CHAR(10), 'Edukasi Kesehatan & Gizi', CHAR(10), 'Kegiatan Kreatif (seni, olahraga, permainan)', CHAR(10), 'Dokumentasi & Media', CHAR(10), 'Lainnya / Sesuai kebutuhan tim'), 1, 1, 9 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'referral_source', 1, 'Dari mana kamu tahu tentang PFP?', 'SELECT', CONCAT('Instagram @papuafutureproject', CHAR(10), 'Diajak teman / kenalan', CHAR(10), 'Artikel atau berita online', CHAR(10), 'Event / seminar / pameran', CHAR(10), 'Lainnya'), 1, 1, 10 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'motivation', 1, 'Kenapa kamu ingin bergabung dengan PFP?', 'TEXTAREA', NULL, 1, 1, 11 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'special_skills', 1, 'Keahlian khusus', 'TEXTAREA', NULL, 0, 1, 12 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'portfolio_url', 1, 'Tautan portfolio (opsional)', 'URL', NULL, 0, 1, 13 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'photo', 1, 'Foto pendaftar', 'IMAGE', NULL, 1, 1, 14 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'INTERN', 'cv', 1, 'CV dalam format PDF', 'PDF', NULL, 1, 1, 15 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'full_name', 1, 'Nama lengkap', 'TEXT', NULL, 1, 1, 1 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'birth_date', 1, 'Tanggal lahir', 'DATE', NULL, 1, 1, 2 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'email', 1, 'Email aktif', 'EMAIL', NULL, 1, 1, 3 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'whatsapp', 1, 'Nomor WhatsApp', 'TEL', NULL, 1, 1, 4 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'domicile', 1, 'Domisili saat ini', 'TEXT', NULL, 1, 1, 5 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'occupation_status', 1, 'Status saat ini', 'SELECT', CONCAT('Mahasiswa', CHAR(10), 'Fresh Graduate', CHAR(10), 'Karyawan / Profesional', CHAR(10), 'Wiraswasta', CHAR(10), 'Lainnya'), 1, 1, 6 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'university', 1, 'Universitas atau instansi', 'TEXT', NULL, 0, 1, 7 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'duration', 1, 'Durasi kontribusi', 'SELECT', CONCAT('2 minggu', CHAR(10), '1 bulan', CHAR(10), 'Fleksibel'), 1, 1, 8 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'interest_areas', 1, 'Bidang yang ingin dikontribusikan', 'CHECKBOX', CONCAT('Literasi & Bimbingan Belajar', CHAR(10), 'Edukasi Kesehatan & Gizi', CHAR(10), 'Kegiatan Kreatif (seni, olahraga, permainan)', CHAR(10), 'Dokumentasi & Media', CHAR(10), 'Lainnya / Sesuai kebutuhan tim'), 1, 1, 9 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'referral_source', 1, 'Dari mana kamu tahu tentang PFP?', 'SELECT', CONCAT('Instagram @papuafutureproject', CHAR(10), 'Diajak teman / kenalan', CHAR(10), 'Artikel atau berita online', CHAR(10), 'Event / seminar / pameran', CHAR(10), 'Lainnya'), 1, 1, 10 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'motivation', 1, 'Kenapa kamu ingin bergabung dengan PFP?', 'TEXTAREA', NULL, 1, 1, 11 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'special_skills', 1, 'Keahlian khusus', 'TEXTAREA', NULL, 0, 1, 12 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'portfolio_url', 1, 'Tautan portfolio (opsional)', 'URL', NULL, 0, 1, 13 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'photo', 1, 'Foto pendaftar', 'IMAGE', NULL, 1, 1, 14 FROM DUAL WHERE @pfp_seed_default_questions = 1
-UNION ALL SELECT 'VOLUNTEER', 'cv', 1, 'CV dalam format PDF', 'PDF', NULL, 1, 1, 15 FROM DUAL WHERE @pfp_seed_default_questions = 1;
-
-CREATE TABLE IF NOT EXISTS application_answers (
-  id              BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  application_id  INT UNSIGNED NOT NULL,
-  question_id     INT UNSIGNED NULL,
-  question_label  VARCHAR(250) NOT NULL,
-  answer          TEXT NOT NULL,
-  created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
-  UNIQUE KEY uq_application_answers_question (application_id, question_id),
-  KEY idx_application_answers_question (question_id),
-  CONSTRAINT fk_application_answers_application
-    FOREIGN KEY (application_id) REFERENCES applications (id) ON DELETE CASCADE,
-  CONSTRAINT fk_application_answers_question
-    FOREIGN KEY (question_id) REFERENCES application_questions (id) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 INSERT IGNORE INTO about_content (id, story, vision, mission) VALUES (
   1,
   'Pada 2020, Bhrisco Jordy Dudi Padatu turun langsung ke Pulau Mansinam dan melihat anak-anak yang ingin belajar tetapi memiliki akses terbatas terhadap buku, guru, dan layanan kesehatan.\n\nPapua Future Project lahir dari kepedulian itu sebagai gerakan kecil yang dimulai dari satu tenda belajar dan relawan yang percaya bahwa setiap anak itu penting.\n\nGerakan ini terus bertumbuh untuk mendukung anak-anak dan komunitas di Papua Barat.',
@@ -538,22 +340,6 @@ UNION ALL SELECT 'INTERN', @intern_batch_1_id, 'Rayhani Dilha', 'Divisi Digital 
 UNION ALL SELECT 'INTERN', @intern_batch_1_id, 'Suckeyla Rivella', 'Divisi Program Development', 'Universitas Brawijaya', NULL, 0, 3, 1 WHERE @pfp_is_fresh_install = 1
 UNION ALL SELECT 'INTERN', @intern_batch_1_id, 'Kayla Fitri Fathiyach', 'Divisi Program Development', 'Universitas Indonesia', NULL, 0, 4, 1 WHERE @pfp_is_fresh_install = 1;
 
--- Move any previously configured per-type registration link to the newest batch of that type.
--- Existing batches are not duplicated, and an existing batch URL takes precedence when present.
-UPDATE batches b
-JOIN (
-  SELECT batch_type, MAX(id) AS batch_id
-  FROM batches
-  GROUP BY batch_type
-) newest ON newest.batch_id = b.id
-JOIN application_form_settings s ON s.application_type = b.batch_type
-SET b.google_form_url = COALESCE(NULLIF(s.google_form_url, ''), b.google_form_url),
-    b.is_open = CASE
-      WHEN s.google_form_url IS NOT NULL AND s.google_form_url <> '' THEN s.is_active
-      ELSE b.is_open
-    END
-WHERE s.google_form_url IS NOT NULL AND s.google_form_url <> '';
-
 INSERT IGNORE INTO programs (slug, category_label, title, summary, tagline, body, activities, partners, info_rows, stat1_value, stat1_label, stat2_value, stat2_label, sort_order, is_featured, is_published) VALUES
 ('bimbel-literasi', 'Pendidikan', 'Bimbingan Belajar & Literasi', 'Mendampingi anak-anak mengembangkan kemampuan membaca, menulis, dan berhitung melalui kegiatan belajar di kampung binaan.', 'Belajar bersama untuk membuka lebih banyak kesempatan.', 'Program bimbingan belajar mendukung literasi dasar anak-anak melalui kegiatan yang disesuaikan dengan kebutuhan dan kondisi komunitas setempat. Relawan mendampingi proses belajar secara rutin dan mendorong lingkungan yang aman serta menyenangkan bagi anak.', 'Bimbingan membaca, menulis, dan berhitung\nKegiatan belajar kelompok\nPojok baca dan donasi buku', NULL, JSON_ARRAY(JSON_OBJECT('label','Wilayah dampingan','value','Papua Barat')), '1000+', 'Anak terdampak', '13', 'Kampung binaan', 1, 1, 1),
 ('literasi-digital', 'Pendidikan', 'Literasi Digital', 'Mendampingi anak dan pemuda mengenal teknologi digital serta menggunakannya dengan aman dan bermanfaat.', 'Membuka akses belajar di dunia digital.', 'Kegiatan literasi digital mengenalkan perangkat, internet, dan keterampilan dasar teknologi secara bertahap. Materi mempertimbangkan ketersediaan perangkat dan konektivitas di lokasi kegiatan.', 'Pengenalan komputer dan perangkat digital\nKeterampilan dasar internet\nPendampingan penggunaan teknologi yang aman', NULL, NULL, NULL, NULL, NULL, NULL, 2, 1, 1),
@@ -596,6 +382,55 @@ UNION ALL SELECT 'Apakah Papua Future Project menerima kolaborasi dari organisas
 UNION ALL SELECT 'Di mana saja wilayah jangkauan program Papua Future Project?', 'Kegiatan PFP berpusat di Kabupaten Manokwari, Papua Barat. Pulau Mansinam menjadi salah satu titik utama kegiatan.', 7, 1 WHERE @pfp_is_fresh_install = 1
 UNION ALL SELECT 'Bagaimana cara memantau perkembangan program Papua Future Project?', 'Ikuti Instagram @papuafutureproject atau baca halaman Berita & Kegiatan di website ini untuk mendapatkan kabar terbaru.', 8, 1 WHERE @pfp_is_fresh_install = 1;
 
+SET @pfp_seed_partners := NOT EXISTS (
+  SELECT 1 FROM schema_migrations WHERE migration = '0018_create_partners.sql'
+);
+
+INSERT INTO partners (name, logo_path, sort_order, is_active)
+SELECT 'Astra', 'img/partners/satuan/01_Astra.png', 1, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'SATU Indonesia', 'img/partners/satuan/02_SATU_Indonesia.png', 2, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Kampung Berseri Astra', 'img/partners/satuan/03_Kampung_Berseri_Astra.png', 3, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'UNICEF', 'img/partners/satuan/04_UNICEF.png', 4, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Pemerintah Provinsi Papua Barat', 'img/partners/satuan/05_Provinsi_Papua_Barat.png', 5, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'HAKLI', 'img/partners/satuan/06_HAKLI.png', 6, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Indorelawan', 'img/partners/satuan/07_Indorelawan.png', 7, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'GKI Tanah Papua', 'img/partners/satuan/08_GKI_Tanah_Papua.png', 8, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'EcoNusa', 'img/partners/satuan/09_EcoNusa.png', 9, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Kementerian Kesehatan RI', 'img/partners/satuan/10_Kemenkes_RI.png', 10, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'PLN Peduli', 'img/partners/satuan/11_PLN_Peduli.png', 11, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'PLN', 'img/partners/satuan/12_PLN.png', 12, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'FOLU Net Sink 2030', 'img/partners/satuan/13_FOLU_Net_Sink_2030.png', 13, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Kementerian Lingkungan Hidup dan Kehutanan', 'img/partners/satuan/14_KLHK.png', 14, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Kementerian Keuangan RI', 'img/partners/satuan/15_Kementerian_Keuangan.png', 15, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Norwegian Ministry of Climate and Environment', 'img/partners/satuan/16_Norway_Climate_Environment.png', 16, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'FOLU Collaborative', 'img/partners/satuan/17_FOLU-COLL.png', 17, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'IEF', 'img/partners/satuan/18_IEF.png', 18, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Norwegian Ministry of Foreign Affairs', 'img/partners/satuan/19_Norway_Foreign_Affairs.png', 19, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Amerika Serikat', 'img/partners/satuan/20_Bendera_AS.png', 20, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'U.S. Department of State', 'img/partners/satuan/21_US_Department_of_State.png', 21, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'CCIP', 'img/partners/satuan/22_Lingkaran_CCIP.png', 22, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'NOVA', 'img/partners/satuan/23_NOVA.png', 23, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Indika Foundation', 'img/partners/satuan/24_Indika_Foundation.png', 24, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'President University', 'img/partners/satuan/25_President_University.png', 25, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'STIH Manokwari', 'img/partners/satuan/26_STIH_Manokwari.png', 26, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'The Asia Foundation', 'img/partners/satuan/27_The_Asia_Foundation.png', 27, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Our ConservaSea', 'img/partners/satuan/28_Our_ConservaSea.png', 28, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Violaceoflavens', 'img/partners/satuan/29_Violaceus_Ravens.png', 29, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'EcoDefender', 'img/partners/satuan/30_EcoDefender.png', 30, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'YAAPP', 'img/partners/satuan/31_YAAPP.png', 31, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Smilax', 'img/partners/satuan/32_Logo_S_belum_dikenal.png', 32, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Institut Hijau Indonesia', 'img/partners/satuan/33_Institut_Hijau_Indonesia.png', 33, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Green Leadership Indonesia', 'img/partners/satuan/34_Green_Leadership_Indonesia.png', 34, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'GAMA', 'img/partners/satuan/35_GAMA.png', 35, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'KULA', 'img/partners/satuan/36_KULA.png', 36, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'WRI Indonesia', 'img/partners/satuan/37_WRI_Indonesia.png', 37, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'DPD RI', 'img/partners/satuan/38_DPD_RI.png', 38, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'PATTIRO', 'img/partners/satuan/39_PATTIRO.png', 39, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Sa Perempuan Papua', 'img/partners/satuan/40_Sa_Perempuan_Papua.png', 40, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Bentara Papua', 'img/partners/satuan/41_Bentara_Papua.png', 41, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Alternatifa', NULL, 42, 0 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'Power Employment', NULL, 43, 0 FROM DUAL WHERE @pfp_seed_partners = 1;
+
 INSERT IGNORE INTO schema_migrations (migration) VALUES
   ('0010_seed_news_and_faqs.sql'),
   ('0011_create_application_forms.sql'),
@@ -604,4 +439,5 @@ INSERT IGNORE INTO schema_migrations (migration) VALUES
   ('0014_add_founder_home_photo.sql'),
   ('0015_add_google_form_url.sql'),
   ('0016_google_forms_per_batch.sql'),
-  ('0017_create_about_gallery_photos.sql');
+  ('0017_create_about_gallery_photos.sql'),
+  ('0018_create_partners.sql');

@@ -9,6 +9,7 @@ use App\Core\View;
 use App\Models\TeamMember;
 use App\Models\Program;
 use App\Models\Post;
+use App\Models\Partner;
 
 final class HomeController
 {
@@ -22,6 +23,7 @@ final class HomeController
             'founder' => TeamMember::founder(),
             'programs' => Program::featured(3),
             'recentPosts' => Post::featured(3),
+            'partners' => Partner::publicList(),
         ]);
     }
 }

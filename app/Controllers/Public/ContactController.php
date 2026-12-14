@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 namespace App\Controllers\Public;
-use App\Core\Flash;use App\Core\Request;use App\Core\Response;use App\Core\View;use App\Models\ContactMessage;use App\Models\Faq;use App\Services\RateLimiter;use App\Validators\ContactValidator;
+use App\Core\Flash;use App\Core\Request;use App\Core\Response;use App\Core\View;use App\Models\ContactMessage;use App\Models\Faq;use App\Models\Partner;use App\Services\RateLimiter;use App\Validators\ContactValidator;
 final class ContactController
 {
     public function index(): Response
     {
-        return View::render('public/contact/index',['title'=>'Kontak — Papua Future Project','page'=>'contact','stylesheet'=>'css/pages/contact.css','script'=>'js/pages/contact.js','faqs'=>Faq::published(),'errors'=>Flash::get('errors',[]),'old'=>Flash::get('old',[]),'success'=>Flash::get('success'),'flashError'=>Flash::get('error')]);
+        return View::render('public/contact/index',['title'=>'Kontak — Papua Future Project','page'=>'contact','stylesheet'=>'css/pages/contact.css','script'=>'js/pages/contact.js','faqs'=>Faq::published(),'partners'=>Partner::publicList(),'errors'=>Flash::get('errors',[]),'old'=>Flash::get('old',[]),'success'=>Flash::get('success'),'flashError'=>Flash::get('error')]);
     }
     public function store(Request $request): Response
     {

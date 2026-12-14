@@ -111,6 +111,13 @@ erDiagram
     int sort_order
     tinyint is_published
   }
+  partners {
+    int id PK
+    varchar name
+    varchar logo_path "NULL sampai logo diunggah"
+    int sort_order
+    tinyint is_active
+  }
   faqs {
     int id PK
     varchar question
@@ -148,7 +155,7 @@ applications  1 ----< 0..N  application_answers (application_answers.application
 application_questions 0..1 ----< 0..N application_answers (application_answers.question_id)
 
 Tabel berdiri sendiri (tanpa relasi):
-  admin_users, about_content, about_gallery_photos, faqs, contact_messages, rate_limits,
+  admin_users, about_content, about_gallery_photos, partners, faqs, contact_messages, rate_limits,
   application_form_settings (arsip)
 ```
 

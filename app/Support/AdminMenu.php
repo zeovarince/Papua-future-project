@@ -164,6 +164,15 @@ final class AdminMenu
                         'is_active' => $isActive($path, '/admin/galeri', $currentPage, 'gallery'),
                     ],
                     [
+                        'id' => 'partners',
+                        'label' => 'Logo Mitra',
+                        'route' => '/admin/mitra',
+                        'description' => 'Logo dan nama lembaga mitra di Beranda dan Kontak.',
+                        'icon' => 'hand-heart',
+                        'badge' => 0,
+                        'is_active' => $isActive($path, '/admin/mitra', $currentPage, 'partners'),
+                    ],
+                    [
                         'id' => 'faq',
                         'label' => 'FAQ',
                         'route' => '/admin/faq',

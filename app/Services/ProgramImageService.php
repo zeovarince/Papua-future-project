@@ -15,7 +15,7 @@ final class ProgramImageService
 
     public function store(?array $file, int $programId, string $area = 'programs'): ?string
     {
-        if (!in_array($area, ['programs', 'posts', 'about'], true)) throw new RuntimeException('Lokasi gambar tidak valid.');
+        if (!in_array($area, ['programs', 'posts', 'about', 'partners'], true)) throw new RuntimeException('Lokasi gambar tidak valid.');
         if ($file === null || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return null;
         if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !isset($file['tmp_name'], $file['size']) || !is_uploaded_file((string) $file['tmp_name'])) {
             throw new RuntimeException('Gambar gagal diunggah. Periksa file dan coba kembali.');
@@ -94,7 +94,7 @@ final class ProgramImageService
 
     public function delete(?string $path): void
     {
-        if ($path === null || !preg_match('~^(?:programs|posts|about)/[1-9][0-9]*/[a-f0-9]{32}\.webp$~', $path)) return;
+        if ($path === null || !preg_match('~^(?:programs|posts|about|partners)/[1-9][0-9]*/[a-f0-9]{32}\.webp$~', $path)) return;
         $target = PUBLIC_ROOT . '/uploads/' . $path;
         if (is_file($target)) @unlink($target);
         $thumb = preg_replace('/\.webp$/', '-thumb.webp', $target);

@@ -10,6 +10,7 @@ use App\Controllers\Admin\BatchController;
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\ProgramController as AdminProgramController;
 use App\Controllers\Admin\PostController as AdminPostController;
+use App\Controllers\Admin\PartnerController as AdminPartnerController;
 use App\Controllers\Admin\FaqController;
 use App\Controllers\Admin\GalleryController;
 use App\Controllers\Admin\MessageController;
@@ -75,6 +76,10 @@ $router->post('/admin/program/{id}/hapus', static fn ($request, string $id) => (
 $router->post('/admin/program/{id}/galeri', static fn ($request, string $id) => (new AdminProgramController())->uploadPhotos($request, (int) $id), [$auth, $csrf]);
 $router->post('/admin/program/{id}/galeri/{photo}/ubah', static fn ($request, string $id, string $photo) => (new AdminProgramController())->updatePhoto($request, (int) $id, (int) $photo), [$auth, $csrf]);
 $router->post('/admin/program/{id}/galeri/{photo}/hapus', static fn ($request, string $id, string $photo) => (new AdminProgramController())->deletePhoto($request, (int) $id, (int) $photo), [$auth, $csrf]);
+$router->get('/admin/mitra', static fn () => (new AdminPartnerController())->index(), [$auth]);
+$router->post('/admin/mitra', static fn ($request) => (new AdminPartnerController())->store($request), [$auth, $csrf]);
+$router->post('/admin/mitra/{id}', static fn ($request, string $id) => (new AdminPartnerController())->update($request, (int) $id), [$auth, $csrf]);
+$router->post('/admin/mitra/{id}/hapus', static fn ($request, string $id) => (new AdminPartnerController())->destroy($request, (int) $id), [$auth, $csrf]);
 $router->get('/admin/berita', static fn () => (new AdminPostController())->index(), [$auth]);
 $router->get('/admin/berita/tambah', static fn ($request) => (new AdminPostController())->create($request), [$auth]);
 $router->post('/admin/berita', static fn ($request) => (new AdminPostController())->store($request), [$auth, $csrf]);

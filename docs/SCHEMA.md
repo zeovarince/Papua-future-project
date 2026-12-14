@@ -33,6 +33,7 @@ File di `database/migrations/` adalah riwayat internal untuk `bin/migrate.php`. 
 | `0015_add_google_form_url.sql` | URL Google Form per jenis versi lama; dipertahankan untuk migrasi data | Arsip |
 | `0016_google_forms_per_batch.sql` | Menyimpan URL dan status buka/tutup per batch; URL lama dipindahkan ke batch terbaru per jenis | Batch |
 | `0017_create_about_gallery_photos.sql` | Marker skema; DDL dan seed awal galeri dijalankan dari satu file `database/pfp.sql`, tanpa file migrasi terpisah | Galeri Tentang Kami |
+| `0018_create_partners.sql` | Tabel dan seed nama/logo mitra, termasuk draf mitra tanpa logo | Logo Mitra |
 
 ## 3. Tabel infrastruktur migrasi
 
@@ -116,6 +117,24 @@ CREATE TABLE about_gallery_photos (
 ```
 
 `database/pfp.sql` memasukkan sembilan foto yang sebelumnya tampil satu kali. Impor ulang tidak mengembalikan foto yang sudah dihapus Admin.
+
+### 0018_create_partners.sql
+
+Tabel ini menyimpan nama mitra, jalur logo, urutan, dan status tampil. Logo awal mengarah ke aset statis; logo yang ditambahkan Admin dioptimasi menjadi WebP di `public/uploads/partners/`.
+
+```sql
+CREATE TABLE partners (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name        VARCHAR(160) NOT NULL,
+  logo_path   VARCHAR(500) NULL,
+  sort_order  INT NOT NULL DEFAULT 1,
+  is_active   TINYINT(1) NOT NULL DEFAULT 1,
+  created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_partners_public_order (is_active, sort_order, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
 
 ### 0004_create_batches_and_team_members.sql
 
@@ -418,6 +437,7 @@ Indeks disusun dari kolom yang dipakai untuk filter, join, dan pengurutan oleh M
 | `programs(is_published, is_featured, sort_order, title)` | Preview program unggulan di Beranda. |
 | `posts(is_published, published_at)` | Daftar berita terbaru, berita terbit, dan jumlah berita terbit. |
 | `posts(category, is_published, published_at)` | Berita terkait dan filter daftar per kategori. |
+| `partners(is_active, sort_order, id)` | Daftar logo mitra publik sesuai urutan yang diatur Admin. |
 | Indeks pada tabel `applications`, `application_form_settings`, `application_questions`, dan `application_answers` | Struktur lama yang dipertahankan untuk arsip/relasi historis; tidak dipakai halaman pendaftaran aktif. |
 | `program_photos(program_id, sort_order)` dan `post_photos(post_id, sort_order)` | Foto dokumentasi per konten sesuai urutan. |
 
