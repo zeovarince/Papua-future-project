@@ -37,8 +37,8 @@ html { scroll-behavior: smooth; }
       box-shadow: none;
     }
     .navbar.scrolled .nav-link { color: #1a1f2e; }
-    .navbar.scrolled .nav-link:hover { color: #40b8fd; }
-    .navbar.scrolled .nav-link.active { color: #3770c1; }
+    .navbar.scrolled .nav-link:hover { color: #38b6ff; }
+    .navbar.scrolled .nav-link.active { color: #3971c2; }
     .navbar.scrolled .nav-brand { color: #1a1f2e; }
 
     .nav-inner {
@@ -58,36 +58,36 @@ html { scroll-behavior: smooth; }
       text-decoration: none; transition: color 0.15s;
       position: relative; padding-bottom: 2px;
     }
-    .nav-link:hover { color: #40b8fd; }
-    .nav-link.active { color: #40b8fd; }
+    .nav-link:hover { color: #38b6ff; }
+    .nav-link.active { color: #38b6ff; }
     .nav-link.active::after {
       content: '';
       position: absolute;
       bottom: -4px; left: 0; right: 0;
       height: 2px;
-      background: #40b8fd;
+      background: #38b6ff;
       border-radius: 2px;
     }
-    .navbar.scrolled .nav-link.active::after { background: #3770c1; }
-    .navbar.scrolled .nav-link.active { color: #3770c1; }
+    .navbar.scrolled .nav-link.active::after { background: #3971c2; }
+    .navbar.scrolled .nav-link.active { color: #3971c2; }
 
     .nav-cta {
-      background: white; color: #3770c1; padding: 8px 22px; border-radius: 999px;
+      background: white; color: #3971c2; padding: 8px 22px; border-radius: 999px;
       font-size: 14px; font-weight: 700; text-decoration: none;
       transition: background 0.15s, color 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-    .nav-cta:hover { background: #40b8fd; color: white; }
-    .navbar.scrolled .nav-cta { background: #3770c1; color: white; }
-    .navbar.scrolled .nav-cta:hover { background: #40b8fd; }
+    .nav-cta:hover { background: #38b6ff; color: white; }
+    .navbar.scrolled .nav-cta { background: #3971c2; color: white; }
+    .navbar.scrolled .nav-cta:hover { background: #38b6ff; }
 
     /* ── SHARED TOKENS ── */
     .pfp-section        { padding: 80px 0; }
     .pfp-section-alt    { background: #f0f7ff; }
     .pfp-container      { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
     .pfp-tag            { display: inline-block; font-size: 12px; font-weight: 700;
-                          letter-spacing: .08em; color: #3770c1;
+                          letter-spacing: .08em; color: #3971c2;
                           text-transform: uppercase; margin-bottom: 12px; }
-    .pfp-divider        { width: 48px; height: 3px; background: #40b8fd;
+    .pfp-divider        { width: 48px; height: 3px; background: #38b6ff;
                           border-radius: 2px; margin: 14px 0 22px; }
     .about-section-heading .pfp-divider { margin-left: auto; margin-right: auto; }
     .pfp-title          { font-size: 34px; font-weight: 800; line-height: 1.2;
@@ -110,7 +110,7 @@ html { scroll-behavior: smooth; }
       position: absolute;
       left: 5px; top: 8px; bottom: 8px;
       width: 2px;
-      background: rgba(64,184,253,0.3);
+      background: rgba(56, 182, 255,0.3);
     }
     .tl-item { position: relative; margin-bottom: 32px; }
     .tl-item:last-child { margin-bottom: 0; }
@@ -119,11 +119,11 @@ html { scroll-behavior: smooth; }
       left: -28px; top: 4px;
       width: 12px; height: 12px;
       border-radius: 50%;
-      background: #40b8fd;
-      box-shadow: 0 0 0 4px rgba(64,184,253,0.2);
+      background: #38b6ff;
+      box-shadow: 0 0 0 4px rgba(56, 182, 255,0.2);
     }
     .tl-year {
-      font-size: 15px; font-weight: 700; color: #3770c1; margin-bottom: 4px;
+      font-size: 15px; font-weight: 700; color: #3971c2; margin-bottom: 4px;
     }
     .tl-text {
       font-size: 14px; color: #6b7280; line-height: 1.6;
@@ -197,13 +197,13 @@ html { scroll-behavior: smooth; }
     }
     .visimisi-grid-single { grid-template-columns: minmax(0, 1fr); }
     .visi-card {
-      background: #3770c1;
+      background: #3971c2;
       border-radius: 20px;
       padding: 40px;
     }
     .misi-card {
       background: white;
-      border: 2px solid #40b8fd;
+      border: 2px solid #38b6ff;
       border-radius: 20px;
       padding: 40px;
     }
@@ -216,11 +216,11 @@ html { scroll-behavior: smooth; }
     .misi-item:last-child { margin-bottom: 0; }
     .misi-check {
       width: 22px; height: 22px; flex-shrink: 0;
-      background: rgba(64,184,253,0.15);
+      background: rgba(56, 182, 255,0.15);
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
     }
-    .misi-check svg { width: 12px; height: 12px; color: #40b8fd; }
+    .misi-check svg { width: 12px; height: 12px; color: #38b6ff; }
     .misi-item p { font-size: 14px; color: #1a1f2e; line-height: 1.6; }
 
     /* ── TIM CARDS ── */
@@ -240,13 +240,13 @@ html { scroll-behavior: smooth; }
     }
     .team-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(55,112,193,0.10);
+      box-shadow: 0 12px 32px rgba(57, 113, 194,0.10);
     }
     .team-avatar {
       width: 112px; height: 112px;
       border-radius: 50%;
-      border: 3px solid #40b8fd;
-      background: linear-gradient(135deg, #40b8fd, #3770c1);
+      border: 3px solid #38b6ff;
+      background: linear-gradient(135deg, #38b6ff, #3971c2);
       display: flex; align-items: center; justify-content: center;
       margin: 0 auto 16px;
       overflow: hidden;
@@ -256,7 +256,7 @@ html { scroll-behavior: smooth; }
     .team-role {
       display: inline-block;
       background: #f0f7ff;
-      color: #3770c1;
+      color: #3971c2;
       font-size: 12px;
       font-weight: 600;
       border-radius: 999px;
@@ -417,7 +417,7 @@ html { scroll-behavior: smooth; }
     }
     .team-profile-card-internship .team-profile-role { margin-top: 2px; }
     .about-section-heading { text-align: center; margin-bottom: 28px; }
-    .vision-label, .mission-label { color: #3770c1; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .vision-label, .mission-label { color: #3971c2; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 
     /* ── FOOTER WAVE ── */
     .footer-wave {

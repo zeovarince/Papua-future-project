@@ -144,7 +144,7 @@ $coverImg = $get('cover_image');
                     <div style="border-top: 1px solid var(--admin-border); padding-top: 14px;">
                         <label class="form-label">Statistik Singkat</label>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-                            <input type="text" name="stat1_value" placeholder="700+" value="<?= e($get('stat1_value')) ?>" class="form-control form-control-sm">
+                            <input type="text" name="stat1_value" placeholder="1000+" value="<?= e($get('stat1_value')) ?>" class="form-control form-control-sm">
                             <input type="text" name="stat1_label" placeholder="Anak" value="<?= e($get('stat1_label')) ?>" class="form-control form-control-sm">
                         </div>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">

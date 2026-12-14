@@ -23,6 +23,7 @@ final class View
         }
         if ($layout === 'public') {
             $data['seo'] = Seo::forPage($data);
+            $data['language'] = Language::current();
         }
         $__httpStatus = $status;
         unset($status);
@@ -34,6 +35,10 @@ final class View
         ob_start();
         require $layoutFile;
         $html = (string) ob_get_clean();
+
+        if ($layout === 'public') {
+            $html = Language::translateHtml($html);
+        }
 
         return new Response($html, $__httpStatus);
     }

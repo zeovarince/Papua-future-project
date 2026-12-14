@@ -1,19 +1,19 @@
 :root {
   --admin-bg: #f4f7fb;
-  --admin-sidebar: #3770c1;
+  --admin-sidebar: #3971c2;
   --admin-sidebar-hover: rgba(255, 255, 255, 0.16);
   --admin-sidebar-active: #ffffff;
   --admin-sidebar-text: #dbe7f7;
-  --admin-sidebar-text-active: #3770c1;
+  --admin-sidebar-text-active: #3971c2;
   --admin-flyout: #ffffff;
   --admin-flyout-border: #e2e8f0;
   --admin-flyout-hover: #eef4fc;
   --admin-flyout-active: #dfeafa;
   --admin-card: #ffffff;
   --admin-border: #e2e8f0;
-  --admin-primary: #3770c1;
+  --admin-primary: #3971c2;
   --admin-primary-hover: #28589c;
-  --admin-secondary: #40b8fd;
+  --admin-secondary: #38b6ff;
   --admin-success: #10b981;
   --admin-warning: #f59e0b;
   --admin-danger: #ef4444;
@@ -128,13 +128,13 @@ textarea:focus-visible {
 }
 
 .btn-soft {
-  background-color: rgba(55, 112, 193, 0.1);
+  background-color: rgba(57, 113, 194, 0.1);
   color: var(--admin-primary);
   border: 1px solid transparent;
 }
 
 .btn-soft:hover {
-  background-color: rgba(55, 112, 193, 0.18);
+  background-color: rgba(57, 113, 194, 0.18);
   color: var(--admin-primary);
 }
 
@@ -268,7 +268,7 @@ textarea:focus-visible {
 
 .card-clickable:hover {
   border-color: var(--admin-primary);
-  box-shadow: 0 4px 12px rgba(55, 112, 193, 0.08);
+  box-shadow: 0 4px 12px rgba(57, 113, 194, 0.08);
 }
 
 .card-header {
@@ -374,7 +374,7 @@ textarea:focus-visible {
 .form-field textarea:focus {
   border-color: var(--admin-primary);
   background-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(55, 112, 193, 0.15);
+  box-shadow: 0 0 0 2px rgba(57, 113, 194, 0.15);
   outline: none;
 }
 
@@ -453,7 +453,7 @@ select.form-control {
 .search-pill-input:focus {
   border-color: var(--admin-primary);
   background-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(55, 112, 193, 0.15);
+  box-shadow: 0 0 0 2px rgba(57, 113, 194, 0.15);
   outline: none;
 }
 

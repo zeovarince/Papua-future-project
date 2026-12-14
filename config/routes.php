@@ -18,6 +18,7 @@ use App\Controllers\Public\AboutController;
 use App\Controllers\Public\ContactController;
 use App\Controllers\Public\HomeController;
 use App\Controllers\Public\JoinController;
+use App\Controllers\Public\LanguageController;
 use App\Controllers\Public\PostController;
 use App\Controllers\Public\ProgramController;
 use App\Controllers\Public\SeoController;
@@ -41,6 +42,7 @@ $router->get('/bergabung/internship/{batchId}', static fn ($request, string $bat
 $router->get('/bergabung/relawan/{batchId}', static fn ($request, string $batchId) => (new JoinController())->form('relawan', (int) $batchId));
 $router->get('/kontak', static fn () => (new ContactController())->index());
 $router->post('/kontak', static fn ($request) => (new ContactController())->store($request), [$csrf]);
+$router->post('/language', static fn ($request) => (new LanguageController())->update($request), [$csrf]);
 $router->get('/admin/login', static fn () => (new AuthController())->showLogin());
 $router->post('/admin/login', static fn ($request) => (new AuthController())->login($request), [$csrf]);
 $router->post('/admin/logout', static fn () => (new AuthController())->logout(), [$auth, $csrf]);

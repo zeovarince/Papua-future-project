@@ -30,8 +30,8 @@ html { scroll-behavior: smooth; }
       border-color: transparent; box-shadow: none;
     }
     .navbar.scrolled .nav-link { color: #1a1f2e; }
-    .navbar.scrolled .nav-link:hover { color: #40b8fd; }
-    .navbar.scrolled .nav-link.active { color: #3770c1; }
+    .navbar.scrolled .nav-link:hover { color: #38b6ff; }
+    .navbar.scrolled .nav-link.active { color: #3971c2; }
     .nav-inner {
       max-width: 1200px; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center;
@@ -44,32 +44,32 @@ html { scroll-behavior: smooth; }
       text-decoration: none; transition: color 0.15s;
       position: relative; padding-bottom: 2px;
     }
-    .nav-link:hover { color: #40b8fd; }
-    .nav-link.active { color: #40b8fd; }
+    .nav-link:hover { color: #38b6ff; }
+    .nav-link.active { color: #38b6ff; }
     .nav-link.active::after {
       content: ''; position: absolute;
       bottom: -4px; left: 0; right: 0;
-      height: 2px; background: #40b8fd; border-radius: 2px;
+      height: 2px; background: #38b6ff; border-radius: 2px;
     }
-    .navbar.scrolled .nav-link.active { color: #3770c1; }
-    .navbar.scrolled .nav-link.active::after { background: #3770c1; }
+    .navbar.scrolled .nav-link.active { color: #3971c2; }
+    .navbar.scrolled .nav-link.active::after { background: #3971c2; }
     .nav-cta {
-      background: white; color: #3770c1; padding: 8px 22px; border-radius: 999px;
+      background: white; color: #3971c2; padding: 8px 22px; border-radius: 999px;
       font-size: 14px; font-weight: 700; text-decoration: none;
       transition: background 0.15s, color 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-    .nav-cta:hover { background: #40b8fd; color: white; }
-    .navbar.scrolled .nav-cta { background: #3770c1; color: white; }
-    .navbar.scrolled .nav-cta:hover { background: #40b8fd; }
+    .nav-cta:hover { background: #38b6ff; color: white; }
+    .navbar.scrolled .nav-cta { background: #3971c2; color: white; }
+    .navbar.scrolled .nav-cta:hover { background: #38b6ff; }
 
     /* ── SHARED TOKENS ── */
     .pfp-section     { padding: 80px 0; }
     .pfp-section-alt { background: #f0f7ff; }
     .pfp-container   { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
     .pfp-tag         { display: inline-block; font-size: 12px; font-weight: 700;
-                       letter-spacing: .08em; color: #3770c1;
+                       letter-spacing: .08em; color: #3971c2;
                        text-transform: uppercase; margin-bottom: 12px; }
-    .pfp-divider     { width: 48px; height: 3px; background: #40b8fd;
+    .pfp-divider     { width: 48px; height: 3px; background: #38b6ff;
                        border-radius: 2px; margin: 14px 0 22px; }
     .pfp-title       { font-size: 34px; font-weight: 800; line-height: 1.2;
                        color: #1a1f2e; margin-bottom: 14px; }
@@ -87,7 +87,7 @@ html { scroll-behavior: smooth; }
     }
     .featured-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 20px 60px rgba(55,112,193,0.12);
+      box-shadow: 0 20px 60px rgba(57, 113, 194,0.12);
     }
     .featured-photo {
       height: 340px;
@@ -95,7 +95,7 @@ html { scroll-behavior: smooth; }
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #3770c1, #40b8fd);
+      background: linear-gradient(135deg, #3971c2, #38b6ff);
     }
     .featured-body {
       padding: 40px;
@@ -134,7 +134,7 @@ html { scroll-behavior: smooth; }
       font-size: 13px;
       color: #6b7280;
     }
-    .feat-meta-item svg { color: #40b8fd; flex-shrink: 0; }
+    .feat-meta-item svg { color: #38b6ff; flex-shrink: 0; }
     .feat-link {
       display: inline-flex;
       align-items: center;
@@ -142,11 +142,11 @@ html { scroll-behavior: smooth; }
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
       font-weight: 600;
-      color: #3770c1;
+      color: #3971c2;
       text-decoration: none;
       transition: color 0.15s;
     }
-    .feat-link:hover { color: #40b8fd; text-decoration: underline; }
+    .feat-link:hover { color: #38b6ff; text-decoration: underline; }
 
     /* ── BADGE ── */
     .badge {
@@ -179,8 +179,8 @@ html { scroll-behavior: smooth; }
     }
     .news-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 14px 40px rgba(55,112,193,0.12);
-      border-color: #40b8fd;
+      box-shadow: 0 14px 40px rgba(57, 113, 194,0.12);
+      border-color: #38b6ff;
     }
     .news-img {
       height: 200px;
@@ -204,7 +204,7 @@ html { scroll-behavior: smooth; }
     .dynamic-featured-card { color:inherit; text-decoration:none; }
     .dynamic-featured-card .featured-body { padding:32px; }
     .home-news-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; }
-    .home-news-all { color:#3770c1; font-weight:700; text-decoration:none; }
+    .home-news-all { color:#3971c2; font-weight:700; text-decoration:none; }
     .news-card:hover .news-img-placeholder {
       transform: scale(1.04);
     }
@@ -225,7 +225,7 @@ html { scroll-behavior: smooth; }
       color: #9ca3af;
       margin-bottom: 8px;
     }
-    .news-meta svg { color: #40b8fd; }
+    .news-meta svg { color: #38b6ff; }
     .news-card h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 17px;
@@ -253,11 +253,11 @@ html { scroll-behavior: smooth; }
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
       font-weight: 600;
-      color: #3770c1;
+      color: #3971c2;
       text-decoration: none;
       transition: color 0.15s;
     }
-    .news-link:hover { color: #40b8fd; text-decoration: underline; }
+    .news-link:hover { color: #38b6ff; text-decoration: underline; }
 
     /* ── PENGHARGAAN & MEDIA ── */
     .award-media-grid {
@@ -268,7 +268,7 @@ html { scroll-behavior: smooth; }
     }
     .award-item {
       background: white;
-      border-left: 4px solid #40b8fd;
+      border-left: 4px solid #38b6ff;
       border-radius: 0 16px 16px 0;
       padding: 24px 28px;
       margin-bottom: 16px;
@@ -304,7 +304,7 @@ html { scroll-behavior: smooth; }
     .award-pill {
       display: inline-block;
       background: #e8f3ff;
-      color: #3770c1;
+      color: #3971c2;
       font-family: 'Inter', sans-serif;
       font-size: 11px;
       font-weight: 700;
@@ -328,7 +328,7 @@ html { scroll-behavior: smooth; }
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
       font-weight: 700;
-      color: #3770c1;
+      color: #3971c2;
     }
     .media-date {
       font-family: 'Inter', sans-serif;
@@ -347,14 +347,14 @@ html { scroll-behavior: smooth; }
       font-family: 'Inter', sans-serif;
       font-size: 13px;
       font-weight: 600;
-      color: #3770c1;
+      color: #3971c2;
       text-decoration: none;
       transition: color 0.15s;
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
-    .media-link:hover { color: #40b8fd; }
+    .media-link:hover { color: #38b6ff; }
 
     /* ── FOOTER WAVE ── */
     .footer-wave {

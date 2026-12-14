@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="<?= e($language ?? 'id') ?>">
 <head>
     <?php require APP_ROOT . '/app/Views/partials/public/head.php'; ?>
 </head>
@@ -15,5 +15,13 @@
         <script src="<?= asset($script) ?>" defer></script>
     <?php endif; ?>
     <script type="module" src="<?= asset('js/motion/index.js') ?>"></script>
+    <form class="site-language-switch" action="<?= url('/language') ?>" method="post">
+        <?= csrf_field() ?>
+        <input type="hidden" name="return_to" value="<?= e($_SERVER['REQUEST_URI'] ?? '/') ?>">
+        <button type="submit" name="language" value="<?= ($language ?? 'id') === 'en' ? 'id' : 'en' ?>" aria-label="<?= ($language ?? 'id') === 'en' ? 'Switch to Indonesian' : 'Translate this site to English' ?>">
+            <span aria-hidden="true"><?= ($language ?? 'id') === 'en' ? 'ID' : 'EN' ?></span>
+            <?= ($language ?? 'id') === 'en' ? 'Bahasa Indonesia' : 'English' ?>
+        </button>
+    </form>
 </body>
 </html>

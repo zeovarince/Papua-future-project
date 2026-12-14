@@ -339,7 +339,7 @@
 }
 
 .legend-dot-new { background-color: #f59e0b; }
-.legend-dot-reviewed { background-color: #3770c1; }
+.legend-dot-reviewed { background-color: #3971c2; }
 .legend-dot-accepted { background-color: #10b981; }
 .legend-dot-rejected { background-color: #ef4444; }
 
@@ -382,7 +382,7 @@
   background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-secondary) 100%);
   color: #ffffff;
   border: none;
-  box-shadow: 0 8px 24px rgba(55, 112, 193, 0.25);
+  box-shadow: 0 8px 24px rgba(57, 113, 194, 0.25);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -476,7 +476,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: rgba(55, 112, 193, 0.1);
+  background-color: rgba(57, 113, 194, 0.1);
   color: var(--admin-primary);
   display: flex;
   align-items: center;
@@ -574,7 +574,7 @@
 
 .period-select:focus {
   border-color: var(--admin-primary);
-  box-shadow: 0 0 0 2px rgba(55, 112, 193, 0.15);
+  box-shadow: 0 0 0 2px rgba(57, 113, 194, 0.15);
   outline: none;
 }
 

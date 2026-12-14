@@ -17,7 +17,10 @@ function setPublicNavigation(open) {
 
   navbar.classList.toggle('menu-open', open);
   navToggle.setAttribute('aria-expanded', String(open));
-  navToggle.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+  const isEnglish = document.documentElement.lang === 'en';
+  navToggle.setAttribute('aria-label', open
+    ? (isEnglish ? 'Close navigation' : 'Tutup navigasi')
+    : (isEnglish ? 'Open navigation' : 'Buka navigasi'));
 }
 
 navToggle?.addEventListener('click', () => {

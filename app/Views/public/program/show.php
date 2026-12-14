@@ -34,7 +34,7 @@ declare(strict_types=1);
 <div class="pfp-divider"></div>
 <p>Di banyak kampung Papua Barat, anak-anak usia 8–12 tahun masih belum bisa membaca dan menulis. Bukan karena tidak mau belajar — tapi karena tidak ada yang mengajar mereka dengan cara yang tepat.</p>
 <p>Papua Future Project hadir dengan pendekatan belajar yang disesuaikan kondisi lokal: menggunakan bahasa yang familiar, suasana yang aman, dan relawan yang sabar. Setiap sesi bimbel dirancang bersama warga, bukan sekadar mengikuti kurikulum nasional yang belum tentu relevan.</p>
-<p>Hingga saat ini, <strong>700+ anak di 13 kampung</strong> sudah merasakan dampaknya. Banyak di antaranya kini bisa membaca buku pertama mereka sendiri — momen yang tidak terlupakan bagi para relawan yang mendampingi.</p>
+<p>Hingga saat ini, <strong>1000+ anak di 13 kampung</strong> sudah merasakan dampaknya. Banyak di antaranya kini bisa membaca buku pertama mereka sendiri — momen yang tidak terlupakan bagi para relawan yang mendampingi.</p>
 <hr class="section-sep"/>
 <span class="pfp-tag">Kegiatan dalam Program</span>
 <h3 data-inline-style="program-detail-114">Yang kami lakukan setiap hari</h3>
@@ -100,7 +100,7 @@ declare(strict_types=1);
 <svg class="sidebar-info-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <div>
 <span class="sidebar-info-label">Penerima Manfaat</span>
-<span class="sidebar-info-value">700+ anak</span>
+<span class="sidebar-info-value">1000+ anak</span>
 </div>
 </div>
 <div class="sidebar-info-row">

@@ -140,7 +140,7 @@
 
 .login-slider-dots button.is-active {
   width: 28px;
-  background: #40b8fd;
+  background: #38b6ff;
 }
 
 .login-card-panel {
@@ -293,7 +293,7 @@
 }
 
 .login-input-box input::placeholder { color: #908c84; opacity: 1; }
-.login-input-box input:focus { border-color: #3770c1; background: #fff; box-shadow: 0 0 0 3px rgba(55, 112, 193, .13); outline: 0; }
+.login-input-box input:focus { border-color: #3971c2; background: #fff; box-shadow: 0 0 0 3px rgba(57, 113, 194, .13); outline: 0; }
 
 .login-eye-button {
   position: absolute;
@@ -317,7 +317,7 @@
 
 .login-forgot-row { margin-top: -8px; text-align: right; }
 .login-forgot-row button,
-.mobile-password-heading button { padding: 0; border: 0; background: transparent; color: #3770c1; font: inherit; font-size: 12px; font-weight: 550; cursor: pointer; }
+.mobile-password-heading button { padding: 0; border: 0; background: transparent; color: #3971c2; font: inherit; font-size: 12px; font-weight: 550; cursor: pointer; }
 .login-forgot-row button:hover,
 .mobile-password-heading button:hover { color: #28589c; text-decoration: underline; }
 
@@ -331,7 +331,7 @@
   justify-content: center;
   border: 0;
   border-radius: 12px;
-  background: #3770c1;
+  background: #3971c2;
   color: #fff;
   font-family: inherit;
   font-size: 14px;
@@ -390,7 +390,7 @@
 }
 
 .login-card-footer a,
-.mobile-login-back a { color: #3770c1; font-weight: 600; text-decoration: none; }
+.mobile-login-back a { color: #3971c2; font-weight: 600; text-decoration: none; }
 .login-card-footer a:hover,
 .mobile-login-back a:hover { text-decoration: underline; }
 
@@ -435,7 +435,7 @@
 }
 
 .forgot-close:hover { background: #f5f0e6; color: #1a1917; }
-.forgot-icon { width: 48px; height: 48px; margin-bottom: 15px; display: grid; place-items: center; border-radius: 13px; background: rgba(55, 112, 193, .1); color: #3770c1; }
+.forgot-icon { width: 48px; height: 48px; margin-bottom: 15px; display: grid; place-items: center; border-radius: 13px; background: rgba(57, 113, 194, .1); color: #3971c2; }
 .forgot-icon svg { width: 24px; height: 24px; }
 .forgot-dialog h2 { margin: 0 0 7px; color: #1a1917; font-size: 19px; font-weight: 750; }
 .forgot-dialog p { margin: 0 0 19px; color: #6b6862; font-size: 13px; line-height: 1.65; }
@@ -452,7 +452,7 @@
 
 .login-toast {
   padding: 13px 16px;
-  border: 1px solid rgba(55, 112, 193, .35);
+  border: 1px solid rgba(57, 113, 194, .35);
   border-radius: 12px;
   background: #0c1527;
   color: #e6f3ff;
@@ -481,7 +481,7 @@
   .mobile-login-brand { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
   .mobile-login-brand img { width: auto; height: 24px; filter: brightness(0) invert(1); }
   .mobile-login-title { position: relative; z-index: 1; text-align: center; }
-  .mobile-login-title > span { display: block; margin-bottom: 5px; color: #40b8fd; font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+  .mobile-login-title > span { display: block; margin-bottom: 5px; color: #38b6ff; font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
   .mobile-login-title h1 { margin: 0; color: #fff; font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
 
   .mobile-login-card { position: relative; z-index: 2; flex: 1; margin-top: -12px; padding: 24px 24px 25px; border-radius: 28px 28px 0 0; background: #faf8f4; box-shadow: 0 -8px 25px rgba(0, 0, 0, .08); }
@@ -500,7 +500,7 @@
   .mobile-login-divider { margin: 16px 0; }
   .mobile-login-divider small { font-size: 11px; }
   .mobile-login-content > .login-google { min-height: 44px; }
-  .mobile-login-back { margin: 16px 0 0; color: #3770c1; font-size: 11px; text-align: center; }
+  .mobile-login-back { margin: 16px 0 0; color: #3971c2; font-size: 11px; text-align: center; }
   .login-error { font-size: 11px; }
 }
 

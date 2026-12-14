@@ -3,8 +3,8 @@ tailwind.config = {
     extend: {
       fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
       colors: {
-        primary: '#3770c1',
-        secondary: '#40b8fd',
+        primary: '#3971c2',
+        secondary: '#38b6ff',
         softblue: '#f0f7ff',
       },
     },

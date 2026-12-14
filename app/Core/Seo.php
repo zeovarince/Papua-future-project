@@ -37,7 +37,7 @@ final class Seo
             'name' => $title,
             'description' => $description,
             'url' => $canonical,
-            'inLanguage' => 'id-ID',
+            'inLanguage' => Language::current() === 'en' ? 'en-US' : 'id-ID',
             'isPartOf' => [
                 '@type' => 'WebSite',
                 'name' => $organization['name'],
@@ -52,7 +52,7 @@ final class Seo
                 '@type' => 'WebSite',
                 'name' => $organization['name'],
                 'url' => self::absoluteUrl('/'),
-                'inLanguage' => 'id-ID',
+                'inLanguage' => Language::current() === 'en' ? 'en-US' : 'id-ID',
                 'publisher' => ['@id' => self::absoluteUrl('/') . '#organization'],
             ];
         } elseif ($page === 'news-detail' && is_array($data['post'] ?? null)) {

@@ -6,6 +6,7 @@ const PAGE_GROUPS = {
     ['.about-grid > div:last-child', '.pfp-tag,.pfp-title,.pfp-divider,.pfp-body', 'fade-up'],
     ['.founder-grid', '.founder-photo-wrap', 'scale-in'],
     ['.founder-story', ':scope > *', 'fade-up'],
+    ['#penghargaan .partner-logo-grid', '.partner-logo-card', 'fade-up', true],
     ['#penghargaan .awards-grid', '.award-card', 'fade-up', true],
     ['#dampak .impact-header', ':scope > *', 'fade-up'],
     ['#dampak .impact-grid', '.impact-item', 'fade-up', true],

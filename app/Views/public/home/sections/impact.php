@@ -8,7 +8,7 @@
 </div>
 <div class="impact-grid">
 <div class="impact-item">
-<div class="impact-num" data-count="700"><span data-count-value>700</span><sup>+</sup></div>
+<div class="impact-num" data-count="1000"><span data-count-value>1000</span><sup>+</sup></div>
 <div class="impact-label">Anak terjangkau</div>
 <div class="impact-sub">di Papua Barat</div>
 </div>

@@ -1,10 +1,12 @@
 <section class="pfp-section" id="penghargaan">
 <div class="pfp-container">
 <div data-inline-style="home-4">
-<span class="pfp-tag">Kepercayaan yang kami emban</span>
-<h2 class="pfp-title">Kerja kami diakui, tapi bukan itu yang mendorong kami.</h2>
+<span class="pfp-tag">Kolaborasi</span>
+<h2 class="pfp-title">Dipercaya oleh mitra, bergerak bersama untuk anak Papua.</h2>
 <div class="pfp-divider" data-inline-style="home-5"></div>
+<p class="pfp-body">Kami bergerak bersama lembaga, organisasi, dan komunitas untuk membuka lebih banyak kesempatan bagi anak-anak Papua Barat.</p>
 </div>
+<?php require APP_ROOT . '/app/Views/partials/public/partner-logo-grid.php'; ?>
 <div class="awards-grid">
 <div class="award-card">
 <div class="award-icon award-icon-gold">

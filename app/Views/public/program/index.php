@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 $programRows = array_chunk($programs, 3);
 $programStats = [
-    ['value' => '700+', 'label' => 'Anak terjangkau', 'sub' => 'di Papua Barat'],
+    ['value' => '1000+', 'label' => 'Anak terjangkau', 'sub' => 'di Papua Barat'],
     ['value' => '13', 'label' => 'Kampung binaan', 'sub' => 'Mansinam dan sekitarnya'],
     ['value' => '250+', 'label' => 'Relawan aktif', 'sub' => 'dari seluruh Indonesia'],
     ['value' => '2020', 'label' => 'Mulai bergerak', 'sub' => 'Every Child Matters'],

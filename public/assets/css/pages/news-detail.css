@@ -17,8 +17,8 @@ html { scroll-behavior: smooth; }
       border-color: transparent; box-shadow: none;
     }
     .navbar.scrolled .nav-link { color: #1a1f2e; }
-    .navbar.scrolled .nav-link:hover { color: #40b8fd; }
-    .navbar.scrolled .nav-link.active { color: #3770c1; }
+    .navbar.scrolled .nav-link:hover { color: #38b6ff; }
+    .navbar.scrolled .nav-link.active { color: #3971c2; }
     .nav-inner {
       max-width: 1200px; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center;
@@ -31,32 +31,32 @@ html { scroll-behavior: smooth; }
       text-decoration: none; transition: color 0.15s;
       position: relative; padding-bottom: 2px;
     }
-    .nav-link:hover { color: #40b8fd; }
-    .nav-link.active { color: #40b8fd; }
+    .nav-link:hover { color: #38b6ff; }
+    .nav-link.active { color: #38b6ff; }
     .nav-link.active::after {
       content: ''; position: absolute;
       bottom: -4px; left: 0; right: 0;
-      height: 2px; background: #40b8fd; border-radius: 2px;
+      height: 2px; background: #38b6ff; border-radius: 2px;
     }
-    .navbar.scrolled .nav-link.active { color: #3770c1; }
-    .navbar.scrolled .nav-link.active::after { background: #3770c1; }
+    .navbar.scrolled .nav-link.active { color: #3971c2; }
+    .navbar.scrolled .nav-link.active::after { background: #3971c2; }
     .nav-cta {
-      background: white; color: #3770c1; padding: 8px 22px; border-radius: 999px;
+      background: white; color: #3971c2; padding: 8px 22px; border-radius: 999px;
       font-size: 14px; font-weight: 700; text-decoration: none;
       transition: background 0.15s, color 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-    .nav-cta:hover { background: #40b8fd; color: white; }
-    .navbar.scrolled .nav-cta { background: #3770c1; color: white; }
-    .navbar.scrolled .nav-cta:hover { background: #40b8fd; }
+    .nav-cta:hover { background: #38b6ff; color: white; }
+    .navbar.scrolled .nav-cta { background: #3971c2; color: white; }
+    .navbar.scrolled .nav-cta:hover { background: #38b6ff; }
 
     /* ── SHARED TOKENS ── */
     .pfp-section     { padding: 80px 0; }
     .pfp-section-alt { background: #f0f7ff; }
     .pfp-container   { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
     .pfp-tag         { display: inline-block; font-size: 12px; font-weight: 700;
-                       letter-spacing: .08em; color: #3770c1;
+                       letter-spacing: .08em; color: #3971c2;
                        text-transform: uppercase; margin-bottom: 12px; }
-    .pfp-divider     { width: 48px; height: 3px; background: #40b8fd;
+    .pfp-divider     { width: 48px; height: 3px; background: #38b6ff;
                        border-radius: 2px; margin: 14px 0 22px; }
     .pfp-title       { font-size: 34px; font-weight: 800; line-height: 1.2;
                        color: #1a1f2e; margin-bottom: 14px; }
@@ -144,7 +144,7 @@ html { scroll-behavior: smooth; }
       align-items: center;
       gap: 8px;
     }
-    .sidebar-label svg { color: #40b8fd; flex-shrink: 0; }
+    .sidebar-label svg { color: #38b6ff; flex-shrink: 0; }
     .sidebar-value {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 15px;
@@ -180,7 +180,7 @@ html { scroll-behavior: smooth; }
       margin-bottom: 4px;
       transition: color 0.15s;
     }
-    .sidebar-news-title:hover { color: #3770c1; }
+    .sidebar-news-title:hover { color: #3971c2; }
     .sidebar-news-date {
       font-family: 'Inter', sans-serif;
       font-size: 11px;
@@ -203,8 +203,8 @@ html { scroll-behavior: smooth; }
     }
     .news-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 14px 40px rgba(55,112,193,0.12);
-      border-color: #40b8fd;
+      box-shadow: 0 14px 40px rgba(57, 113, 194,0.12);
+      border-color: #38b6ff;
     }
     .news-img {
       height: 200px;
@@ -230,7 +230,7 @@ html { scroll-behavior: smooth; }
       font-family: 'Inter', sans-serif; font-size: 12px;
       color: #9ca3af; margin-bottom: 8px;
     }
-    .news-meta svg { color: #40b8fd; }
+    .news-meta svg { color: #38b6ff; }
     .news-card h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 17px; font-weight: 700;
@@ -247,10 +247,10 @@ html { scroll-behavior: smooth; }
     .news-link {
       display: inline-flex; align-items: center; gap: 5px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px; font-weight: 600; color: #3770c1;
+      font-size: 13px; font-weight: 600; color: #3971c2;
       text-decoration: none; transition: color 0.15s;
     }
-    .news-link:hover { color: #40b8fd; text-decoration: underline; }
+    .news-link:hover { color: #38b6ff; text-decoration: underline; }
 
     /* ── FOOTER WAVE ── */
     .footer-wave {
@@ -293,12 +293,12 @@ html { scroll-behavior: smooth; }
     .article-photo-grid figcaption { margin-top:6px; color:#6b7280; font-size:13px; }
     .article-detail-sidebar { position:sticky; top:100px; }
     .article-detail-sidebar .sidebar-info-title { margin:0 0 20px; }
-    .article-detail-sidebar .sidebar-news-thumb { overflow:hidden; background:linear-gradient(135deg,#3770c1,#40b8fd); color:#fff; font-size:11px; font-weight:800; }
+    .article-detail-sidebar .sidebar-news-thumb { overflow:hidden; background:linear-gradient(135deg,#3971c2,#38b6ff); color:#fff; font-size:11px; font-weight:800; }
     .article-detail-sidebar .sidebar-news-thumb img { width:100%; height:100%; object-fit:cover; }
     .article-share { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:40px; padding-top:22px; border-top:1px solid #e2eaf6; }
     .article-share > span:first-child { margin-right:4px; color:#374151; font-weight:700; }
-    .article-share a, .article-share button { border:1px solid #dbe7f2; border-radius:999px; padding:9px 14px; background:#fff; color:#3770c1; font:inherit; font-size:13px; text-decoration:none; cursor:pointer; }
-    .article-share a:hover, .article-share button:hover { border-color:#40b8fd; background:#f0f7ff; }
+    .article-share a, .article-share button { border:1px solid #dbe7f2; border-radius:999px; padding:9px 14px; background:#fff; color:#3971c2; font:inherit; font-size:13px; text-decoration:none; cursor:pointer; }
+    .article-share a:hover, .article-share button:hover { border-color:#38b6ff; background:#f0f7ff; }
     .copy-toast { display:none; color:#1f6a4c; font-size:13px; }
     .copy-toast.is-visible { display:inline; }
     .news-related-section .news-grid { margin-top:32px; }

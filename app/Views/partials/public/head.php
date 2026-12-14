@@ -6,7 +6,7 @@
 <meta name="description" content="<?= e($seo['description'] ?? '') ?>">
 <meta name="robots" content="<?= e($seo['robots'] ?? 'noindex,nofollow') ?>">
 <link rel="canonical" href="<?= e($seo['canonical'] ?? '') ?>">
-<meta property="og:locale" content="id_ID">
+<meta property="og:locale" content="<?= ($language ?? 'id') === 'en' ? 'en_US' : 'id_ID' ?>">
 <meta property="og:type" content="<?= e($seo['type'] ?? 'website') ?>">
 <meta property="og:site_name" content="Papua Future Project">
 <meta property="og:title" content="<?= e($seo['title'] ?? $title ?? 'Papua Future Project') ?>">
