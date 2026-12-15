@@ -9,7 +9,9 @@
         <?= $content ?>
     </main>
     <?php require APP_ROOT . '/app/Views/partials/public/footer.php'; ?>
+    <?php require APP_ROOT . '/app/Views/partials/public/assistant.php'; ?>
     <script src="<?= asset('js/main.js') ?>" defer></script>
+    <script src="<?= asset('js/assistant.js') ?>" defer></script>
     <script src="<?= asset('js/pages/hero-slider.js') ?>" defer></script>
     <?php if (!empty($script)): ?>
         <script src="<?= asset($script) ?>" defer></script>

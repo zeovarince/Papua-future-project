@@ -52,5 +52,5 @@ INSERT INTO partners (name, logo_path, sort_order, is_active) VALUES
 ('PATTIRO', 'img/partners/satuan/39_PATTIRO.png', 39, 1),
 ('Sa Perempuan Papua', 'img/partners/satuan/40_Sa_Perempuan_Papua.png', 40, 1),
 ('Bentara Papua', 'img/partners/satuan/41_Bentara_Papua.png', 41, 1),
-('Alternatifa', NULL, 42, 0),
-('Power Employment', NULL, 43, 0);
+('Alternatifa', 'img/partners/satuan/42_Alternatifa.png', 42, 1),
+('PPI Wageningen EuroPowerment', 'img/partners/satuan/43_EuroPowerment.jpeg', 43, 1);

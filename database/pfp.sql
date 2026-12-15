@@ -428,8 +428,11 @@ UNION ALL SELECT 'DPD RI', 'img/partners/satuan/38_DPD_RI.png', 38, 1 FROM DUAL 
 UNION ALL SELECT 'PATTIRO', 'img/partners/satuan/39_PATTIRO.png', 39, 1 FROM DUAL WHERE @pfp_seed_partners = 1
 UNION ALL SELECT 'Sa Perempuan Papua', 'img/partners/satuan/40_Sa_Perempuan_Papua.png', 40, 1 FROM DUAL WHERE @pfp_seed_partners = 1
 UNION ALL SELECT 'Bentara Papua', 'img/partners/satuan/41_Bentara_Papua.png', 41, 1 FROM DUAL WHERE @pfp_seed_partners = 1
-UNION ALL SELECT 'Alternatifa', NULL, 42, 0 FROM DUAL WHERE @pfp_seed_partners = 1
-UNION ALL SELECT 'Power Employment', NULL, 43, 0 FROM DUAL WHERE @pfp_seed_partners = 1;
+UNION ALL SELECT 'Alternatifa', 'img/partners/satuan/42_Alternatifa.png', 42, 1 FROM DUAL WHERE @pfp_seed_partners = 1
+UNION ALL SELECT 'PPI Wageningen EuroPowerment', 'img/partners/satuan/43_EuroPowerment.jpeg', 43, 1 FROM DUAL WHERE @pfp_seed_partners = 1;
+
+UPDATE partners SET name = 'Alternatifa', logo_path = 'img/partners/satuan/42_Alternatifa.png', is_active = 1 WHERE sort_order = 42;
+UPDATE partners SET name = 'PPI Wageningen EuroPowerment', logo_path = 'img/partners/satuan/43_EuroPowerment.jpeg', is_active = 1 WHERE sort_order = 43;
 
 INSERT IGNORE INTO schema_migrations (migration) VALUES
   ('0010_seed_news_and_faqs.sql'),

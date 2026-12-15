@@ -16,6 +16,7 @@ use App\Controllers\Admin\GalleryController;
 use App\Controllers\Admin\MessageController;
 use App\Controllers\Admin\TeamController;
 use App\Controllers\Public\AboutController;
+use App\Controllers\Public\AssistantController;
 use App\Controllers\Public\ContactController;
 use App\Controllers\Public\HomeController;
 use App\Controllers\Public\JoinController;
@@ -44,6 +45,7 @@ $router->get('/bergabung/relawan/{batchId}', static fn ($request, string $batchI
 $router->get('/kontak', static fn () => (new ContactController())->index());
 $router->post('/kontak', static fn ($request) => (new ContactController())->store($request), [$csrf]);
 $router->post('/language', static fn ($request) => (new LanguageController())->update($request), [$csrf]);
+$router->post('/api/assistant', static fn ($request) => (new AssistantController())->reply($request), [$csrf]);
 $router->get('/admin/login', static fn () => (new AuthController())->showLogin());
 $router->post('/admin/login', static fn ($request) => (new AuthController())->login($request), [$csrf]);
 $router->post('/admin/logout', static fn () => (new AuthController())->logout(), [$auth, $csrf]);

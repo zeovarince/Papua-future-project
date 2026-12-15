@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="<?= asset('css/tokens.css') ?>">
 <link rel="stylesheet" href="<?= asset('css/base.css') ?>">
 <link rel="stylesheet" href="<?= asset('css/layout.css') ?>">
+<link rel="stylesheet" href="<?= asset('css/assistant.css') ?>">
 <link rel="stylesheet" href="<?= asset('css/components.css') ?>">
 <link rel="stylesheet" href="<?= asset('css/inline-overrides.css') ?>">
 <?php if (!empty($stylesheet)): ?>

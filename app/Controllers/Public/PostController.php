@@ -23,6 +23,7 @@ final class PostController
             'title' => 'Berita & Kegiatan — Papua Future Project',
             'page' => 'news',
             'stylesheet' => 'css/pages/news.css',
+            'script' => 'js/pages/media-archive.js',
             'posts' => array_slice($stories, $featured === null ? 0 : 1),
             'featured' => $featured,
             'awards' => array_values(array_filter($allPosts, static fn (array $post): bool => $post['category'] === 'AWARD')),

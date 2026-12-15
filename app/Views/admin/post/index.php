@@ -20,7 +20,7 @@ $totalPosts = count($posts);
 ?>
 
 <div class="post-category-actions" aria-label="Tambah konten berdasarkan kategori">
-    <span>Tambah konten:</span>
+    <span class="post-category-actions-label">Tambah konten:</span>
     <a class="btn btn-secondary btn-sm" href="<?= url('/admin/berita/tambah?category=ACTIVITY') ?>">Kegiatan</a>
     <a class="btn btn-secondary btn-sm" href="<?= url('/admin/berita/tambah?category=AWARD') ?>">Penghargaan</a>
     <a class="btn btn-secondary btn-sm" href="<?= url('/admin/berita/tambah?category=MEDIA') ?>">Liputan media</a>

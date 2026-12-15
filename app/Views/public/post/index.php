@@ -89,65 +89,115 @@ $dateLabel = static fn (array $post): string => !empty($post['published_at'])
     </div>
 </section>
 
-<?php if ($awards !== [] || $media !== []): ?>
+<?php if ($awards !== []): ?>
 <section class="pfp-section news-recognition-section">
     <div class="pfp-container">
         <span class="pfp-tag">Penghargaan dan liputan</span>
         <h2 class="pfp-title">Catatan apresiasi dan cerita di media.</h2>
         <div class="pfp-divider"></div>
-        <div class="award-media-grid">
-            <?php if ($awards !== []): ?><div class="recognition-column">
-                <h3 class="news-recognition-title">Penghargaan</h3>
-                <?php foreach ($awards as $award): ?>
-                    <?php
-                        $awardText = mb_strtolower((string) ($award['meta_label'] ?? '') . ' ' . (string) $award['title']);
-                        $awardLogo = !empty($award['cover_image'])
-                            ? url('/uploads/' . ltrim($award['cover_image'], '/'))
-                            : (str_contains($awardText, 'unicef')
-                                ? asset('img/partners/UNICEF_Logo.png')
-                                : (str_contains($awardText, 'kemenkes')
-                                    ? asset('img/partners/kemenkes.png')
-                                    : (str_contains($awardText, 'astra') || str_contains($awardText, 'satu indonesia')
-                                        ? asset('img/partners/id-astra-2.png')
-                                        : null)));
-                    ?>
-                    <article class="award-item">
-                        <?php if ($awardLogo !== null): ?><div class="award-logo">
-                                <img src="<?= e($awardLogo) ?>" alt="Logo <?= e($award['meta_label'] ?: $award['title']) ?>" loading="lazy">
-                        </div><?php endif; ?>
-                        <div class="recognition-copy">
-                            <h4><?= e($award['meta_label'] ?: $award['title']) ?></h4>
-                            <?php if (trim((string) ($award['excerpt'] ?? '')) !== ''): ?><p><?= e($award['excerpt']) ?></p><?php endif; ?>
-                            <a class="media-link" href="<?= url('/berita/' . rawurlencode($award['slug'])) ?>">Lihat detail</a>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div><?php endif; ?>
-
-            <?php if ($media !== []): ?><div class="recognition-column">
-                <h3 class="news-recognition-title">Liputan media</h3>
-                <?php foreach ($media as $item): ?>
-                    <article class="media-item">
-                        <div class="media-header">
-                            <?php if (!empty($item['cover_image']) || trim((string) ($item['source_name'] ?? '')) !== ''): ?><div class="media-source">
-                                <?php if (!empty($item['cover_image'])): ?>
-                                    <img src="<?= e(url('/uploads/' . ltrim($item['cover_image'], '/'))) ?>" alt="<?= e($item['source_name'] ?? '') ?>" loading="lazy">
-                                <?php endif; ?>
-                                <?php if (trim((string) ($item['source_name'] ?? '')) !== ''): ?><span class="media-name"><?= e($item['source_name']) ?></span><?php endif; ?>
-                            </div><?php endif; ?>
-                            <time class="media-date" datetime="<?= e(date('Y-m-d', strtotime((string) $item['published_at']))) ?>"><?= e($dateLabel($item)) ?></time>
-                        </div>
-                        <h4 class="media-title"><?= e($item['title']) ?></h4>
-                        <?php if (trim((string) ($item['excerpt'] ?? '')) !== ''): ?><p><?= e($item['excerpt']) ?></p><?php endif; ?>
-                        <?php if (!empty($item['source_url'])): ?>
-                            <a class="media-link" href="<?= e($item['source_url']) ?>" target="_blank" rel="noopener noreferrer">Baca liputan</a>
-                        <?php else: ?>
-                            <a class="media-link" href="<?= url('/berita/' . rawurlencode($item['slug'])) ?>">Baca liputan</a>
-                        <?php endif; ?>
-                    </article>
-                <?php endforeach; ?>
-            </div><?php endif; ?>
+        <div class="recognition-awards-grid">
+            <?php foreach ($awards as $award): ?>
+                <?php
+                    $awardText = mb_strtolower((string) ($award['meta_label'] ?? '') . ' ' . (string) $award['title']);
+                    $awardLogo = !empty($award['cover_image'])
+                        ? url('/uploads/' . ltrim($award['cover_image'], '/'))
+                        : (str_contains($awardText, 'unicef')
+                            ? asset('img/partners/UNICEF_Logo.png')
+                            : (str_contains($awardText, 'kemenkes')
+                                ? asset('img/partners/kemenkes.png')
+                                : (str_contains($awardText, 'astra') || str_contains($awardText, 'satu indonesia')
+                                    ? asset('img/partners/id-astra-2.png')
+                                    : null)));
+                ?>
+                <article class="award-item">
+                    <?php if ($awardLogo !== null): ?><div class="award-logo">
+                            <img src="<?= e($awardLogo) ?>" alt="Logo <?= e($award['meta_label'] ?: $award['title']) ?>" loading="lazy">
+                    </div><?php endif; ?>
+                    <div class="recognition-copy">
+                        <h4><?= e($award['meta_label'] ?: $award['title']) ?></h4>
+                        <?php if (trim((string) ($award['excerpt'] ?? '')) !== ''): ?><p><?= e($award['excerpt']) ?></p><?php endif; ?>
+                        <a class="media-link" href="<?= url('/berita/' . rawurlencode($award['slug'])) ?>">Lihat detail</a>
+                    </div>
+                </article>
+            <?php endforeach; ?>
         </div>
+    </div>
+</section>
+<?php endif; ?>
+
+<?php if ($media !== []): ?>
+<section class="pfp-section pfp-section-alt media-archive-section" aria-labelledby="mediaArchiveTitle">
+    <div class="pfp-container">
+        <div class="media-archive-heading">
+            <div>
+                <span class="pfp-tag">Suara tentang PFP</span>
+                <h2 class="pfp-title" id="mediaArchiveTitle">Papua Future Project di berbagai media.</h2>
+                <p class="media-archive-intro">Kumpulan artikel, profil, dan video yang mengangkat perjalanan serta kolaborasi kami.</p>
+            </div>
+            <span class="media-archive-total" data-media-count aria-live="polite"><?= count($media) ?> liputan</span>
+        </div>
+        <div class="pfp-divider"></div>
+
+        <div class="media-archive-tools" role="search" aria-label="Cari liputan media">
+            <label class="media-search-field">
+                <span class="media-search-icon" aria-hidden="true">⌕</span>
+                <input type="search" data-media-search placeholder="Cari judul atau nama media…" aria-label="Cari judul atau nama media">
+            </label>
+            <label class="media-filter-field">
+                <span>Tahun</span>
+                <select data-media-year aria-label="Filter tahun liputan">
+                    <option value="">Semua tahun</option>
+                    <?php
+                    $mediaYears = array_values(array_unique(array_map(
+                        static fn (array $item): string => date('Y', strtotime((string) $item['published_at'])),
+                        array_filter($media, static fn (array $item): bool => !in_array(($item['meta_label'] ?? ''), ['MEDIA_ARCHIVE', 'MEDIA_REFERENCE'], true))
+                    )));
+                    rsort($mediaYears, SORT_NUMERIC);
+                    foreach ($mediaYears as $year): ?>
+                        <option value="<?= e($year) ?>"><?= e($year) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <label class="media-filter-field">
+                <span>Jenis</span>
+                <select data-media-type aria-label="Filter jenis liputan">
+                    <option value="">Semua jenis</option>
+                    <option value="video">Video</option>
+                    <option value="article">Artikel &amp; profil</option>
+                    <option value="reference">Referensi media</option>
+                    <option value="context">Bacaan terkait</option>
+                    <option value="archive">Arsip media</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="media-archive-grid" data-media-grid>
+            <?php foreach ($media as $item): ?>
+                <?php
+                    $mediaUrl = trim((string) ($item['source_url'] ?? ''));
+                    $isVideo = preg_match('~(?:youtube\.com|youtu\.be|video\.tribunnews\.com)~i', $mediaUrl) === 1;
+                    $isMediaArchive = ($item['meta_label'] ?? '') === 'MEDIA_ARCHIVE';
+                    $isMediaContext = ($item['meta_label'] ?? '') === 'MEDIA_CONTEXT';
+                    $isMediaReference = ($item['meta_label'] ?? '') === 'MEDIA_REFERENCE';
+                    $mediaYear = ($isMediaArchive || $isMediaReference) ? '' : date('Y', strtotime((string) $item['published_at']));
+                    $mediaSource = trim((string) ($item['source_name'] ?? 'Liputan media'));
+                    $mediaType = $isMediaArchive ? 'archive' : ($isMediaContext ? 'context' : ($isMediaReference ? 'reference' : ($isVideo ? 'video' : 'article')));
+                ?>
+                <article class="media-archive-card" data-media-card data-year="<?= e($mediaYear) ?>" data-type="<?= e($mediaType) ?>" data-search="<?= e(mb_strtolower($item['title'] . ' ' . $mediaSource . ' ' . (string) ($item['excerpt'] ?? ''), 'UTF-8')) ?>">
+                    <div class="media-card-topline">
+                        <span class="media-outlet"><?= e($mediaSource) ?></span>
+                        <span class="media-kind"><?= $isMediaArchive ? 'Arsip media' : ($isMediaContext ? 'Bacaan terkait' : ($isMediaReference ? 'Referensi media' : ($isVideo ? 'Video' : 'Artikel'))) ?></span>
+                    </div>
+                    <?php if ($isMediaArchive): ?><span class="media-card-date">Arsip</span><?php elseif ($isMediaReference): ?><span class="media-card-date">Tanggal tidak tersedia</span><?php else: ?><time class="media-card-date" datetime="<?= e($mediaYear) ?>"><?= e($mediaYear) ?></time><?php endif; ?>
+                    <h3><?= e($item['title']) ?></h3>
+                    <?php if (trim((string) ($item['excerpt'] ?? '')) !== ''): ?><p><?= e($item['excerpt']) ?></p><?php endif; ?>
+                    <a class="media-card-link" href="<?= e($mediaUrl !== '' ? $mediaUrl : url('/berita/' . rawurlencode($item['slug']))) ?>" target="_blank" rel="noopener noreferrer">
+                        <?= $isMediaArchive ? 'Jelajahi arsip' : ($isMediaContext ? 'Baca konteks' : ($isVideo ? 'Tonton liputan' : 'Baca liputan asli')) ?> <span aria-hidden="true">↗</span>
+                    </a>
+                </article>
+            <?php endforeach; ?>
+        </div>
+        <p class="media-archive-empty" data-media-empty hidden>Tidak ada liputan yang cocok. Coba kata kunci atau filter tahun lain.</p>
     </div>
 </section>
 <?php endif; ?>
