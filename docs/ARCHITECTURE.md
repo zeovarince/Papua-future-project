@@ -499,6 +499,8 @@ Fase migrasi UI mempertahankan Tailwind Play CDN dari HTML lama untuk menjaga ut
 
 Model menggunakan cache data publik selama 60 detik. APCu dipakai bila tersedia; bila tidak, cache memakai file di `storage/cache/`, sehingga tetap bekerja pada shared hosting tanpa Redis atau ekstensi tambahan. Cache hanya mencakup konten publik (Tentang Kami, tim yang dipublikasikan, batch publik, program, berita, foto dokumentasi, dan FAQ). Data login, pesan kontak, dan seluruh halaman admin tidak disimpan dalam cache.
 
+Asisten AI memakai snapshot cache dokumen publik PFP selama 5 menit melalui `AssistantKnowledgeBase` dan cache yang sama. Perubahan konten dari panel admin menghapus cache lewat `Cache::clearPublic()`. Saat menjawab, sistem mengambil dokumen terpilih dari Tentang Kami, program, tim, berita/kegiatan, FAQ, mitra, dan batch; status, deadline, serta tautan pendaftaran tetap dibaca langsung dari database untuk pertanyaan pendaftaran.
+
 Perubahan konten melalui panel admin membersihkan cache publik setelah berhasil disimpan. Perubahan langsung di phpMyAdmin akan terlihat setelah cache berakhir, paling lama 60 detik. `storage/.htaccess` menutup akses web ke file cache.
 
 Aset statis (CSS, JS, gambar) diberi versi lewat `?v=` dari waktu ubah file (fungsi `asset()`) dan disajikan dengan `Cache-Control` panjang. Query publik memakai indeks untuk kolom filter dan pengurutan; query daftar program dan berita hanya mengambil kolom kartu, bukan kolom isi `MEDIUMTEXT`. Gambar memakai `loading="lazy"`, kecuali foto hero.

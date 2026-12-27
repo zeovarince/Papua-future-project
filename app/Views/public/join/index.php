@@ -121,6 +121,12 @@ declare(strict_types=1);
                                             <?php else: ?>
                                                 <p class="join-path-status is-closed">Pendaftaran ditutup</p>
                                             <?php endif; ?>
+                                            <?php if (!empty($batch['registration_details'])): ?>
+                                                <p class="join-path-status"><?= e($batch['registration_details']) ?></p>
+                                            <?php endif; ?>
+                                            <?php if (!empty($batch['deadline_at'])): ?>
+                                                <p class="join-path-status">Deadline: <?= e(date('d-m-Y', strtotime((string) $batch['deadline_at']))) ?></p>
+                                            <?php endif; ?>
                                         </div>
                                         <?php if (!empty($batch['can_register'])): ?>
                                             <a class="join-path-button" href="<?= url('/bergabung/' . $item['slug'] . '/' . (int) $batch['id']) ?>" target="_blank" rel="noopener noreferrer">Daftar</a>

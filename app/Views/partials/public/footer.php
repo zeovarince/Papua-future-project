@@ -25,6 +25,7 @@
 <li><a class="hover:text-secondary transition" href="<?= url('/tentang') ?>">Tentang Kami</a></li>
 <li><a class="hover:text-secondary transition" href="<?= url('/program') ?>">Program</a></li>
 <li><a class="hover:text-secondary transition" href="<?= url('/berita') ?>">Berita</a></li>
+<li><a class="hover:text-secondary transition" href="<?= url('/donasi') ?>">Donasi</a></li>
 <li><a class="hover:text-secondary transition" href="<?= url('/bergabung') ?>">Jadi Relawan</a></li>
 </ul>
 </div>

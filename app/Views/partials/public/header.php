@@ -16,7 +16,10 @@
                 <a class="nav-link" href="<?= url('/berita') ?>">Berita</a>
                 <a class="nav-link" href="<?= url('/kontak') ?>">Kontak</a>
             </div>
-            <a class="nav-cta" href="<?= url('/bergabung') ?>">Jadi Relawan</a>
+            <div class="nav-actions">
+                <a class="nav-donate" href="<?= url('/donasi') ?>" <?= ($page ?? '') === 'donation' ? 'aria-current="page"' : '' ?>>Donasi</a>
+                <a class="nav-cta" href="<?= url('/bergabung') ?>">Jadi Relawan</a>
+            </div>
         </div>
     </div>
 </nav>

@@ -133,6 +133,11 @@ iframe {
     transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
   }
 
+  .nav-actions {
+    display: flex;
+    gap: 9px;
+  }
+
   .navbar.menu-open .nav-menu {
     opacity: 1;
     visibility: visible;
@@ -173,13 +178,34 @@ iframe {
 
   .nav-menu .nav-cta,
   .navbar.scrolled .nav-menu .nav-cta {
-    display: block;
-    padding: 12px 16px;
-    border-radius: 10px;
-    background: #1f5148;
+    display: inline-flex;
+    flex: 1;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #3971c2;
     color: #fff;
     text-align: center;
     box-shadow: none;
+    line-height: 1;
+  }
+
+  .nav-menu .nav-donate,
+  .navbar.scrolled .nav-menu .nav-donate {
+    display: inline-flex;
+    flex: 1;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border: 1px solid #3971c2;
+    border-radius: 999px;
+    background: #fff;
+    color: #3971c2;
+    text-align: center;
+    line-height: 1;
   }
 
   .navbar.menu-open .nav-toggle span:first-child {
@@ -235,10 +261,16 @@ iframe {
     font-size: 14px;
   }
 
-  .nav-menu .nav-cta {
-    padding-right: 15px;
-    padding-left: 15px;
-    font-size: 14px;
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .navbar .nav-menu .nav-actions > .nav-cta,
+  .navbar .nav-menu .nav-actions > .nav-donate {
+    min-height: 46px;
+    padding-right: 10px;
+    padding-left: 10px;
+    font-size: 13px;
   }
 
   .pfp-container {
@@ -281,12 +313,33 @@ iframe {
     transform: translate(-50%, -50%);
   }
 
-  .nav-menu .nav-cta {
+  .nav-actions {
     position: absolute;
     top: 50%;
     right: 24px;
+    display: flex;
+    gap: 10px;
     pointer-events: auto;
     transform: translateY(-50%);
+  }
+
+  .navbar .nav-menu .nav-actions > .nav-donate,
+  .navbar .nav-menu .nav-actions > .nav-cta {
+    position: static;
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 20px;
+    border-radius: 999px;
+    line-height: 1;
+    transform: none;
+  }
+
+  .nav-menu .nav-donate,
+  .nav-menu .nav-cta {
+    white-space: nowrap;
   }
 }
 

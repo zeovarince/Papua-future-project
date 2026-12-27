@@ -44,7 +44,10 @@ final class BatchController
             'page' => 'batch',
             'breadcrumb' => ['Admin', 'Batch', $batch === null ? 'Tambah' : 'Ubah'],
             'batch' => $batch,
-            'values' => Flash::get('old', $batch ?? ['batch_type' => 'INTERN', 'name' => '', 'google_form_url' => '']),
+            'values' => Flash::get('old', $batch ?? [
+                'batch_type' => 'INTERN', 'name' => '', 'google_form_url' => '',
+                'registration_details' => '', 'deadline_at' => '',
+            ]),
             'errors' => Flash::get('errors', []),
         ], 'admin');
     }
@@ -76,7 +79,14 @@ final class BatchController
             return Response::redirect($id === null ? '/admin/batch/tambah' : '/admin/batch/' . $id . '/ubah');
         }
         try {
-            Batch::save($values['batch_type'], $values['name'], $id, $values['google_form_url']);
+            Batch::save(
+                $values['batch_type'],
+                $values['name'],
+                $id,
+                $values['google_form_url'],
+                $values['registration_details'],
+                $values['deadline_at']
+            );
             Flash::set('success', 'Batch berhasil disimpan.');
             return Response::redirect('/admin/batch');
         } catch (PDOException $exception) {

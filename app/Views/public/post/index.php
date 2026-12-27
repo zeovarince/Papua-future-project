@@ -42,13 +42,13 @@ $dateLabel = static fn (array $post): string => !empty($post['published_at'])
             <span class="pfp-tag">Terbaru</span>
             <h2 class="pfp-title">Berita &amp; aktivitas Papua Future Project.</h2>
             <div class="pfp-divider"></div>
-            <a class="featured-card dynamic-featured-card" href="<?= url('/berita/' . rawurlencode($featured['slug'])) ?>">
-                <div class="featured-photo dynamic-featured-photo<?= empty($featured['cover_image']) ? ' is-empty' : '' ?>">
-                    <?php if (!empty($featured['cover_image'])): ?>
-                        <img src="<?= e(url('/uploads/' . ltrim($featured['cover_image'], '/'))) ?>" alt="Dokumentasi <?= e($featured['title']) ?>" loading="lazy">
-                    <?php endif; ?>
-                    <span class="badge <?= e($badgeClasses[$featured['category']] ?? 'badge-lapangan') ?>"><?= e($categoryLabels[$featured['category']] ?? 'Berita') ?></span>
-                </div>
+            <a class="featured-card dynamic-featured-card<?= empty($featured['cover_image']) ? ' is-text-only' : '' ?>" href="<?= url('/berita/' . rawurlencode($featured['slug'])) ?>">
+                <?php if (!empty($featured['cover_image'])): ?>
+                    <div class="featured-photo dynamic-featured-photo">
+                        <img src="<?= e(url('/uploads/' . ltrim((string) $featured['cover_image'], '/'))) ?>" alt="Dokumentasi <?= e($featured['title']) ?>" loading="lazy">
+                        <span class="badge <?= e($badgeClasses[$featured['category']] ?? 'badge-lapangan') ?>"><?= e($categoryLabels[$featured['category']] ?? 'Berita') ?></span>
+                    </div>
+                <?php endif; ?>
                 <div class="featured-body">
                     <span class="badge <?= e($badgeClasses[$featured['category']] ?? 'badge-lapangan') ?>"><?= e($categoryLabels[$featured['category']] ?? 'Berita') ?></span>
                     <h2 class="feat-title"><?= e($featured['title']) ?></h2>
@@ -68,15 +68,18 @@ $dateLabel = static fn (array $post): string => !empty($post['published_at'])
         <div class="pfp-divider"></div>
         <div class="news-grid">
             <?php foreach ($posts as $post): ?>
-                <article class="news-card">
+                <article class="news-card<?= empty($post['cover_image']) ? ' is-text-card' : '' ?>">
                     <a class="news-card-link" href="<?= url('/berita/' . rawurlencode($post['slug'])) ?>">
-                        <div class="news-img news-img-placeholder dynamic-news-photo<?= empty($post['cover_image']) ? ' is-empty' : '' ?>">
-                            <?php if (!empty($post['cover_image'])): ?>
-                                <img src="<?= e(url('/uploads/' . ltrim($post['cover_image'], '/'))) ?>" alt="Dokumentasi <?= e($post['title']) ?>" loading="lazy">
-                            <?php endif; ?>
-                            <span class="badge <?= e($badgeClasses[$post['category']] ?? 'badge-lapangan') ?>"><?= e($categoryLabels[$post['category']] ?? 'Berita') ?></span>
-                        </div>
+                        <?php if (!empty($post['cover_image'])): ?>
+                            <div class="news-img news-img-placeholder dynamic-news-photo">
+                                <img src="<?= e(url('/uploads/' . ltrim((string) $post['cover_image'], '/'))) ?>" alt="Dokumentasi <?= e($post['title']) ?>" loading="lazy">
+                                <span class="badge <?= e($badgeClasses[$post['category']] ?? 'badge-lapangan') ?>"><?= e($categoryLabels[$post['category']] ?? 'Berita') ?></span>
+                            </div>
+                        <?php endif; ?>
                         <div class="news-body">
+                            <?php if (empty($post['cover_image'])): ?>
+                                <span class="badge <?= e($badgeClasses[$post['category']] ?? 'badge-lapangan') ?>"><?= e($categoryLabels[$post['category']] ?? 'Berita') ?></span>
+                            <?php endif; ?>
                             <time class="news-meta" datetime="<?= e(date('Y-m-d', strtotime((string) $post['published_at']))) ?>"><?= e($dateLabel($post)) ?></time>
                             <h3><?= e($post['title']) ?></h3>
                             <?php if (trim((string) ($post['excerpt'] ?? '')) !== ''): ?><p><?= e($post['excerpt']) ?></p><?php endif; ?>
@@ -197,6 +200,7 @@ $dateLabel = static fn (array $post): string => !empty($post['published_at'])
                 </article>
             <?php endforeach; ?>
         </div>
+        <nav class="media-pagination" data-media-pagination aria-label="Navigasi halaman liputan" hidden></nav>
         <p class="media-archive-empty" data-media-empty hidden>Tidak ada liputan yang cocok. Coba kata kunci atau filter tahun lain.</p>
     </div>
 </section>

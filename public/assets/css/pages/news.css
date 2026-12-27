@@ -514,6 +514,47 @@ html { scroll-behavior: smooth; }
 .media-card-link:hover { color: #168bd1; }
 .media-archive-empty { padding: 28px; border: 1px dashed #cad8e6; border-radius: 16px; color: #64748b; text-align: center; }
 
+.media-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+.media-pagination[hidden] { display: none; }
+.media-page-btn {
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid #dbe6f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #2d4056;
+  cursor: pointer;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
+}
+.media-page-btn:hover:not(:disabled):not(.is-active) {
+  border-color: #38b6ff;
+  background: #f4fbff;
+  color: #2869bd;
+  transform: translateY(-1px);
+}
+.media-page-btn.is-active {
+  border-color: #3971c2;
+  background: #3971c2;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(57, 113, 194, .2);
+}
+.media-page-btn.is-nav { padding-inline: 16px; }
+.media-page-btn:disabled { cursor: not-allowed; opacity: .45; }
+.media-page-btn:focus-visible { outline: 3px solid rgba(56, 182, 255, .35); outline-offset: 2px; }
+.media-page-ellipsis { padding: 0 4px; color: #8293a6; font-weight: 700; }
+.media-archive-grid { scroll-margin-top: 110px; }
+
 @media (max-width: 920px) {
   .media-archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .media-archive-tools { grid-template-columns: minmax(220px, 1fr) 160px; }
@@ -526,6 +567,9 @@ html { scroll-behavior: smooth; }
   .media-archive-tools { grid-template-columns: 1fr; padding: 12px; }
   .media-search-field { grid-column: auto; }
   .media-archive-card { min-height: 0; padding: 21px; }
+  .media-pagination { gap: 6px; margin-top: 22px; }
+  .media-page-btn { min-width: 38px; min-height: 38px; padding: 0 10px; font-size: .84rem; }
+  .media-page-btn.is-nav { padding-inline: 12px; }
 }
     .media-link:hover { color: #38b6ff; }
 
@@ -580,15 +624,15 @@ html { scroll-behavior: smooth; }
     .hero-bg::before { content:''; position:absolute; inset:0; z-index:0; background:rgba(11,20,28,.58); }
     .hero-bg > :not(.wave-divider) { position:relative; z-index:1; }
     .hero-bg .wave-divider { z-index:1; }
-    .news-featured-section .featured-card { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); max-width:none; margin:28px 0 0; border-radius:24px; box-shadow:0 12px 36px rgba(27,48,66,.08); }
-    .news-featured-section .featured-card:hover { transform:translateY(-3px); box-shadow:0 18px 42px rgba(27,48,66,.12); }
+    .news-featured-section .featured-card { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); max-width:none; margin:28px 0 0; border-radius:30px; box-shadow:0 14px 40px rgba(27,48,66,.09); }
+    .news-featured-section .featured-card:hover { transform:translateY(-3px); box-shadow:0 22px 48px rgba(27,48,66,.13); }
     .news-featured-section .featured-photo { height:auto; min-height:390px; aspect-ratio:auto; background:#e9edef; }
     .dynamic-news-photo { background:#e9edef; }
     .news-list-section .news-img { height:auto; aspect-ratio:1 / 1; background:#e9edef; }
-    .news-card { border-radius:4px; box-shadow:none; transition:border-color .18s ease; }
-    .news-card:hover { transform:none; box-shadow:none; border-color:#87939b; }
+    .news-card { border-radius:26px; box-shadow:0 10px 28px rgba(27,48,66,.06); transition:transform .22s ease, box-shadow .22s ease, border-color .18s ease; }
+    .news-card:hover { transform:translateY(-4px); box-shadow:0 18px 42px rgba(27,48,66,.12); border-color:#38b6ff; }
     .news-card:hover .news-img-placeholder { transform:none; }
-    .badge { border-radius:3px; background:#eef1f3; color:#34414a; }
+    .badge { border-radius:999px; background:#eef1f3; color:#34414a; }
     .news-img .badge, .featured-photo .badge { top:10px; left:10px; }
     .news-recognition-section { background:#f3f4f4; }
     .award-media-grid { align-items:start; }
@@ -623,4 +667,73 @@ html { scroll-behavior: smooth; }
       .news-featured-section .featured-card { grid-template-columns:1fr; }
       .news-featured-section .featured-photo { height:280px; min-height:0; }
       .news-featured-section .featured-body { padding:24px; }
+    }
+
+    /* Text-only cards (belum ada cover): bentuk kartu tetap utuh tanpa area media. */
+    .news-card-link {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .news-card .news-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .news-card .news-link { margin-top: auto; }
+    .news-card-link > .news-img { flex-shrink: 0; }
+    .news-card.is-text-card {
+      border-top: 4px solid #3971c2;
+      border-radius: 26px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(27,48,66,.07);
+    }
+    .news-card.is-text-card:hover {
+      border-color: #38b6ff;
+      border-top-color: #3971c2;
+      box-shadow: 0 20px 46px rgba(27,48,66,.13);
+    }
+    .news-card.is-text-card .news-card-link { min-height: 260px; }
+    .news-card.is-text-card .news-body { padding: 30px 28px; }
+    .news-card.is-text-card .news-body > .badge {
+      align-self: flex-start;
+      margin-bottom: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eaf2fb;
+      color: #2f5f9e;
+    }
+    .news-card.is-text-card h3 {
+      font-size: 19px;
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+    .news-card.is-text-card p {
+      font-size: 14px;
+      line-height: 1.68;
+      margin-bottom: 18px;
+      -webkit-line-clamp: 3;
+    }
+    .news-featured-section .featured-card.is-text-only {
+      grid-template-columns: minmax(0, 1fr);
+      border-top: 4px solid #3971c2;
+      border-radius: 30px;
+      background: #fff;
+      box-shadow: 0 16px 44px rgba(27,48,66,.09);
+    }
+    .featured-card.is-text-only .featured-body {
+      padding: clamp(30px, 5vw, 56px);
+      justify-content: flex-start;
+    }
+    .featured-card.is-text-only .feat-title {
+      max-width: 860px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.22;
+      margin-bottom: 16px;
+    }
+    .featured-card.is-text-only .feat-excerpt {
+      max-width: 760px;
+      font-size: 16px;
+      line-height: 1.75;
+      margin-bottom: 26px;
     }

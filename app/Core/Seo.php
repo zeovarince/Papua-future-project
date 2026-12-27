@@ -139,6 +139,7 @@ final class Seo
             'program' => 'Kenali program Papua Future Project di Papua Barat: bimbingan belajar, literasi digital, pojok baca, kesehatan, dan pemberdayaan pemuda.',
             'news' => 'Berita dan kegiatan terbaru Papua Future Project, dokumentasi lapangan, penghargaan, serta liputan media.',
             'contact' => 'Hubungi Papua Future Project untuk pertanyaan, kolaborasi, informasi lokasi, dan dukungan bagi anak-anak di Papua Barat.',
+            'donation' => 'Dukung Papua Future Project dalam memperluas kesempatan pendidikan dan kesehatan bagi anak-anak di Papua Barat.',
             'join' => 'Lihat informasi pendaftaran internship dan relawan Papua Future Project di Manokwari, Papua Barat.',
             'join-success' => 'Konfirmasi penerimaan pendaftaran Papua Future Project.',
             'not-found' => 'Halaman yang Anda cari tidak ditemukan di website Papua Future Project.',

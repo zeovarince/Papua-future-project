@@ -104,13 +104,11 @@ $hasHeroCarousel = count($pageHeroSlides) > 1;
                         <h2 class="sidebar-info-title">Berita lainnya</h2>
                         <?php foreach ($related as $item): ?>
                             <article class="sidebar-news-item">
-                                <div class="sidebar-news-thumb">
-                                    <?php if (!empty($item['cover_image'])): ?>
-                                        <img src="<?= e(url('/uploads/' . ltrim($item['cover_image'], '/'))) ?>" alt="" loading="lazy">
-                                    <?php else: ?>
-                                        <span aria-hidden="true">PFP</span>
-                                    <?php endif; ?>
-                                </div>
+                                <?php if (!empty($item['cover_image'])): ?>
+                                    <div class="sidebar-news-thumb">
+                                        <img src="<?= e(url('/uploads/' . ltrim((string) $item['cover_image'], '/'))) ?>" alt="" loading="lazy">
+                                    </div>
+                                <?php endif; ?>
                                 <div>
                                     <a class="sidebar-news-title" href="<?= url('/berita/' . rawurlencode($item['slug'])) ?>"><?= e($item['title']) ?></a>
                                     <time class="sidebar-news-date" datetime="<?= e(date('Y-m-d', strtotime((string) $item['published_at']))) ?>"><?= e(date('d M Y', strtotime((string) $item['published_at']))) ?></time>
@@ -132,13 +130,18 @@ $hasHeroCarousel = count($pageHeroSlides) > 1;
             <div class="pfp-divider"></div>
             <div class="news-grid">
                 <?php foreach ($related as $item): ?>
-                    <article class="news-card">
+                    <article class="news-card<?= empty($item['cover_image']) ? ' is-text-card' : '' ?>">
                         <a class="news-card-link" href="<?= url('/berita/' . rawurlencode($item['slug'])) ?>">
-                            <div class="news-img news-img-placeholder dynamic-news-photo<?= empty($item['cover_image']) ? ' is-empty' : '' ?>">
-                                <?php if (!empty($item['cover_image'])): ?><img src="<?= e(url('/uploads/' . ltrim($item['cover_image'], '/'))) ?>" alt="" loading="lazy"><?php endif; ?>
-                                <span class="badge <?= e($categoryBadge[$item['category']] ?? 'badge-lapangan') ?>"><?= e($categoryLabels[$item['category']] ?? 'Berita') ?></span>
-                            </div>
+                            <?php if (!empty($item['cover_image'])): ?>
+                                <div class="news-img news-img-placeholder dynamic-news-photo">
+                                    <img src="<?= e(url('/uploads/' . ltrim((string) $item['cover_image'], '/'))) ?>" alt="Dokumentasi <?= e($item['title']) ?>" loading="lazy">
+                                    <span class="badge <?= e($categoryBadge[$item['category']] ?? 'badge-lapangan') ?>"><?= e($categoryLabels[$item['category']] ?? 'Berita') ?></span>
+                                </div>
+                            <?php endif; ?>
                             <div class="news-body">
+                                <?php if (empty($item['cover_image'])): ?>
+                                    <span class="badge <?= e($categoryBadge[$item['category']] ?? 'badge-lapangan') ?>"><?= e($categoryLabels[$item['category']] ?? 'Berita') ?></span>
+                                <?php endif; ?>
                                 <time class="news-meta" datetime="<?= e(date('Y-m-d', strtotime((string) $item['published_at']))) ?>"><?= e(date('d M Y', strtotime((string) $item['published_at']))) ?></time>
                                 <h3><?= e($item['title']) ?></h3>
                                 <p><?= e($item['excerpt']) ?></p>

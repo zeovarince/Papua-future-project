@@ -13,7 +13,15 @@ Pertahankan UI publik yang sudah ada sebagai referensi saat mengikuti tahapan mi
 - Publik: Beranda, Tentang Kami, Program dan detail, Berita & Kegiatan dan detail, Bergabung, Kontak.
 - Admin: dashboard bersidebar, pengelolaan Tentang Kami/tim/batch, program dan foto dokumentasi, berita dan foto dokumentasi, FAQ, serta pesan kontak.
 - Setiap batch punya tautan formulir eksternal dan sakelar buka/tutup sendiri. Tombol pendaftaran publik tampil jika link HTTP/HTTPS tersedia dan batch dibuka. Jawaban dikelola di layanan formulir yang ditautkan.
-- Ringkasan adalah halaman awal admin untuk melihat pesan belum dibaca, berita terbit, dan pesan terbaru. Pengaturan pendaftaran hanya ada di halaman Batch.
+- Asisten AI mengambil sumber publik PFP dari database dengan cache yang diperbarui saat Admin mengubah konten. Status pendaftaran, tanggal dibuka/ditutup, detail, deadline, dan tautan batch dibaca langsung dari database. Pencarian web PFP tersedia melalui Google Search Grounding Gemini, dibatasi topik PFP/Papua, dan perlu diaktifkan secara eksplisit.
+
+### Pencarian web untuk asisten AI
+
+Pencarian web dinonaktifkan jika `AI_WEB_SEARCH_ENABLED` tidak diatur ke `1`. Di lingkungan kerja ini, pencarian diaktifkan untuk pertanyaan dalam lingkup PFP/Papua agar Google Search Grounding berjalan bersama pencarian database, termasuk saat data internal sudah ditemukan. Pertanyaan pendaftaran membandingkan hasil web dengan status batch langsung dari database. Model pencarian bawaan adalah `gemini-3.8-flash`; `GEMINI_MODEL` tetap digunakan untuk jawaban tanpa pencarian. Batas spam umum chatbot tetap berlaku. Karena `.env` tidak masuk Git, atur `AI_WEB_SEARCH_ENABLED=1` lagi pada `.env` instalasi production.
+
+Grounding memberi hasil web dan sumber yang bisa dikutip, tetapi tidak merayapi setiap situs di internet. Akses API Google Search Grounding memerlukan tier/billing yang sesuai dan dapat menimbulkan biaya setelah kuota gratis; cek harga dan kuota terbaru sebelum mengaktifkannya. Model juga hanya dapat mengutip sumber publik yang ditemukan oleh pencarian.
+
+Ringkasan adalah halaman awal admin untuk melihat pesan belum dibaca, berita terbit, dan pesan terbaru. Pengaturan pendaftaran hanya ada di halaman Batch.
 
 Ruang lingkup lengkap dan keputusan produk ada di [`docs/PRD.md`](docs/PRD.md).
 
@@ -83,7 +91,21 @@ try {
 }
 ```
 
-Halaman publik tersedia di `/`, `/tentang`, `/program`, `/berita`, `/bergabung`, dan `/kontak`. Di lokal, login admin ada di `/admin/login` dan dashboard di `/admin`. Di production, isi `ADMIN_PATH` dengan jalur rahasia acak; URL admin akan mengikuti nilai itu.
+Halaman publik tersedia di `/`, `/tentang`, `/program`, `/berita`, `/bergabung`, `/kontak`, dan `/donasi`. Di lokal, login admin ada di `/admin/login` dan dashboard di `/admin`. Di production, isi `ADMIN_PATH` dengan jalur rahasia acak; URL admin akan mengikuti nilai itu.
+
+### Aktivasi donasi online
+
+Halaman donasi menggunakan Midtrans Snap dengan pengalihan ke halaman checkout yang di-host oleh Midtrans. Kunci tidak pernah dikirim ke browser. Tambahkan variabel berikut ke `.env` pada server, jangan masukkan nilainya ke Git:
+
+```dotenv
+MIDTRANS_SERVER_KEY=isi_server_key_dari_dashboard_midtrans
+MIDTRANS_SIGNATURE_KEY=isi_signature_secret_key_dari_dashboard_midtrans
+MIDTRANS_IS_PRODUCTION=false
+```
+
+Gunakan `false` saat uji coba Sandbox. Setelah akun merchant disetujui dan seluruh pengujian lulus, ubah `MIDTRANS_IS_PRODUCTION=true` dan ganti kedua kunci dengan kredensial Production. `APP_URL` production harus berupa alamat HTTPS yang benar. Atur URL notifikasi pembayaran di dashboard Midtrans menjadi `https://domain-pfp/api/donasi/notifikasi`. Finish URL transaksi dikirim untuk setiap pembayaran. Metode yang tampil, termasuk kartu internasional, mengikuti metode yang diaktifkan dan disetujui untuk akun merchant. Transaksi dicatat di tabel `donations` tanpa menyimpan nama atau email donatur.
+
+Jalankan `php bin/migrate.php` untuk membuat tabel transaksi. Pembayaran baru tidak dapat dimulai sebelum kunci dan pengaturan merchant tersedia. Uji callback pembayaran di Sandbox pada staging dengan alamat HTTPS yang dapat dijangkau, termasuk status berhasil, menunggu, gagal, dan refund, sebelum mengaktifkan Production. Untuk menerima donasi internasional, aktifkan metode kartu yang disetujui di dashboard Midtrans dan pastikan halaman checkout menyediakan pilihan bahasa yang sesuai.
 
 ### Audit integritas
 

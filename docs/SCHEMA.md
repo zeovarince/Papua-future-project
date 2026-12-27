@@ -34,6 +34,8 @@ File di `database/migrations/` adalah riwayat internal untuk `bin/migrate.php`. 
 | `0016_google_forms_per_batch.sql` | Menyimpan URL dan status buka/tutup per batch; URL lama dipindahkan ke batch terbaru per jenis | Batch |
 | `0017_create_about_gallery_photos.sql` | Marker skema; DDL dan seed awal galeri dijalankan dari satu file `database/pfp.sql`, tanpa file migrasi terpisah | Galeri Tentang Kami |
 | `0018_create_partners.sql` | Tabel dan seed nama/logo mitra, termasuk draf mitra tanpa logo | Logo Mitra |
+| `0020_add_batch_registration_details.sql` | Detail pendaftaran dan deadline untuk setiap batch magang/relawan | Asisten AI dan Bergabung |
+| `0021_create_donations.sql` | Catatan nominal dan status transaksi donasi Midtrans tanpa data identitas donatur | Donasi |
 
 ## 3. Tabel infrastruktur migrasi
 
@@ -136,6 +138,28 @@ CREATE TABLE partners (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 ```
 
+### 0021_create_donations.sql
+
+Tabel transaksi donasi hanya menyimpan referensi transaksi, jumlah, status, kanal pembayaran, dan waktu konfirmasi. Nama serta email opsional yang diisi donatur hanya dikirim ke Midtrans saat membuat transaksi dan tidak disimpan di database PFP.
+
+```sql
+CREATE TABLE donations (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  order_id VARCHAR(64) NOT NULL,
+  amount INT UNSIGNED NOT NULL,
+  status ENUM('pending', 'paid', 'failed', 'refunded') NOT NULL DEFAULT 'pending',
+  payment_type VARCHAR(40) NULL,
+  provider_transaction_id VARCHAR(100) NULL,
+  paid_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_donations_order_id (order_id),
+  KEY idx_donations_status_created (status, created_at),
+  KEY idx_donations_provider_transaction (provider_transaction_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
 ### 0004_create_batches_and_team_members.sql
 
 ```sql
@@ -144,6 +168,8 @@ CREATE TABLE batches (
   batch_type ENUM('INTERN','VOLUNTEER') NOT NULL,
   name       VARCHAR(60) NOT NULL,
   google_form_url VARCHAR(500) NULL,
+  registration_details TEXT NULL,
+  deadline_at DATE NULL,
   is_open    TINYINT(1) NOT NULL DEFAULT 0,
   opened_at  DATETIME NULL,
   closed_at  DATETIME NULL,
@@ -420,9 +446,9 @@ CREATE TABLE application_answers (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 ```
 
-Pendaftaran publik sekarang diatur langsung per baris `batches`: kolom kompatibilitas `google_form_url` menyimpan tautan pendaftaran dari layanan apa pun, sedangkan `is_open` menjadi sakelar buka/tutup. Admin mengelola nama dan tautan pada halaman Ubah Batch, lalu mengubah status dari daftar Batch. Jika database lama memiliki tautan di `application_form_settings`, `pfp.sql` memindahkannya ke batch terbaru dengan tipe yang sama. Tabel `application_form_settings`, `application_questions`, `application_answers`, dan `applications` masih disimpan sebagai arsip kompatibilitas; halaman admin pendaftar lama dan pengaturan pertanyaan tidak lagi digunakan.
+Pendaftaran publik sekarang diatur langsung per baris `batches`: `google_form_url` menyimpan tautan pendaftaran, `registration_details` menyimpan persyaratan/tahapan, `deadline_at` menyimpan batas tanggal, dan `is_open` menjadi sakelar buka/tutup. Admin mengelola informasi tersebut pada halaman Ubah Batch. Asisten AI membaca status saat ini dan riwayat tanggal pembukaan dari tabel ini. Jika database lama memiliki tautan di `application_form_settings`, `pfp.sql` memindahkannya ke batch terbaru dengan tipe yang sama. Tabel `application_form_settings`, `application_questions`, `application_answers`, dan `applications` masih disimpan sebagai arsip kompatibilitas; halaman admin pendaftar lama dan pengaturan pertanyaan tidak lagi digunakan.
 
-`database/pfp.sql` adalah file SQL kanonis untuk membuat database baru atau memperbarui skema PFP lama. File itu menambahkan `batches.google_form_url` bila belum ada, memindahkan tautan pendaftaran lama ke batch yang sesuai, dan mempertahankan data yang sudah tersimpan.
+`database/pfp.sql` adalah file SQL kanonis untuk membuat database baru atau memperbarui skema PFP lama. File itu menambahkan kolom batch yang belum tersedia, memindahkan tautan pendaftaran lama ke batch yang sesuai, dan mempertahankan data yang sudah tersimpan.
 
 ## 5. Strategi indeks untuk query
 

@@ -3,8 +3,8 @@ import { MOTION, motionDistance } from './tokens.js';
 export function initHeroIntro({ gsap, page }) {
   const cleanupTargets = [];
   const context = gsap.context(() => {
-    const hero = document.querySelector('.hero-bg, [data-home-hero], .join-hero');
-    const content = hero?.querySelector('.home-hero-content, .relative.z-10') ?? hero?.firstElementChild;
+    const hero = document.querySelector('.hero-bg, [data-home-hero], .join-hero, .donation-page-hero');
+    const content = hero?.querySelector('.home-hero-content, .relative.z-10, .donation-hero-copy') ?? hero?.firstElementChild;
 
     const joinBackground = hero?.querySelector('.join-hero-background');
     if (joinBackground) {

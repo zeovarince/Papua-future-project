@@ -13,7 +13,7 @@ final class SeoController
 {
     public function sitemap(): Response
     {
-        $paths = ['/', '/tentang', '/program', '/berita', '/bergabung', '/kontak'];
+        $paths = ['/', '/tentang', '/program', '/berita', '/bergabung', '/kontak', '/donasi'];
         foreach (Program::publicList() as $program) {
             $paths[] = '/program/' . rawurlencode((string) $program['slug']);
         }

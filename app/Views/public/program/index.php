@@ -51,15 +51,18 @@ $programStats = [
 <?php foreach ($programRows as $row): ?>
             <div class="<?= count($row) === 3 ? 'prog-grid-full' : 'prog-row-2' ?>">
                 <?php foreach ($row as $program): ?>
-                    <article class="prog-card">
+                    <article class="prog-card<?= empty($program['cover_image']) ? ' is-text-card' : '' ?>">
                         <a class="program-card-link" href="<?= url('/program/' . rawurlencode($program['slug'])) ?>" aria-label="Lihat detail <?= e($program['title']) ?>">
-                            <div class="prog-img program-photo<?= empty($program['cover_image']) ? ' is-empty' : '' ?>">
-                                <?php if (!empty($program['cover_image'])): ?>
-                                    <img src="<?= e(url('/uploads/' . ltrim($program['cover_image'], '/'))) ?>" alt="Dokumentasi <?= e($program['title']) ?>" loading="lazy">
-                                <?php endif; ?>
-                                <span class="prog-badge"><?= e($program['category_label']) ?></span>
-                            </div>
+                            <?php if (!empty($program['cover_image'])): ?>
+                                <div class="prog-img program-photo">
+                                    <img src="<?= e(url('/uploads/' . ltrim((string) $program['cover_image'], '/'))) ?>" alt="Dokumentasi <?= e($program['title']) ?>" loading="lazy">
+                                    <span class="prog-badge"><?= e($program['category_label']) ?></span>
+                                </div>
+                            <?php endif; ?>
                             <div class="prog-body">
+                                <?php if (empty($program['cover_image'])): ?>
+                                    <span class="prog-badge prog-badge-inline"><?= e($program['category_label']) ?></span>
+                                <?php endif; ?>
                                 <h3><?= e($program['title']) ?></h3>
                                 <?php if (trim((string) ($program['summary'] ?? '')) !== ''): ?><p><?= e($program['summary']) ?></p><?php endif; ?>
                                 <?php if (!empty($program['stat1_value']) || !empty($program['stat2_value'])): ?>

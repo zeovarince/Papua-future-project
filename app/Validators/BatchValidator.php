@@ -11,9 +11,13 @@ final class BatchValidator
         $typeValue = $input['batch_type'] ?? '';
         $nameValue = $input['name'] ?? '';
         $formUrlValue = $input['google_form_url'] ?? '';
+        $detailsValue = $input['registration_details'] ?? '';
+        $deadlineValue = $input['deadline_at'] ?? '';
         $type = strtoupper(is_scalar($typeValue) ? trim((string) $typeValue) : '');
         $name = is_scalar($nameValue) ? trim((string) $nameValue) : '';
         $formUrl = is_scalar($formUrlValue) ? trim((string) $formUrlValue) : '';
+        $details = is_scalar($detailsValue) ? trim((string) $detailsValue) : '';
+        $deadline = is_scalar($deadlineValue) ? trim((string) $deadlineValue) : '';
         // Make pasted links easier to use when the user omits the protocol.
         if ($formUrl !== '' && !preg_match('~^https?://~i', $formUrl)) {
             $formUrl = 'https://' . ltrim($formUrl, '/');
@@ -28,7 +32,22 @@ final class BatchValidator
         if ($formUrl !== '' && !self::isRegistrationUrl($formUrl)) {
             $errors['google_form_url'] = 'Masukkan URL pendaftaran yang valid dan diawali http:// atau https://.';
         }
-        return [['batch_type' => $type, 'name' => $name, 'google_form_url' => $formUrl], $errors];
+        if (mb_strlen($details, 'UTF-8') > 4000) {
+            $errors['registration_details'] = 'Detail pendaftaran maksimal 4.000 karakter.';
+        }
+        if ($deadline !== '') {
+            $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $deadline);
+            if ($date === false || $date->format('Y-m-d') !== $deadline) {
+                $errors['deadline_at'] = 'Masukkan tanggal deadline yang valid.';
+            }
+        }
+        return [[
+            'batch_type' => $type,
+            'name' => $name,
+            'google_form_url' => $formUrl,
+            'registration_details' => $details,
+            'deadline_at' => $deadline,
+        ], $errors];
     }
 
     public static function isRegistrationUrl(string $url): bool

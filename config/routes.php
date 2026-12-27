@@ -18,6 +18,7 @@ use App\Controllers\Admin\TeamController;
 use App\Controllers\Public\AboutController;
 use App\Controllers\Public\AssistantController;
 use App\Controllers\Public\ContactController;
+use App\Controllers\Public\DonationController;
 use App\Controllers\Public\HomeController;
 use App\Controllers\Public\JoinController;
 use App\Controllers\Public\LanguageController;
@@ -44,6 +45,10 @@ $router->get('/bergabung/internship/{batchId}', static fn ($request, string $bat
 $router->get('/bergabung/relawan/{batchId}', static fn ($request, string $batchId) => (new JoinController())->form('relawan', (int) $batchId));
 $router->get('/kontak', static fn () => (new ContactController())->index());
 $router->post('/kontak', static fn ($request) => (new ContactController())->store($request), [$csrf]);
+$router->get('/donasi', static fn () => (new DonationController())->index());
+$router->get('/donasi/selesai', static fn ($request) => (new DonationController())->finish($request));
+$router->post('/api/donasi/checkout', static fn ($request) => (new DonationController())->checkout($request), [$csrf]);
+$router->post('/api/donasi/notifikasi', static fn ($request) => (new DonationController())->notification($request));
 $router->post('/language', static fn ($request) => (new LanguageController())->update($request), [$csrf]);
 $router->post('/api/assistant', static fn ($request) => (new AssistantController())->reply($request), [$csrf]);
 $router->get('/admin/login', static fn () => (new AuthController())->showLogin());

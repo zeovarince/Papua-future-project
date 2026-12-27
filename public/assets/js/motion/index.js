@@ -50,8 +50,11 @@ async function enableMotion() {
     const page = document.body.dataset.page;
 
     const moduleLoaders = [];
-    if (document.querySelector('.hero-bg, [data-home-hero], .join-hero, .dynamic-article-heading')) {
+    if (document.querySelector('.hero-bg, [data-home-hero], .join-hero, .dynamic-article-heading, .donation-page-hero')) {
       moduleLoaders.push(async () => (await import('./hero-intro.js')).initHeroIntro({ gsap, page }));
+    }
+    if (page === 'donation' || page === 'donation-finish') {
+      moduleLoaders.push(async () => (await import('./donation.js')).initDonationMotion({ gsap, ScrollTrigger, page }));
     }
     if (page === 'home' && document.querySelector('[data-home-hero]')) {
       moduleLoaders.push(async () => (await import('./home-hero.js')).initHomeHero({ gsap }));

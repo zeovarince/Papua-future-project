@@ -23,7 +23,7 @@ $isLocked = ($isEdit && (int) ($batch['member_count'] ?? 0) > 0);
             <div class="card-header">
                 <div>
                     <h2 class="card-title"><?= $isEdit ? 'Ubah Informasi Batch' : 'Buat Batch Baru' ?></h2>
-                    <p class="card-subtitle">Tentukan jenis, nama, dan link formulir untuk batch ini.</p>
+                    <p class="card-subtitle">Tentukan jenis, nama, detail, deadline, dan link formulir untuk batch ini.</p>
                 </div>
             </div>
             <div class="card-body">
@@ -51,13 +51,31 @@ $isLocked = ($isEdit && (int) ($batch['member_count'] ?? 0) > 0);
                     <small class="field-hint">Nama batch ini akan menjadi judul kelompok anggota di halaman Tentang Kami.</small>
                 </div>
 
-                <div class="form-group" style="margin-bottom: 0;">
+                <div class="form-group">
                     <label class="form-label" for="batchRegistrationUrlField">Link Pendaftaran</label>
                     <input type="text" inputmode="url" autocomplete="url" id="batchRegistrationUrlField" name="google_form_url" maxlength="500" value="<?= e($values['google_form_url'] ?? '') ?>" class="form-control" placeholder="Tempel link pendaftaran di sini">
                     <?php if (isset($errors['google_form_url'])): ?>
                         <small class="field-error"><?= e($errors['google_form_url']) ?></small>
                     <?php endif; ?>
                     <small class="field-hint">Tempel link pendaftaran dari layanan apa pun. Jika tidak diawali http:// atau https://, sistem otomatis menambahkan https://.</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="batchRegistrationDetailsField">Detail pendaftaran</label>
+                    <textarea id="batchRegistrationDetailsField" name="registration_details" maxlength="4000" rows="4" class="form-control" placeholder="Contoh: sasaran peserta, persyaratan, tahapan seleksi, dan informasi penting lainnya."><?= e($values['registration_details'] ?? '') ?></textarea>
+                    <?php if (isset($errors['registration_details'])): ?>
+                        <small class="field-error"><?= e($errors['registration_details']) ?></small>
+                    <?php endif; ?>
+                    <small class="field-hint">Informasi ini dipakai di halaman bergabung dan menjadi acuan asisten AI saat menjawab pertanyaan pendaftaran.</small>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="batchDeadlineField">Deadline pendaftaran</label>
+                    <input type="date" id="batchDeadlineField" name="deadline_at" value="<?= e($values['deadline_at'] ?? '') ?>" class="form-control">
+                    <?php if (isset($errors['deadline_at'])): ?>
+                        <small class="field-error"><?= e($errors['deadline_at']) ?></small>
+                    <?php endif; ?>
+                    <small class="field-hint">Kosongkan jika pendaftaran tidak memiliki deadline atau tanggalnya belum ditentukan.</small>
                 </div>
             </div>
         </div>

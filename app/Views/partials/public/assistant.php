@@ -2,7 +2,7 @@
 <div class="pfp-assistant" data-assistant>
     <section class="pfp-assistant-panel" id="assistantPanel" data-assistant-panel aria-labelledby="assistantTitle" hidden>
         <header class="pfp-assistant-header">
-            <div class="pfp-assistant-mark" aria-hidden="true">PFP</div>
+            <div class="pfp-assistant-mark" aria-hidden="true"><img src="<?= asset('img/favicon.png') ?>" alt=""></div>
             <div>
                 <h2 id="assistantTitle"><?= $assistantEnglish ? 'Ask PFP' : 'Tanya PFP' ?></h2>
                 <p><?= $assistantEnglish ? 'Papua Future Project information assistant' : 'Asisten informasi Papua Future Project' ?></p>

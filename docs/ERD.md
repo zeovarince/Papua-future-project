@@ -140,6 +140,15 @@ erDiagram
     varchar bucket
     varchar identifier
   }
+  donations {
+    bigint id PK
+    varchar order_id UK
+    int amount
+    enum status "pending, paid, failed, refunded"
+    varchar payment_type
+    varchar provider_transaction_id
+    datetime paid_at
+  }
 ```
 
 ## 2. Notasi teks
@@ -156,7 +165,7 @@ application_questions 0..1 ----< 0..N application_answers (application_answers.q
 
 Tabel berdiri sendiri (tanpa relasi):
   admin_users, about_content, about_gallery_photos, partners, faqs, contact_messages, rate_limits,
-  application_form_settings (arsip)
+  application_form_settings (arsip), donations
 ```
 
 ## 3. Penjelasan relasi

@@ -183,7 +183,7 @@
       if (url) {
         try {
           const parsed = new URL(url, window.location.origin);
-          if (parsed.protocol === 'https:') safeUrl = parsed.href;
+          if (parsed.protocol === 'https:' || parsed.origin === window.location.origin) safeUrl = parsed.href;
         } catch { /* Display the citation as plain text when no safe link is available. */ }
       }
       const citation = safeUrl ? document.createElement('a') : document.createElement('span');
@@ -222,6 +222,9 @@
 
     // Capture the form while the textarea still contains the question.
     const requestBody = new URLSearchParams(new FormData(form));
+    requestBody.set('active_page', document.body.dataset.page || '');
+    requestBody.set('active_path', window.location.pathname || '');
+    requestBody.set('active_title', (document.querySelector('main h1')?.textContent || '').trim().slice(0, 180));
     requestBody.set('history', JSON.stringify(conversation
       .filter((item) => !containsPersonalData(item.content))
       .slice(-6)

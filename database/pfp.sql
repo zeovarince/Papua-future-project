@@ -89,6 +89,8 @@ CREATE TABLE IF NOT EXISTS batches (
   batch_type ENUM('INTERN','VOLUNTEER') NOT NULL,
   name       VARCHAR(60) NOT NULL,
   google_form_url VARCHAR(500) NULL,
+  registration_details TEXT NULL,
+  deadline_at DATE NULL,
   is_open    TINYINT(1) NOT NULL DEFAULT 0,
   opened_at  DATETIME NULL,
   closed_at  DATETIME NULL,
@@ -106,6 +108,26 @@ SET @pfp_ddl := IF(
   (SELECT COUNT(*) FROM information_schema.columns
    WHERE table_schema = DATABASE() AND table_name = 'batches' AND column_name = 'google_form_url') = 0,
   'ALTER TABLE batches ADD COLUMN google_form_url VARCHAR(500) NULL AFTER name',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'batches' AND column_name = 'registration_details') = 0,
+  'ALTER TABLE batches ADD COLUMN registration_details TEXT NULL AFTER google_form_url',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'batches' AND column_name = 'deadline_at') = 0,
+  'ALTER TABLE batches ADD COLUMN deadline_at DATE NULL AFTER registration_details',
   'SELECT 1'
 );
 PREPARE pfp_stmt FROM @pfp_ddl;
@@ -443,4 +465,24 @@ INSERT IGNORE INTO schema_migrations (migration) VALUES
   ('0015_add_google_form_url.sql'),
   ('0016_google_forms_per_batch.sql'),
   ('0017_create_about_gallery_photos.sql'),
-  ('0018_create_partners.sql');
+  ('0018_create_partners.sql'),
+  ('0020_add_batch_registration_details.sql');
+
+CREATE TABLE IF NOT EXISTS donations (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  order_id VARCHAR(64) NOT NULL,
+  amount INT UNSIGNED NOT NULL,
+  status ENUM('pending', 'paid', 'failed', 'refunded') NOT NULL DEFAULT 'pending',
+  payment_type VARCHAR(40) NULL,
+  provider_transaction_id VARCHAR(100) NULL,
+  paid_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_donations_order_id (order_id),
+  KEY idx_donations_status_created (status, created_at),
+  KEY idx_donations_provider_transaction (provider_transaction_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT IGNORE INTO schema_migrations (migration) VALUES
+  ('0021_create_donations.sql');

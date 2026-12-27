@@ -89,18 +89,37 @@ final class Batch
         return is_array($batch) ? $batch : null;
     }
 
-    public static function save(string $type, string $name, ?int $id = null, ?string $formUrl = null): void
+    public static function save(
+        string $type,
+        string $name,
+        ?int $id = null,
+        ?string $formUrl = null,
+        ?string $registrationDetails = null,
+        ?string $deadlineAt = null
+    ): void
     {
         $formUrl = $formUrl === null || trim($formUrl) === '' ? null : trim($formUrl);
+        $registrationDetails = $registrationDetails === null || trim($registrationDetails) === '' ? null : trim($registrationDetails);
+        $deadlineAt = $deadlineAt === null || trim($deadlineAt) === '' ? null : trim($deadlineAt);
         if ($id === null) {
-            $statement = Database::connection()->prepare('INSERT INTO batches (batch_type, name, google_form_url) VALUES (:batch_type, :name, :google_form_url)');
-            $statement->execute(['batch_type' => $type, 'name' => $name, 'google_form_url' => $formUrl]);
+            $statement = Database::connection()->prepare(
+                'INSERT INTO batches (batch_type, name, google_form_url, registration_details, deadline_at) '
+                . 'VALUES (:batch_type, :name, :google_form_url, :registration_details, :deadline_at)'
+            );
+            $statement->execute([
+                'batch_type' => $type,
+                'name' => $name,
+                'google_form_url' => $formUrl,
+                'registration_details' => $registrationDetails,
+                'deadline_at' => $deadlineAt,
+            ]);
             Cache::clearPublic();
             return;
         }
 
         $statement = Database::connection()->prepare(
             'UPDATE batches SET batch_type = :batch_type, name = :name, google_form_url = :google_form_url, '
+            . 'registration_details = :registration_details, deadline_at = :deadline_at, '
             . 'closed_at = IF(:has_form_url_close = 0 AND is_open = 1, CURRENT_TIMESTAMP, closed_at), '
             . 'is_open = IF(:has_form_url_state = 0, 0, is_open) WHERE id = :id'
         );
@@ -108,6 +127,8 @@ final class Batch
             'batch_type' => $type,
             'name' => $name,
             'google_form_url' => $formUrl,
+            'registration_details' => $registrationDetails,
+            'deadline_at' => $deadlineAt,
             'has_form_url_close' => $formUrl === null || trim($formUrl) === '' ? 0 : 1,
             'has_form_url_state' => $formUrl === null || trim($formUrl) === '' ? 0 : 1,
             'id' => $id,
