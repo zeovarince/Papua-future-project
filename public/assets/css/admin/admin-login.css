@@ -117,6 +117,13 @@
   text-shadow: 0 4px 20px rgba(0, 0, 0, .32);
 }
 
+.login-photo-heading.is-right {
+  left: auto;
+  right: 96px;
+  padding-right: 0;
+  text-align: right;
+}
+
 .login-slider-dots {
   position: absolute;
   z-index: 20;
@@ -141,6 +148,11 @@
 .login-slider-dots button.is-active {
   width: 28px;
   background: #38b6ff;
+}
+
+.login-slider.is-caption-right .login-slider-dots {
+  right: auto;
+  left: 32px;
 }
 
 .login-card-panel {

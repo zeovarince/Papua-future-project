@@ -1,11 +1,7 @@
 const loginSlides = Array.from(document.querySelectorAll('.login-slide'));
 const loginSlideButtons = Array.from(document.querySelectorAll('[data-slide-to]'));
 const loginSlideHeading = document.querySelector('[data-login-heading]');
-const slideHeadings = [
-  'Setiap anak berhak atas masa depan yang cerah.',
-  'Pojok baca untuk berantas buta aksara di pelosok Papua.',
-  'Bergerak bersama masyarakat lokal dan generasi muda.',
-];
+const loginSlider = document.querySelector('[data-login-slider]');
 const reducedLoginMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let currentLoginSlide = 0;
 let loginSlideInterval = null;
@@ -26,7 +22,15 @@ const showLoginSlide = (index) => {
     button.setAttribute('aria-pressed', String(active));
   });
 
-  if (loginSlideHeading) loginSlideHeading.textContent = slideHeadings[currentLoginSlide] || slideHeadings[0];
+  const activeSlide = loginSlides[currentLoginSlide];
+  const caption = activeSlide?.dataset.caption || '';
+  const captionRight = activeSlide?.dataset.captionAlign === 'right';
+
+  if (loginSlideHeading) {
+    loginSlideHeading.textContent = caption;
+    loginSlideHeading.classList.toggle('is-right', captionRight);
+  }
+  loginSlider?.classList.toggle('is-caption-right', captionRight);
 };
 
 const stopLoginSlider = () => {
@@ -49,7 +53,6 @@ loginSlideButtons.forEach((button) => {
   });
 });
 
-const loginSlider = document.querySelector('[data-login-slider]');
 if (loginSlider) {
   loginSlider.addEventListener('pointerenter', stopLoginSlider);
   loginSlider.addEventListener('pointerleave', startLoginSlider);

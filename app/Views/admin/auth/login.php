@@ -2,9 +2,9 @@
     <section class="login-desktop" aria-label="Masuk ke panel admin">
         <div class="login-slider" data-login-slider>
             <div class="login-slides" aria-hidden="true">
-                <div class="login-slide is-active"><img src="<?= asset('img/hero/herobanner.png') ?>" alt=""></div>
-                <div class="login-slide"><img src="<?= asset('img/about/profilsingkat.png') ?>" alt=""></div>
-                <div class="login-slide"><img src="<?= asset('img/team/Founder.jpg') ?>" alt=""></div>
+                <div class="login-slide is-active" data-caption="Berbagi cerita PFP di Asia Pacific Media Forum 2024"><img src="<?= asset('img/admin/login-apmf.jpg') ?>" alt=""></div>
+                <div class="login-slide" data-caption="Muda Melangkah di Tanah Papua bersama WRI Indonesia"><img src="<?= asset('img/admin/login-muda-melangkah.jpg') ?>" alt=""></div>
+                <div class="login-slide" data-caption="Merancang langkah untuk hutan dan laut masyarakat adat" data-caption-align="right"><img src="<?= asset('img/admin/login-observasi.jpg') ?>" alt=""></div>
             </div>
             <div class="login-slider-shade" aria-hidden="true"></div>
 
@@ -13,12 +13,12 @@
                 <span>Papua Future Project</span>
             </a>
 
-            <h1 class="login-photo-heading" data-login-heading>Setiap anak berhak atas masa depan yang cerah.</h1>
+            <h1 class="login-photo-heading" data-login-heading>Berbagi cerita PFP di Asia Pacific Media Forum 2024</h1>
 
             <div class="login-slider-dots" role="group" aria-label="Foto kegiatan Papua Future Project">
-                <button class="is-active" type="button" data-slide-to="0" aria-label="Foto kegiatan belajar" aria-pressed="true"></button>
-                <button type="button" data-slide-to="1" aria-label="Foto Pojok Baca" aria-pressed="false"></button>
-                <button type="button" data-slide-to="2" aria-label="Foto founder" aria-pressed="false"></button>
+                <button class="is-active" type="button" data-slide-to="0" aria-label="Foto PFP di Asia Pacific Media Forum 2024" aria-pressed="true"></button>
+                <button type="button" data-slide-to="1" aria-label="Foto Muda Melangkah di Tanah Papua" aria-pressed="false"></button>
+                <button type="button" data-slide-to="2" aria-label="Foto diskusi program lingkungan" aria-pressed="false"></button>
             </div>
         </div>
 
@@ -81,7 +81,7 @@
 
     <section class="login-mobile" aria-label="Masuk ke panel admin">
         <header class="mobile-login-top">
-            <img class="mobile-login-photo" src="<?= asset('img/hero/herobanner.png') ?>" alt="">
+            <img class="mobile-login-photo" src="<?= asset('img/admin/login-apmf.jpg') ?>" alt="">
             <div class="mobile-login-shade" aria-hidden="true"></div>
             <div class="mobile-login-toolbar">
                 <a class="mobile-website-link" href="<?= url('/') ?>">

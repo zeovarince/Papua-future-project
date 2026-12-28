@@ -103,6 +103,7 @@ body[data-page="donation-finish"] .navbar .nav-toggle { border-color: #dbe3ed; b
   width: min(100%, 760px);
   margin: 0 auto;
   text-align: center;
+  text-shadow: 0 2px 18px rgba(7, 20, 27, .45);
 }
 .donation-page-hero .donation-hero-eyebrow {
   margin: 0 0 20px;

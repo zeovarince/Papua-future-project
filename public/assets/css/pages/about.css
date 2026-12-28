@@ -188,40 +188,143 @@ html { scroll-behavior: smooth; }
     }
 
     /* ── VISI MISI CARDS ── */
+    #visimisi {
+      padding: clamp(44px, 4vw, 64px) 0 clamp(56px, 5vw, 76px);
+      background: #f0f7ff;
+    }
+    #visimisi > .pfp-container {
+      width: min(1240px, 100%);
+      max-width: none;
+      padding-right: 24px;
+      padding-left: 24px;
+    }
     .visimisi-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      max-width: 960px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      width: 100%;
+      max-width: 1180px;
       margin: 0 auto;
+      align-items: stretch;
     }
-    .visimisi-grid-single { grid-template-columns: minmax(0, 1fr); }
+    .visimisi-grid-single { grid-template-columns: minmax(0, 1fr); max-width: 620px; }
+    #visimisi .about-section-heading {
+      max-width: 700px;
+      margin: 0 auto clamp(38px, 3.5vw, 56px);
+      text-align: center;
+    }
+    #visimisi .pfp-tag {
+      margin-bottom: 12px;
+      color: #3971c2;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    #visimisi .pfp-title {
+      margin: 0 auto;
+      color: #142033;
+      font-size: clamp(30px, 2.7vw, 42px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+    #visimisi .pfp-divider {
+      width: 64px;
+      height: 4px;
+      margin: 18px auto 0;
+      border-radius: 999px;
+      background: #38b6ff;
+    }
+    .visi-card,
+    .misi-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 550px;
+      padding: 48px 50px;
+      border-radius: 28px;
+    }
     .visi-card {
       background: #3971c2;
-      border-radius: 20px;
-      padding: 40px;
     }
     .misi-card {
       background: white;
       border: 2px solid #38b6ff;
-      border-radius: 20px;
-      padding: 40px;
+    }
+    .visimisi-grid-single .visi-card,
+    .visimisi-grid-single .misi-card {
+      min-height: 0;
+    }
+    .visimisi-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+    .visimisi-icon svg { display: block; width: 36px; height: 36px; }
+    .vision-icon { color: #38b6ff; }
+    .mission-icon { color: #3971c2; }
+    .visi-card .vision-label,
+    .misi-card .mission-label {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .visi-card .vision-label { color: rgba(255, 255, 255, .74); }
+    .misi-card .mission-label { color: #62a8ea; }
+    .visi-card h3,
+    .misi-card h3 {
+      margin: 0 0 18px;
+      font-size: clamp(24px, 1.9vw, 30px);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    .visi-card h3 {
+      max-width: 490px;
+      color: #fff;
+    }
+    .visi-card > p:last-child {
+      max-width: 470px;
+      margin: 0;
+      color: rgba(255, 255, 255, .84);
+      font-size: clamp(16px, 1.1vw, 18px);
+      line-height: 1.65;
+    }
+    .misi-card h3 {
+      margin-bottom: 24px;
+      color: #142033;
     }
     .misi-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 14px;
+      margin-bottom: 22px;
     }
     .misi-item:last-child { margin-bottom: 0; }
     .misi-check {
-      width: 22px; height: 22px; flex-shrink: 0;
-      background: rgba(56, 182, 255,0.15);
+      display: flex;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      background: #e6f3ff;
       border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
+      color: #38a8ef;
     }
-    .misi-check svg { width: 12px; height: 12px; color: #38b6ff; }
-    .misi-item p { font-size: 14px; color: #1a1f2e; line-height: 1.6; }
+    .misi-check svg { width: 15px; height: 15px; }
+    .misi-item p {
+      margin: 0;
+      color: #1f2937;
+      font-size: clamp(15px, 1.1vw, 17px);
+      line-height: 1.5;
+    }
 
     /* ── TIM CARDS ── */
     .team-grid {
@@ -434,17 +537,27 @@ html { scroll-behavior: smooth; }
     @media (max-width: 1024px) {
       .pfp-container  { padding: 0 24px; }
       .pfp-section    { padding: 56px 0; }
+      #visimisi { padding: 44px 0 52px; }
       .history-grid   { grid-template-columns: 1fr; gap: 40px; }
       .masonry-grid   { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .masonry-grid--columns-1 { grid-template-columns: minmax(0, 720px); }
       .masonry-column { display: contents; }
       .masonry-item { order: var(--gallery-order); }
-      .visimisi-grid  { grid-template-columns: 1fr; }
+      #visimisi .about-section-heading { margin-bottom: 36px; }
+      .visimisi-grid  { grid-template-columns: 1fr; gap: 20px; max-width: 640px; }
+      .visi-card,
+      .misi-card { min-height: 0; padding: 32px 28px; border-radius: 24px; }
       .team-grid      { grid-template-columns: repeat(2, 1fr); }
       .team-profile-photo { height: clamp(300px, 38vw, 400px); }
     }
     @media (max-width: 479.98px) {
       .pfp-title      { font-size: 26px; }
+      #visimisi { padding: 36px 0 44px; }
+      #visimisi .about-section-heading { margin-bottom: 30px; }
+      #visimisi .pfp-title { font-size: 26px; }
+      .visi-card,
+      .misi-card { padding: 26px 22px; border-radius: 22px; }
+      .visimisi-icon { margin-bottom: 16px; }
       .masonry-grid   { grid-template-columns: 1fr; }
       .masonry-grid--columns-1,
       .masonry-grid--columns-2 { grid-template-columns: 1fr; }

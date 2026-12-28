@@ -5,9 +5,9 @@ declare(strict_types=1);
 <section class="hero-bg pfp-page-hero donation-page-hero relative flex flex-col items-center justify-center text-center px-4" data-page-hero data-page-hero-interval="3500" aria-roledescription="carousel" aria-label="Banner Donasi">
         <?php
         $pageHeroSlides = [
-            asset('img/contact/hero-teaching-at-community.jpeg'),
-            asset('img/program/hero-reading-together.jpeg'),
-            asset('img/contact/hero-children-smiling.jpeg'),
+            asset('img/donation/hero-donation-1.jpg'),
+            asset('img/donation/hero-donation-2.jpg'),
+            asset('img/donation/hero-donation-3.jpg'),
         ];
         require APP_ROOT . '/app/Views/partials/public/hero-slider.php';
         ?>

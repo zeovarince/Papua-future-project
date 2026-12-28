@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="<?= asset('css/admin/admin-base.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/admin/admin-layout.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/admin/admin-components.css') ?>">
+    <?php if (($page ?? null) === 'dashboard'): ?>
+        <link rel="stylesheet" href="<?= asset('css/admin/admin-dashboard.css') ?>">
+    <?php endif; ?>
     <?php if (($page ?? null) === 'gallery'): ?>
         <link rel="stylesheet" href="<?= asset('css/admin/admin-gallery.css') ?>">
     <?php endif; ?>

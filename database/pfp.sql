@@ -272,7 +272,7 @@ INSERT IGNORE INTO about_content (id, story, vision, mission) VALUES (
   1,
   'Pada 2020, Bhrisco Jordy Dudi Padatu turun langsung ke Pulau Mansinam dan melihat anak-anak yang ingin belajar tetapi memiliki akses terbatas terhadap buku, guru, dan layanan kesehatan.\n\nPapua Future Project lahir dari kepedulian itu sebagai gerakan kecil yang dimulai dari satu tenda belajar dan relawan yang percaya bahwa setiap anak itu penting.\n\nGerakan ini terus bertumbuh untuk mendukung anak-anak dan komunitas di Papua Barat.',
   'Mewujudkan generasi Papua yang terdidik, sehat, dan berdaya untuk membangun tanah Papua.',
-  'Menyelenggarakan program bimbingan belajar gratis di kampung binaan Papua Barat\nMeningkatkan akses kesehatan dan imunisasi anak-anak Papua Barat\nMemberdayakan pemuda lokal sebagai agen perubahan di komunitas mereka\nMembangun kolaborasi lintas sektor bersama NGO, pemerintah, dan swasta'
+  'Menyelenggarakan program bimbingan belajar gratis di kampung binaan\nMeningkatkan akses kesehatan dan imunisasi anak Papua Barat\nMemberdayakan pemuda lokal sebagai agen perubahan komunitas\nMembangun kolaborasi lintas sektor bersama NGO, pemerintah, dan swasta'
 );
 
 -- Seed kolase Tentang Kami satu kali, sekaligus mengangkat sembilan foto yang sudah tampil di halaman lama.
