@@ -46,9 +46,8 @@ final class SeoController
             ]);
         }
 
-        $adminUrl = Seo::absoluteUrl(function_exists('admin_path') ? (admin_path() ?? '/admin') : '/admin');
-        $adminPath = (string) (parse_url($adminUrl, PHP_URL_PATH) ?: '/admin');
-        $body = "User-agent: *\nAllow: /\nDisallow: " . rtrim($adminPath, '/') . "/\n"
+        // Never expose the secret admin path env value in a public file.
+        $body = "User-agent: *\nAllow: /\nDisallow: /admin/\n"
             . "Sitemap: " . Seo::absoluteUrl('/sitemap.xml') . "\n";
 
         return new Response($body, 200, [

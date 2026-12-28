@@ -11,6 +11,7 @@ use App\Core\Response;
 use App\Core\View;
 use App\Models\Donation;
 use App\Services\MidtransSnapClient;
+use App\Services\RateLimiter;
 use Throwable;
 
 final class DonationController
@@ -46,6 +47,18 @@ final class DonationController
 
     public function checkout(Request $request): Response
     {
+        try {
+            $limiter = new RateLimiter();
+            $ipIdentifier = RateLimiter::identifier('donation-checkout:ip|' . $request->ipAddress());
+            if ($limiter->isLimited('donation_checkout_ip', $ipIdentifier, 10, 3600)) {
+                return $this->json(['error' => 'Terlalu banyak permintaan donasi. Silakan coba lagi nanti.'], 429);
+            }
+            $limiter->hit('donation_checkout_ip', $ipIdentifier);
+        } catch (Throwable $exception) {
+            Logger::error($exception);
+            return $this->json(['error' => 'Halaman pembayaran belum dapat dibuka. Silakan coba lagi nanti.'], 503);
+        }
+
         if (!MidtransSnapClient::isConfigured()) {
             return $this->json(['error' => 'Pembayaran online belum diaktifkan. Silakan hubungi tim PFP.'], 503);
         }
@@ -259,6 +272,7 @@ final class DonationController
                 'Format email belum benar.' => 'Please check the email address format.',
                 'Alamat website belum disiapkan untuk menerima pembayaran. Silakan hubungi tim PFP.' => 'The website is not yet configured to accept payments. Please contact the PFP team.',
                 'Halaman pembayaran belum dapat dibuka. Silakan coba lagi nanti.' => 'The payment page could not be opened. Please try again later.',
+                'Terlalu banyak permintaan donasi. Silakan coba lagi nanti.' => 'Too many donation requests. Please try again later.',
             ][$payload['error']] ?? $payload['error'];
         }
         return new Response(

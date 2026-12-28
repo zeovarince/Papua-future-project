@@ -19,8 +19,10 @@ final class AssistantController
     public function reply(Request $request): Response
     {
         $language = Language::current();
-        $message = trim((string) $request->post('message', ''));
-        $honeypot = trim((string) $request->post('website', ''));
+        $messageValue = $request->post('message', '');
+        $message = is_scalar($messageValue) ? trim((string) $messageValue) : '';
+        $honeypotValue = $request->post('website', '');
+        $honeypot = is_scalar($honeypotValue) ? trim((string) $honeypotValue) : '';
         if ($honeypot !== '') {
             return $this->json(['answer' => $this->refusal($language), 'sources' => []]);
         }

@@ -27,6 +27,7 @@ final class AuthService
         }
 
         Session::regenerate();
+        Session::put('_created_at', time());
         Csrf::rotate();
         Session::put('admin', [
             'id' => (int) $admin['id'],

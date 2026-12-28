@@ -331,10 +331,17 @@
     toast.className = `toast toast-${type}`;
     toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
 
-    toast.innerHTML = `
-      <div class="toast-body">${message}</div>
-      <button type="button" class="toast-close" aria-label="Tutup notifikasi">&times;</button>
-    `;
+    const body = document.createElement('div');
+    body.className = 'toast-body';
+    body.textContent = typeof message === 'string' ? message : String(message ?? '');
+
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.className = 'toast-close';
+    closeButton.setAttribute('aria-label', 'Tutup notifikasi');
+    closeButton.textContent = '\u00d7';
+
+    toast.append(body, closeButton);
 
     container.appendChild(toast);
     const closeBtn = toast.querySelector('.toast-close');

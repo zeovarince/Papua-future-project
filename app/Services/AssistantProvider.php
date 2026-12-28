@@ -59,6 +59,7 @@ final class AssistantProvider
             }
         }
 
+        $activePage = trim(mb_substr(preg_replace('/[\r\n]+/', ' ', $activePage) ?? $activePage, 0, 200, 'UTF-8'));
         $today = $this->todayInIndonesian();
         $siteMapInstruction = $siteMapText !== ''
             ? "Daftar halaman publik PFP yang terdeteksi otomatis saat ini:\n" . $siteMapText

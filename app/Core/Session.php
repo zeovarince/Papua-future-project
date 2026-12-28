@@ -9,6 +9,7 @@ use RuntimeException;
 final class Session
 {
     private const IDLE_TIMEOUT = 7200;
+    private const ABSOLUTE_TIMEOUT = 28800;
 
     public static function start(bool $secureConnection = false): void
     {
@@ -40,10 +41,13 @@ final class Session
 
         $now = time();
         $lastActivity = (int) ($_SESSION['_last_activity'] ?? $now);
-        if ($now - $lastActivity > self::IDLE_TIMEOUT) {
+        $createdAt = (int) ($_SESSION['_created_at'] ?? $now);
+        if ($now - $lastActivity > self::IDLE_TIMEOUT || $now - $createdAt > self::ABSOLUTE_TIMEOUT) {
             $_SESSION = [];
             session_regenerate_id(true);
+            $createdAt = $now;
         }
+        $_SESSION['_created_at'] = $createdAt;
         $_SESSION['_last_activity'] = $now;
     }
 

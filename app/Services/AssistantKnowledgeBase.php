@@ -97,29 +97,27 @@ final class AssistantKnowledgeBase
             'donation' => 'Halaman Donasi PFP',
             'donation-finish' => 'Halaman Status Donasi PFP',
         ];
-        $fallbackLabel = $page !== ''
-            ? 'Halaman ' . ucwords(str_replace(['-', '_'], ' ', $page)) . ' PFP'
-            : 'Halaman publik PFP';
-        $label = $labels[$page] ?? $fallbackLabel;
-        $rawTitle = is_scalar($titleValue)
-            ? trim(mb_substr(strip_tags((string) $titleValue), 0, 180, 'UTF-8'))
-            : '';
-        $title = $rawTitle;
+        if (!array_key_exists($page, $labels)) {
+            $page = '';
+        }
+        $label = $labels[$page] ?? 'Halaman publik PFP';
+        $title = '';
         $document = null;
         $documents = null;
 
-        if (in_array($page, ['program-detail', 'news-detail'], true) && $title !== '') {
-            $documents = $this->publicDocuments();
-            $normalizedTitle = mb_strtolower($title, 'UTF-8');
-            foreach ($documents as $candidate) {
-                if (mb_strtolower(trim((string) $candidate['title']), 'UTF-8') === $normalizedTitle) {
-                    $document = $candidate;
-                    $title = (string) $candidate['title'];
-                    break;
+        if (in_array($page, ['program-detail', 'news-detail'], true) && is_scalar($titleValue)) {
+            $requestedTitle = trim(mb_substr(strip_tags((string) $titleValue), 0, 180, 'UTF-8'));
+            if ($requestedTitle !== '') {
+                $documents = $this->publicDocuments();
+                $normalizedTitle = mb_strtolower($requestedTitle, 'UTF-8');
+                foreach ($documents as $candidate) {
+                    if (mb_strtolower(trim((string) $candidate['title']), 'UTF-8') === $normalizedTitle) {
+                        $document = $candidate;
+                        $title = (string) $candidate['title'];
+                        break;
+                    }
                 }
             }
-        } else {
-            $title = '';
         }
 
         if ($document === null) {
@@ -127,28 +125,24 @@ final class AssistantKnowledgeBase
             if ($normalizedPath === '' && $page !== '' && isset(self::PAGE_KEY_PATHS[$page])) {
                 $normalizedPath = self::PAGE_KEY_PATHS[$page];
             }
-            $matchedPageDocument = false;
             if ($normalizedPath !== '') {
                 $documents ??= $this->publicDocuments();
                 foreach ($documents as $candidate) {
                     if (($candidate['category'] ?? '') === 'PAGE'
                         && ($candidate['meta_label'] ?? '') === 'PAGE:' . $normalizedPath) {
                         $document = $candidate;
-                        $matchedPageDocument = true;
+                        if (!in_array($page, ['program-detail', 'news-detail'], true)) {
+                            $title = (string) ($candidate['title'] ?? '');
+                        }
                         break;
                     }
                 }
-            }
-            if ($matchedPageDocument && !in_array($page, ['program-detail', 'news-detail'], true)) {
-                $title = $rawTitle;
-            } else {
-                $title = '';
             }
         }
 
         return [
             'label' => $label,
-            'title' => $title,
+            'title' => trim($title),
             'document' => $document,
         ];
     }

@@ -8,10 +8,7 @@
         "ext-pdo_mysql": "*",
         "ext-mbstring": "*",
         "ext-fileinfo": "*",
-        "ext-gd": "*",
-        "ext-zip": "*",
-        "dompdf/dompdf": "^3.1",
-        "phpoffice/phpspreadsheet": "^5.0"
+        "ext-gd": "*"
     },
     "autoload": {
         "psr-4": {
