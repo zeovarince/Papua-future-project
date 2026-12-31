@@ -213,3 +213,4 @@ Tabel pendukung `schema_migrations` dibuat oleh `bin/migrate.php` dan tidak term
 7. **Tombol Daftar publik memerlukan dua kondisi:** URL pendaftaran web pada batch harus valid dan tersedia, serta `batches.is_open = 1`.
 8. **Galeri Tentang Kami tidak memiliki foreign key.** Foto dan caption diatur terpisah melalui panel Admin; rasio disimpan agar campuran portrait dan landscape tetap tampil proporsional.
 9. **Aturan yang tidak bisa dijaga MySQL** (kecocokan `member_group` dengan `batch_type`, hanya satu founder, dan kesesuaian pertanyaan dengan jenis batch) dijaga di Validator dan Model. Lihat [SCHEMA.md](SCHEMA.md) bagian 7.
+10. **Konten utama punya kolom `*_en` opsional** untuk teks Inggris yang diisi Admin (program, berita, Tentang Kami, FAQ, caption galeri/foto, tim, dan detail pendaftaran batch). Nilai kosong otomatis memakai teks Indonesia dan kamus terjemahan sebagai fallback pada locale Inggris. Lihat [SCHEMA.md](SCHEMA.md) bagian 2.

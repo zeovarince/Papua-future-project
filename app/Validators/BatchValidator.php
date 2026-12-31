@@ -12,16 +12,19 @@ final class BatchValidator
         $nameValue = $input['name'] ?? '';
         $formUrlValue = $input['google_form_url'] ?? '';
         $detailsValue = $input['registration_details'] ?? '';
+        $detailsEnValue = $input['registration_details_en'] ?? '';
         $deadlineValue = $input['deadline_at'] ?? '';
         $type = strtoupper(is_scalar($typeValue) ? trim((string) $typeValue) : '');
         $name = is_scalar($nameValue) ? trim((string) $nameValue) : '';
         $formUrl = is_scalar($formUrlValue) ? trim((string) $formUrlValue) : '';
         $details = is_scalar($detailsValue) ? trim((string) $detailsValue) : '';
+        $detailsEn = is_scalar($detailsEnValue) ? trim((string) $detailsEnValue) : '';
         $deadline = is_scalar($deadlineValue) ? trim((string) $deadlineValue) : '';
         // Make pasted links easier to use when the user omits the protocol.
         if ($formUrl !== '' && !preg_match('~^https?://~i', $formUrl)) {
             $formUrl = 'https://' . ltrim($formUrl, '/');
         }
+        $detailsEn = $detailsEn !== '' ? $detailsEn : null;
         $errors = [];
         if (!in_array($type, ['INTERN', 'VOLUNTEER'], true)) {
             $errors['batch_type'] = 'Pilih jenis batch yang valid.';
@@ -35,6 +38,9 @@ final class BatchValidator
         if (mb_strlen($details, 'UTF-8') > 4000) {
             $errors['registration_details'] = 'Detail pendaftaran maksimal 4.000 karakter.';
         }
+        if ($detailsEn !== null && mb_strlen($detailsEn, 'UTF-8') > 4000) {
+            $errors['registration_details_en'] = 'Detail pendaftaran bahasa Inggris maksimal 4.000 karakter.';
+        }
         if ($deadline !== '') {
             $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $deadline);
             if ($date === false || $date->format('Y-m-d') !== $deadline) {
@@ -46,6 +52,7 @@ final class BatchValidator
             'name' => $name,
             'google_form_url' => $formUrl,
             'registration_details' => $details,
+            'registration_details_en' => $detailsEn,
             'deadline_at' => $deadline,
         ], $errors];
     }

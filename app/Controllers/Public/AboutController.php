@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Public;
 
+use App\Core\Localized;
 use App\Core\Response;
 use App\Core\View;
 use App\Models\AboutContent;
@@ -20,7 +21,7 @@ final class AboutController
             'page' => 'about',
             'stylesheet' => 'css/pages/about.css',
             'script' => 'js/pages/about.js',
-            'about' => AboutContent::current(),
+            'about' => Localized::apply(AboutContent::current(), ['story', 'vision', 'mission']),
             'galleryPhotos' => GalleryPhoto::publicList(),
             'coreMembers' => TeamMember::allByGroup('CORE'),
             'internBatches' => Batch::publicByType('INTERN'),

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Public;
 
+use App\Core\Localized;
 use App\Core\Response;
 use App\Core\View;
 use App\Models\Post;
@@ -47,7 +48,7 @@ final class PostController
             'stylesheet' => 'css/pages/news-detail.css',
             'script' => 'js/pages/news-detail.js',
             'post' => $post,
-            'photos' => Post::photos((int) $post['id']),
+            'photos' => Localized::rows(Post::photos((int) $post['id']), ['caption']),
             'related' => Post::related((int) $post['id'], $post['category']),
         ]);
     }

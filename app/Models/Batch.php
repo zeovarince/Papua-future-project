@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Core\Database;
 use App\Core\Cache;
+use App\Core\Localized;
 use PDO;
 use Throwable;
 
@@ -39,11 +40,12 @@ final class Batch
 
     public static function publicByType(string $type): array
     {
-        return Cache::remember('batches:public:' . $type, 60, static function () use ($type): array {
+        $rows = Cache::remember('batches:public:' . $type, 60, static function () use ($type): array {
             $statement = Database::connection()->prepare('SELECT * FROM batches WHERE batch_type = :batch_type ORDER BY id ASC');
             $statement->execute(['batch_type' => $type]);
             return $statement->fetchAll(PDO::FETCH_ASSOC);
         });
+        return Localized::rows($rows, ['registration_details']);
     }
 
     /** @return array{INTERN: int, VOLUNTEER: int} */
@@ -95,22 +97,25 @@ final class Batch
         ?int $id = null,
         ?string $formUrl = null,
         ?string $registrationDetails = null,
-        ?string $deadlineAt = null
+        ?string $deadlineAt = null,
+        ?string $registrationDetailsEn = null
     ): void
     {
         $formUrl = $formUrl === null || trim($formUrl) === '' ? null : trim($formUrl);
         $registrationDetails = $registrationDetails === null || trim($registrationDetails) === '' ? null : trim($registrationDetails);
         $deadlineAt = $deadlineAt === null || trim($deadlineAt) === '' ? null : trim($deadlineAt);
+        $registrationDetailsEn = $registrationDetailsEn === null || trim($registrationDetailsEn) === '' ? null : trim($registrationDetailsEn);
         if ($id === null) {
             $statement = Database::connection()->prepare(
-                'INSERT INTO batches (batch_type, name, google_form_url, registration_details, deadline_at) '
-                . 'VALUES (:batch_type, :name, :google_form_url, :registration_details, :deadline_at)'
+                'INSERT INTO batches (batch_type, name, google_form_url, registration_details, registration_details_en, deadline_at) '
+                . 'VALUES (:batch_type, :name, :google_form_url, :registration_details, :registration_details_en, :deadline_at)'
             );
             $statement->execute([
                 'batch_type' => $type,
                 'name' => $name,
                 'google_form_url' => $formUrl,
                 'registration_details' => $registrationDetails,
+                'registration_details_en' => $registrationDetailsEn,
                 'deadline_at' => $deadlineAt,
             ]);
             Cache::clearPublic();
@@ -119,7 +124,7 @@ final class Batch
 
         $statement = Database::connection()->prepare(
             'UPDATE batches SET batch_type = :batch_type, name = :name, google_form_url = :google_form_url, '
-            . 'registration_details = :registration_details, deadline_at = :deadline_at, '
+            . 'registration_details = :registration_details, registration_details_en = :registration_details_en, deadline_at = :deadline_at, '
             . 'closed_at = IF(:has_form_url_close = 0 AND is_open = 1, CURRENT_TIMESTAMP, closed_at), '
             . 'is_open = IF(:has_form_url_state = 0, 0, is_open) WHERE id = :id'
         );
@@ -128,6 +133,7 @@ final class Batch
             'name' => $name,
             'google_form_url' => $formUrl,
             'registration_details' => $registrationDetails,
+            'registration_details_en' => $registrationDetailsEn,
             'deadline_at' => $deadlineAt,
             'has_form_url_close' => $formUrl === null || trim($formUrl) === '' ? 0 : 1,
             'has_form_url_state' => $formUrl === null || trim($formUrl) === '' ? 0 : 1,

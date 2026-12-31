@@ -50,6 +50,11 @@ $photos = is_array($photos ?? null) ? $photos : [];
                     <input class="form-control" id="galleryCaption" name="caption" type="text" maxlength="160" value="" placeholder="Contoh: Kegiatan belajar di kampung" required>
                     <small class="field-hint">Maksimal 160 karakter.</small>
                 </div>
+                <div class="form-group">
+                    <label class="form-label" for="galleryCaptionEn">Caption (English)</label>
+                    <input class="form-control" id="galleryCaptionEn" name="caption_en" type="text" maxlength="160" value="" placeholder="Optional English caption">
+                    <small class="field-hint">Opsional. Jika dikosongkan, tampilan bahasa Inggris memakai caption Indonesia.</small>
+                </div>
                 <div class="form-group gallery-admin-order-field">
                     <label class="form-label" for="galleryOrder">Urutan tampil</label>
                     <input class="form-control" id="galleryOrder" name="sort_order" type="number" min="1" max="10000" value="<?= count($photos) + 1 ?>">
@@ -98,6 +103,8 @@ $photos = is_array($photos ?? null) ? $photos : [];
                         <?= csrf_field() ?>
                         <label class="form-label" for="caption-<?= $photoId ?>">Caption *</label>
                         <input class="form-control" id="caption-<?= $photoId ?>" name="caption" type="text" maxlength="160" value="<?= e($photo['caption']) ?>" required>
+                        <label class="form-label" for="caption-en-<?= $photoId ?>" style="margin-top: 8px;">Caption (English)</label>
+                        <input class="form-control" id="caption-en-<?= $photoId ?>" name="caption_en" type="text" maxlength="160" value="<?= e($photo['caption_en'] ?? '') ?>" placeholder="Optional English caption">
                         <div class="gallery-admin-card-controls">
                             <label class="gallery-admin-sort-label" for="order-<?= $photoId ?>">
                                 <span>Urutan</span>

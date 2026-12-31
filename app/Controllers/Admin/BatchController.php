@@ -46,7 +46,7 @@ final class BatchController
             'batch' => $batch,
             'values' => Flash::get('old', $batch ?? [
                 'batch_type' => 'INTERN', 'name' => '', 'google_form_url' => '',
-                'registration_details' => '', 'deadline_at' => '',
+                'registration_details' => '', 'registration_details_en' => '', 'deadline_at' => '',
             ]),
             'errors' => Flash::get('errors', []),
         ], 'admin');
@@ -85,7 +85,8 @@ final class BatchController
                 $id,
                 $values['google_form_url'],
                 $values['registration_details'],
-                $values['deadline_at']
+                $values['deadline_at'],
+                $values['registration_details_en']
             );
             Flash::set('success', 'Batch berhasil disimpan.');
             return Response::redirect('/admin/batch');

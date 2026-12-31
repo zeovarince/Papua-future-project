@@ -71,6 +71,7 @@ $uploadUrl = url('/admin/' . $entityType . '/' . $entityId . '/foto');
                         <form method="post" action="<?= e($updateUrl) ?>" class="gallery-item-form">
                             <?= csrf_field() ?>
                             <input type="text" name="caption" maxlength="160" value="<?= e($photo['caption'] ?? '') ?>" placeholder="Keterangan foto..." class="form-control form-control-sm">
+                            <input type="text" name="caption_en" maxlength="160" value="<?= e($photo['caption_en'] ?? '') ?>" placeholder="English caption (optional)..." class="form-control form-control-sm" style="margin-top: 6px;">
                             <div class="gallery-item-bottom">
                                 <label class="gallery-order-label">
                                     <span>Urutan:</span>

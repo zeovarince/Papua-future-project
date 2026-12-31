@@ -69,6 +69,15 @@ $isLocked = ($isEdit && (int) ($batch['member_count'] ?? 0) > 0);
                     <small class="field-hint">Informasi ini dipakai di halaman bergabung dan menjadi acuan asisten AI saat menjawab pertanyaan pendaftaran.</small>
                 </div>
 
+                <div class="form-group">
+                    <label class="form-label" for="batchRegistrationDetailsEnField">Detail Pendaftaran (English)</label>
+                    <textarea id="batchRegistrationDetailsEnField" name="registration_details_en" maxlength="4000" rows="4" class="form-control" placeholder="Optional English registration details."><?= e($values['registration_details_en'] ?? '') ?></textarea>
+                    <?php if (isset($errors['registration_details_en'])): ?>
+                        <small class="field-error"><?= e($errors['registration_details_en']) ?></small>
+                    <?php endif; ?>
+                    <small class="field-hint">Opsional. Jika dikosongkan, tampilan bahasa Inggris memakai detail pendaftaran Indonesia.</small>
+                </div>
+
                 <div class="form-group" style="margin-bottom: 0;">
                     <label class="form-label" for="batchDeadlineField">Deadline pendaftaran</label>
                     <input type="date" id="batchDeadlineField" name="deadline_at" value="<?= e($values['deadline_at'] ?? '') ?>" class="form-control">

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Public;
 
+use App\Core\Localized;
 use App\Core\Response;
 use App\Core\View;
 use App\Models\Program;
@@ -56,7 +57,7 @@ final class ProgramController
             'page' => 'program-detail',
             'stylesheet' => 'css/pages/program-detail.css',
             'program' => $program,
-            'photos' => Program::photos((int) $program['id']),
+            'photos' => Localized::rows(Program::photos((int) $program['id']), ['caption']),
             'otherPrograms' => $otherPrograms,
         ]);
     }

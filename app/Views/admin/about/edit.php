@@ -76,6 +76,35 @@ $hasStickyActionBar = true;
                     </div>
                 </div>
             </div>
+
+            <!-- Card 4: English version -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Versi Bahasa Inggris</h2>
+                        <p class="card-subtitle">Opsional. Jika dikosongkan, tampilan bahasa Inggris memakai teks Indonesia.</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label" for="storyEnField">Cerita &amp; Latar Belakang (English)</label>
+                        <textarea id="storyEnField" name="content[story_en]" rows="8" class="form-control" style="min-height: 160px;"><?= e($contentData['story_en'] ?? '') ?></textarea>
+                        <?php if (isset($errors['story_en'])): ?><small class="field-error"><?= e($errors['story_en']) ?></small><?php endif; ?>
+                        <small class="field-hint">Pisahkan setiap paragraf dengan satu baris kosong.</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="visionEnField">Visi Organisasi (English)</label>
+                        <textarea id="visionEnField" name="content[vision_en]" rows="3" class="form-control" style="min-height: 90px;"><?= e($contentData['vision_en'] ?? '') ?></textarea>
+                        <?php if (isset($errors['vision_en'])): ?><small class="field-error"><?= e($errors['vision_en']) ?></small><?php endif; ?>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="missionEnField">Daftar Butir Misi (English)</label>
+                        <textarea id="missionEnField" name="content[mission_en]" rows="6" class="form-control"><?= e($contentData['mission_en'] ?? '') ?></textarea>
+                        <?php if (isset($errors['mission_en'])): ?><small class="field-error"><?= e($errors['mission_en']) ?></small><?php endif; ?>
+                        <small class="field-hint">Tuliskan satu butir misi per baris.</small>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Sticky Action Bar (DESIGN-ADMIN.md section 4.16) -->

@@ -37,6 +37,6 @@ final class PostController
         catch(Throwable $e){foreach($stored as $path)$service->delete($path);Flash::set('error',$e->getMessage());}
         return Response::redirect('/admin/berita/'.$id.'/ubah#galeri');
     }
-    public function updatePhoto(Request $r,int $id,int $photoId): Response { if(Post::photo($photoId,$id)!==null){$caption=$r->post('caption','');$order=filter_var($r->post('sort_order',0),FILTER_VALIDATE_INT);Post::updatePhoto($photoId,$id,is_scalar($caption)?trim((string)$caption):'', $order===false?0:max(-10000,min(10000,$order)));Flash::set('success','Foto diperbarui.');}return Response::redirect('/admin/berita/'.$id.'/ubah#galeri'); }
+    public function updatePhoto(Request $r,int $id,int $photoId): Response { if(Post::photo($photoId,$id)!==null){$caption=$r->post('caption','');$captionEn=$r->post('caption_en','');$order=filter_var($r->post('sort_order',0),FILTER_VALIDATE_INT);Post::updatePhoto($photoId,$id,is_scalar($caption)?trim((string)$caption):'', $order===false?0:max(-10000,min(10000,$order)), is_scalar($captionEn)?trim((string)$captionEn):'');Flash::set('success','Foto diperbarui.');}return Response::redirect('/admin/berita/'.$id.'/ubah#galeri'); }
     public function deletePhoto(Request $r,int $id,int $photoId): Response { $photo=Post::photo($photoId,$id);if($photo!==null){Post::deletePhoto($photoId,$id);(new PostImageService())->delete($photo['file_path']);Flash::set('success','Foto dokumentasi dihapus.');}return Response::redirect('/admin/berita/'.$id.'/ubah#galeri'); }
 }

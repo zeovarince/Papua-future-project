@@ -111,6 +111,33 @@ $coverFit = in_array($get('category', 'ACTIVITY'), ['AWARD', 'MEDIA'], true) ? '
                     </div>
                 </div>
             </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Versi Bahasa Inggris</h2>
+                        <p class="card-subtitle">Opsional. Jika dikosongkan, tampilan bahasa Inggris memakai teks Indonesia.</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label" for="postTitleEn">Judul Berita / Kegiatan (English)</label>
+                        <input type="text" id="postTitleEn" name="title_en" maxlength="190" value="<?= e($get('title_en')) ?>" class="form-control" placeholder="Book Donation Distribution on Mansinam Island">
+                        <?php if (isset($errors['title_en'])): ?><small class="field-error"><?= e($errors['title_en']) ?></small><?php endif; ?>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="postExcerptEn">Ringkasan Singkat (English)</label>
+                        <textarea id="postExcerptEn" name="excerpt_en" maxlength="300" rows="3" class="form-control"><?= e($get('excerpt_en')) ?></textarea>
+                        <?php if (isset($errors['excerpt_en'])): ?><small class="field-error"><?= e($errors['excerpt_en']) ?></small><?php endif; ?>
+                        <small class="field-hint">Maksimal 300 karakter untuk pratinjau kartu berita.</small>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="postContentEn">Isi Berita Lengkap (English)</label>
+                        <textarea id="postContentEn" name="content_en" rows="10" class="form-control" style="min-height: 220px;"><?= e($get('content_en')) ?></textarea>
+                        <small class="field-hint">Teks biasa dengan dukungan <code>**tebal**</code> dan kutipan <code>&gt; kutipan</code>.</small>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Side Column (4 of 12 cols) -->

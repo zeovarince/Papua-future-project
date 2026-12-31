@@ -6,10 +6,14 @@ namespace App\Models;
 
 use App\Core\Cache;
 use App\Core\Database;
+use App\Core\Localized;
 use PDO;
 
 final class Post
 {
+    private const PUBLIC_TEXT_FIELDS = ['title', 'excerpt'];
+    private const PUBLIC_DETAIL_FIELDS = ['title', 'excerpt', 'content'];
+
     public static function publicList(?string $category = null, int $limit = 100): array
     {
         $allowedCategories = ['ACTIVITY', 'UPDATE', 'MEDIA', 'AWARD'];
@@ -19,8 +23,9 @@ final class Post
         $limit = max(1, min(200, $limit));
         $cacheKey = 'posts:list:' . ($category ?? 'all') . ':' . $limit;
 
-        return Cache::remember($cacheKey, 60, static function () use ($category, $limit): array {
-            $sql = 'SELECT id, slug, category, title, excerpt, cover_image, author_name, meta_label, source_name, source_url, published_at '
+        $rows = Cache::remember($cacheKey, 60, static function () use ($category, $limit): array {
+            $sql = 'SELECT id, slug, category, title, title_en, excerpt, excerpt_en, cover_image, author_name, '
+                . 'meta_label, source_name, source_url, published_at '
                 . 'FROM posts WHERE is_published = 1 AND published_at <= CURRENT_TIMESTAMP';
             $parameters = [];
             if ($category !== null) {
@@ -36,6 +41,7 @@ final class Post
             $statement->execute();
             return $statement->fetchAll(PDO::FETCH_ASSOC);
         });
+        return Localized::rows($rows, self::PUBLIC_TEXT_FIELDS);
     }
 
     public static function featured(int $limit = 3): array
@@ -62,7 +68,7 @@ final class Post
 
     public static function findPublicBySlug(string $slug): ?array
     {
-        return Cache::remember('posts:slug:' . $slug, 60, static function () use ($slug): ?array {
+        $row = Cache::remember('posts:slug:' . $slug, 60, static function () use ($slug): ?array {
             $statement = Database::connection()->prepare(
                 'SELECT * FROM posts WHERE slug = :slug AND is_published = 1 AND published_at <= CURRENT_TIMESTAMP LIMIT 1'
             );
@@ -70,15 +76,16 @@ final class Post
             $row = $statement->fetch(PDO::FETCH_ASSOC);
             return is_array($row) ? $row : null;
         });
+        return Localized::apply($row, self::PUBLIC_DETAIL_FIELDS);
     }
 
     public static function related(int $id, string $category, int $limit = 3): array
     {
         $limit = max(1, min(6, $limit));
         $cacheKey = 'posts:related:' . $id . ':' . $category . ':' . $limit;
-        return Cache::remember($cacheKey, 60, static function () use ($id, $category, $limit): array {
+        $rows = Cache::remember($cacheKey, 60, static function () use ($id, $category, $limit): array {
             $statement = Database::connection()->prepare(
-                'SELECT id, slug, category, title, excerpt, cover_image, published_at '
+                'SELECT id, slug, category, title, title_en, excerpt, excerpt_en, cover_image, published_at '
                 . 'FROM posts WHERE id <> :id AND category = :category AND is_published = 1 '
                 . 'AND published_at <= CURRENT_TIMESTAMP ORDER BY published_at DESC, id DESC LIMIT :limit'
             );
@@ -88,6 +95,7 @@ final class Post
             $statement->execute();
             return $statement->fetchAll(PDO::FETCH_ASSOC);
         });
+        return Localized::rows($rows, ['title', 'excerpt']);
     }
 
     public static function photos(int $id): array
@@ -121,9 +129,10 @@ final class Post
 
     public static function save(array $data, ?int $id = null): int
     {
+        $data += ['title_en' => null, 'excerpt_en' => null, 'content_en' => null];
         $sql = $id === null
-            ? 'INSERT INTO posts (slug, category, title, excerpt, content, cover_image, author_name, meta_label, source_name, source_url, published_at, is_published) VALUES (:slug, :category, :title, :excerpt, :content, :cover_image, :author_name, :meta_label, :source_name, :source_url, :published_at, :is_published)'
-            : 'UPDATE posts SET slug = :slug, category = :category, title = :title, excerpt = :excerpt, content = :content, cover_image = :cover_image, author_name = :author_name, meta_label = :meta_label, source_name = :source_name, source_url = :source_url, published_at = :published_at, is_published = :is_published WHERE id = :id';
+            ? 'INSERT INTO posts (slug, category, title, title_en, excerpt, excerpt_en, content, content_en, cover_image, author_name, meta_label, source_name, source_url, published_at, is_published) VALUES (:slug, :category, :title, :title_en, :excerpt, :excerpt_en, :content, :content_en, :cover_image, :author_name, :meta_label, :source_name, :source_url, :published_at, :is_published)'
+            : 'UPDATE posts SET slug = :slug, category = :category, title = :title, title_en = :title_en, excerpt = :excerpt, excerpt_en = :excerpt_en, content = :content, content_en = :content_en, cover_image = :cover_image, author_name = :author_name, meta_label = :meta_label, source_name = :source_name, source_url = :source_url, published_at = :published_at, is_published = :is_published WHERE id = :id';
         if ($id !== null) {
             $data['id'] = $id;
         }
@@ -159,10 +168,16 @@ final class Post
         Cache::clearPublic();
     }
 
-    public static function updatePhoto(int $photoId, int $postId, string $caption, int $sort): void
+    public static function updatePhoto(int $photoId, int $postId, string $caption, int $sort, string $captionEn = ''): void
     {
-        $statement = Database::connection()->prepare('UPDATE post_photos SET caption = :caption, sort_order = :sort WHERE id = :photo AND post_id = :post');
-        $statement->execute(['caption' => $caption !== '' ? $caption : null, 'sort' => $sort, 'photo' => $photoId, 'post' => $postId]);
+        $statement = Database::connection()->prepare('UPDATE post_photos SET caption = :caption, caption_en = :caption_en, sort_order = :sort WHERE id = :photo AND post_id = :post');
+        $statement->execute([
+            'caption' => $caption !== '' ? $caption : null,
+            'caption_en' => $captionEn !== '' ? $captionEn : null,
+            'sort' => $sort,
+            'photo' => $photoId,
+            'post' => $postId,
+        ]);
         Cache::clearPublic();
     }
 

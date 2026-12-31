@@ -51,6 +51,13 @@ $isFounder = $isCore && !empty($values['is_founder']);
                         <?php endif; ?>
                     </div>
 
+                    <div class="form-group">
+                        <label class="form-label" for="memRoleEn"><?= $isCore ? 'Jabatan (English)' : 'Peran / Bidang (English)' ?></label>
+                        <input type="text" id="memRoleEn" name="role_en" maxlength="120" value="<?= e($values['role_en'] ?? '') ?>" class="form-control" placeholder="<?= $isCore ? 'Founder / Program Coordinator' : 'Literacy Facilitator / Medical Team' ?>">
+                        <?php if (isset($errors['role_en'])): ?><small class="field-error"><?= e($errors['role_en']) ?></small><?php endif; ?>
+                        <small class="field-hint">Opsional. Jika dikosongkan, tampilan bahasa Inggris memakai teks Indonesia.</small>
+                    </div>
+
                     <?php if (!$isCore): ?>
                         <div class="grid-12" style="gap: 12px; margin-bottom: 16px;">
                             <div class="col-8" style="grid-column: span 6 / span 6;">
@@ -85,12 +92,25 @@ $isFounder = $isCore && !empty($values['is_founder']);
                         <?php endif; ?>
                     </div>
 
+                    <div class="form-group">
+                        <label class="form-label" for="memBioEn">Deskripsi Singkat (English)</label>
+                        <textarea id="memBioEn" name="bio_en" rows="3" maxlength="400" class="form-control" placeholder="Optional English short bio..."><?= e($values['bio_en'] ?? '') ?></textarea>
+                        <?php if (isset($errors['bio_en'])): ?><small class="field-error"><?= e($errors['bio_en']) ?></small><?php endif; ?>
+                    </div>
+
                     <?php if ($isCore): ?>
-                <div class="form-group" data-founder-bio-field <?= $isFounder ? '' : 'hidden' ?> style="margin-bottom: 0;">
+                <div class="form-group" data-founder-bio-field <?= $isFounder ? '' : 'hidden' ?>>
                             <label class="form-label" for="memLongBio">Profil Founder (Opsional, untuk Beranda)</label>
                             <textarea id="memLongBio" name="long_bio" rows="6" class="form-control" placeholder="Cerita lengkap perjalanan founder..." <?= $isFounder ? '' : 'disabled' ?>><?= e($values['long_bio'] ?? '') ?></textarea>
                             <?php if (isset($errors['long_bio'])): ?>
                                 <small class="field-error"><?= e($errors['long_bio']) ?></small>
+                            <?php endif; ?>
+                        </div>
+                        <div class="form-group" data-founder-bio-field <?= $isFounder ? '' : 'hidden' ?> style="margin-bottom: 0;">
+                            <label class="form-label" for="memLongBioEn">Profil Founder (English, Opsional)</label>
+                            <textarea id="memLongBioEn" name="long_bio_en" rows="6" class="form-control" placeholder="Optional English founder story..." <?= $isFounder ? '' : 'disabled' ?>><?= e($values['long_bio_en'] ?? '') ?></textarea>
+                            <?php if (isset($errors['long_bio_en'])): ?>
+                                <small class="field-error"><?= e($errors['long_bio_en']) ?></small>
                             <?php endif; ?>
                         </div>
                     <?php endif; ?>

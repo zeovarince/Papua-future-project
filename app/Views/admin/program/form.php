@@ -113,6 +113,49 @@ $coverImg = $get('cover_image');
                     </div>
                 </div>
             </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Versi Bahasa Inggris</h2>
+                        <p class="card-subtitle">Opsional. Jika dikosongkan, tampilan bahasa Inggris memakai teks Indonesia.</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="grid-12" style="gap: 12px; margin-bottom: 16px;">
+                        <div class="col-8" style="grid-column: span 6 / span 6;">
+                            <label class="form-label" for="progTitleEn">Nama Program (English)</label>
+                            <input type="text" id="progTitleEn" name="title_en" maxlength="160" value="<?= e($get('title_en')) ?>" class="form-control" placeholder="Learning Guidance and Literacy">
+                            <?php if (isset($errors['title_en'])): ?><small class="field-error"><?= e($errors['title_en']) ?></small><?php endif; ?>
+                        </div>
+                        <div class="col-4" style="grid-column: span 6 / span 6;">
+                            <label class="form-label" for="progCategoryEn">Kategori (English)</label>
+                            <input type="text" id="progCategoryEn" name="category_label_en" maxlength="40" value="<?= e($get('category_label_en')) ?>" class="form-control" placeholder="Education / Health / Youth">
+                            <?php if (isset($errors['category_label_en'])): ?><small class="field-error"><?= e($errors['category_label_en']) ?></small><?php endif; ?>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="progTaglineEn">Tagline Detail (English)</label>
+                        <input type="text" id="progTaglineEn" name="tagline_en" maxlength="220" value="<?= e($get('tagline_en')) ?>" class="form-control" placeholder="Inclusive education for the future of Papuan children">
+                        <?php if (isset($errors['tagline_en'])): ?><small class="field-error"><?= e($errors['tagline_en']) ?></small><?php endif; ?>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="progSummaryEn">Ringkasan Program (English)</label>
+                        <textarea id="progSummaryEn" name="summary_en" maxlength="400" rows="3" class="form-control"><?= e($get('summary_en')) ?></textarea>
+                        <?php if (isset($errors['summary_en'])): ?><small class="field-error"><?= e($errors['summary_en']) ?></small><?php endif; ?>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="progBodyEn">Deskripsi Lengkap (English)</label>
+                        <textarea id="progBodyEn" name="body_en" rows="8" class="form-control" style="min-height: 180px;"><?= e($get('body_en')) ?></textarea>
+                        <small class="field-hint">Format teks biasa dengan dukungan <code>**tebal**</code>.</small>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="progActivitiesEn">Kegiatan dalam Program (English)</label>
+                        <textarea id="progActivitiesEn" name="activities_en" rows="4" class="form-control" placeholder="One activity per line"><?= e($get('activities_en')) ?></textarea>
+                        <small class="field-hint">Satu kegiatan per baris.</small>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Side Column (4 of 12 cols) -->

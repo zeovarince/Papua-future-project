@@ -44,6 +44,19 @@ $hasStickyActionBar = true;
                 </div>
 
                 <div class="form-group">
+                    <label class="form-label" for="faqQuestionEn">Pertanyaan (English)</label>
+                    <input type="text" id="faqQuestionEn" name="question_en" maxlength="300" value="<?= e($get('question_en')) ?>" class="form-control" placeholder="Optional English question">
+                    <?php if (isset($errors['question_en'])): ?><small class="field-error"><?= e($errors['question_en']) ?></small><?php endif; ?>
+                    <small class="field-hint">Opsional. Jika dikosongkan, tampilan bahasa Inggris memakai pertanyaan Indonesia.</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="faqAnswerEn">Jawaban (English)</label>
+                    <textarea id="faqAnswerEn" name="answer_en" rows="6" class="form-control" placeholder="Optional English answer..."><?= e($get('answer_en')) ?></textarea>
+                    <?php if (isset($errors['answer_en'])): ?><small class="field-error"><?= e($errors['answer_en']) ?></small><?php endif; ?>
+                </div>
+
+                <div class="form-group">
                     <label class="form-label" for="faqSort">Nomor Urut Tampil</label>
                     <input type="number" id="faqSort" name="sort_order" value="<?= e($get('sort_order', 0)) ?>" class="form-control" style="max-width: 160px;">
                     <small class="field-hint">Urutan terkecil tampil lebih atas pada akordeon Kontak.</small>

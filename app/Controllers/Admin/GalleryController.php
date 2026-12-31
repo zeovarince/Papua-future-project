@@ -29,6 +29,8 @@ final class GalleryController
     {
         $captionValue = $request->post('caption', '');
         $caption = is_scalar($captionValue) ? trim((string) $captionValue) : '';
+        $captionEnValue = $request->post('caption_en', '');
+        $captionEn = is_scalar($captionEnValue) ? trim((string) $captionEnValue) : '';
         $sortValue = $request->post('sort_order', '');
         $sortOrder = filter_var($sortValue, FILTER_VALIDATE_INT);
         if ($sortOrder === false || $sortOrder < 1) {
@@ -38,6 +40,9 @@ final class GalleryController
         $file = $request->file('photo');
         if ($caption !== '' && mb_strlen($caption) > 160) {
             return $this->invalid('Caption maksimal 160 karakter.');
+        }
+        if ($captionEn !== '' && mb_strlen($captionEn) > 160) {
+            return $this->invalid('Caption bahasa Inggris maksimal 160 karakter.');
         }
         if ($caption === '') {
             return $this->invalid('Caption foto wajib diisi.');
@@ -57,7 +62,7 @@ final class GalleryController
             $optimizedDimensions = @getimagesize(PUBLIC_ROOT . '/uploads/' . $storedPath);
             $width = is_array($optimizedDimensions) ? (int) $optimizedDimensions[0] : 4;
             $height = is_array($optimizedDimensions) ? (int) $optimizedDimensions[1] : 3;
-            GalleryPhoto::create($storedPath, $caption, $width, $height, (int) $sortOrder);
+            GalleryPhoto::create($storedPath, $caption, $width, $height, (int) $sortOrder, $captionEn);
             Flash::set('success', 'Foto galeri berhasil ditambahkan.');
         } catch (Throwable $exception) {
             if ($storedPath !== null) {
@@ -79,13 +84,19 @@ final class GalleryController
 
         $captionValue = $request->post('caption', '');
         $caption = is_scalar($captionValue) ? trim((string) $captionValue) : '';
+        $captionEnValue = $request->post('caption_en', '');
+        $captionEn = is_scalar($captionEnValue) ? trim((string) $captionEnValue) : '';
         $sortOrder = filter_var($request->post('sort_order', 1), FILTER_VALIDATE_INT);
         if ($caption === '' || $sortOrder === false || $sortOrder < 1 || $sortOrder > 10000 || mb_strlen($caption) > 160) {
             Flash::set('error', 'Caption wajib diisi dan nomor urut harus valid.');
             return Response::redirect('/admin/galeri');
         }
+        if (mb_strlen($captionEn) > 160) {
+            Flash::set('error', 'Caption bahasa Inggris maksimal 160 karakter.');
+            return Response::redirect('/admin/galeri');
+        }
 
-        GalleryPhoto::update($id, $caption, $sortOrder, $request->post('is_published') === '1');
+        GalleryPhoto::update($id, $caption, $sortOrder, $request->post('is_published') === '1', $captionEn);
         Flash::set('success', 'Caption dan pengaturan foto berhasil disimpan.');
         return Response::redirect('/admin/galeri');
     }

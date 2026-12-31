@@ -57,7 +57,8 @@ final class TeamController
         }
         $old = Flash::get('old');
         $values = is_array($old) ? $old : ($member ?? [
-            'name' => '', 'role' => '', 'university' => '', 'bio' => '', 'long_bio' => '',
+            'name' => '', 'role' => '', 'role_en' => '', 'university' => '',
+            'bio' => '', 'bio_en' => '', 'long_bio' => '', 'long_bio_en' => '',
             'batch_id' => '', 'photo_path' => null, 'home_photo_path' => null,
             'is_founder' => 0, 'is_published' => 1, 'sort_order' => 0,
         ]);

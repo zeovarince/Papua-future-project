@@ -1,7 +1,7 @@
 -- Papua Future Project: single-file database setup and safe schema updater.
 -- Select the target database in phpMyAdmin, then import this file.
--- Creates missing tables, adds current content and per-batch registration-link fields to older
--- PFP databases, and seeds starter content only when no PFP tables exist yet.
+-- Creates missing tables, adds current content, bilingual English fields, and per-batch registration-link
+-- fields to older PFP databases, and seeds starter content only when no PFP tables exist yet.
 -- Existing content and applicant records are preserved on re-import.
 -- Compatible with MySQL 8+ and MariaDB 10.6+.
 -- Source of truth: docs/SCHEMA.md and docs/ERD.md.
@@ -51,17 +51,51 @@ CREATE TABLE IF NOT EXISTS rate_limits (
 CREATE TABLE IF NOT EXISTS about_content (
   id         TINYINT UNSIGNED NOT NULL DEFAULT 1,
   story      MEDIUMTEXT NOT NULL,
+  story_en   MEDIUMTEXT NULL,
   vision     TEXT NOT NULL,
+  vision_en  TEXT NULL,
   mission    TEXT NOT NULL,
+  mission_en TEXT NULL,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   CONSTRAINT chk_about_content_single CHECK (id = 1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'about_content' AND column_name = 'story_en') = 0,
+  'ALTER TABLE about_content ADD COLUMN story_en MEDIUMTEXT NULL AFTER story',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'about_content' AND column_name = 'vision_en') = 0,
+  'ALTER TABLE about_content ADD COLUMN vision_en TEXT NULL AFTER vision',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'about_content' AND column_name = 'mission_en') = 0,
+  'ALTER TABLE about_content ADD COLUMN mission_en TEXT NULL AFTER mission',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
 CREATE TABLE IF NOT EXISTS about_gallery_photos (
   id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
   image_source VARCHAR(500) NOT NULL,
   caption      VARCHAR(160) NOT NULL DEFAULT '',
+  caption_en   VARCHAR(160) NULL,
   image_width  SMALLINT UNSIGNED NOT NULL DEFAULT 4,
   image_height SMALLINT UNSIGNED NOT NULL DEFAULT 3,
   sort_order   INT NOT NULL DEFAULT 0,
@@ -71,6 +105,16 @@ CREATE TABLE IF NOT EXISTS about_gallery_photos (
   PRIMARY KEY (id),
   KEY idx_about_gallery_public_order (is_published, sort_order, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'about_gallery_photos' AND column_name = 'caption_en') = 0,
+  'ALTER TABLE about_gallery_photos ADD COLUMN caption_en VARCHAR(160) NULL AFTER caption',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
 
 CREATE TABLE IF NOT EXISTS partners (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -90,6 +134,7 @@ CREATE TABLE IF NOT EXISTS batches (
   name       VARCHAR(60) NOT NULL,
   google_form_url VARCHAR(500) NULL,
   registration_details TEXT NULL,
+  registration_details_en TEXT NULL,
   deadline_at DATE NULL,
   is_open    TINYINT(1) NOT NULL DEFAULT 0,
   opened_at  DATETIME NULL,
@@ -134,15 +179,28 @@ PREPARE pfp_stmt FROM @pfp_ddl;
 EXECUTE pfp_stmt;
 DEALLOCATE PREPARE pfp_stmt;
 
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'batches' AND column_name = 'registration_details_en') = 0,
+  'ALTER TABLE batches ADD COLUMN registration_details_en TEXT NULL AFTER registration_details',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
 CREATE TABLE IF NOT EXISTS team_members (
   id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
   member_group ENUM('CORE','INTERN','VOLUNTEER') NOT NULL,
   batch_id     INT UNSIGNED NULL,
   name         VARCHAR(100) NOT NULL,
   role         VARCHAR(120) NOT NULL,
+  role_en      VARCHAR(120) NULL,
   university   VARCHAR(120) NULL,
   bio          VARCHAR(400) NULL,
+  bio_en       VARCHAR(400) NULL,
   long_bio     TEXT NULL,
+  long_bio_en  TEXT NULL,
   photo_path   VARCHAR(255) NULL,
   home_photo_path VARCHAR(255) NULL,
   is_founder   TINYINT(1) NOT NULL DEFAULT 0,
@@ -169,15 +227,51 @@ PREPARE pfp_stmt FROM @pfp_ddl;
 EXECUTE pfp_stmt;
 DEALLOCATE PREPARE pfp_stmt;
 
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'team_members' AND column_name = 'role_en') = 0,
+  'ALTER TABLE team_members ADD COLUMN role_en VARCHAR(120) NULL AFTER role',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'team_members' AND column_name = 'bio_en') = 0,
+  'ALTER TABLE team_members ADD COLUMN bio_en VARCHAR(400) NULL AFTER bio',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'team_members' AND column_name = 'long_bio_en') = 0,
+  'ALTER TABLE team_members ADD COLUMN long_bio_en TEXT NULL AFTER long_bio',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
 CREATE TABLE IF NOT EXISTS programs (
   id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
   slug           VARCHAR(160) NOT NULL,
   category_label VARCHAR(40) NOT NULL,
+  category_label_en VARCHAR(40) NULL,
   title          VARCHAR(160) NOT NULL,
+  title_en       VARCHAR(160) NULL,
   summary        VARCHAR(400) NOT NULL,
+  summary_en     VARCHAR(400) NULL,
   tagline        VARCHAR(220) NOT NULL,
+  tagline_en     VARCHAR(220) NULL,
   body           MEDIUMTEXT NOT NULL,
+  body_en        MEDIUMTEXT NULL,
   activities     TEXT NULL,
+  activities_en  TEXT NULL,
   partners       TEXT NULL,
   info_rows      JSON NULL,
   stat1_value    VARCHAR(20) NULL,
@@ -196,11 +290,72 @@ CREATE TABLE IF NOT EXISTS programs (
   KEY idx_programs_featured_order (is_published, is_featured, sort_order, title)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'programs' AND column_name = 'category_label_en') = 0,
+  'ALTER TABLE programs ADD COLUMN category_label_en VARCHAR(40) NULL AFTER category_label',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'programs' AND column_name = 'title_en') = 0,
+  'ALTER TABLE programs ADD COLUMN title_en VARCHAR(160) NULL AFTER title',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'programs' AND column_name = 'summary_en') = 0,
+  'ALTER TABLE programs ADD COLUMN summary_en VARCHAR(400) NULL AFTER summary',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'programs' AND column_name = 'tagline_en') = 0,
+  'ALTER TABLE programs ADD COLUMN tagline_en VARCHAR(220) NULL AFTER tagline',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'programs' AND column_name = 'body_en') = 0,
+  'ALTER TABLE programs ADD COLUMN body_en MEDIUMTEXT NULL AFTER body',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'programs' AND column_name = 'activities_en') = 0,
+  'ALTER TABLE programs ADD COLUMN activities_en TEXT NULL AFTER activities',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
 CREATE TABLE IF NOT EXISTS program_photos (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
   program_id INT UNSIGNED NOT NULL,
   file_path  VARCHAR(255) NOT NULL,
   caption    VARCHAR(160) NULL,
+  caption_en VARCHAR(160) NULL,
   sort_order INT NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -209,13 +364,26 @@ CREATE TABLE IF NOT EXISTS program_photos (
     FOREIGN KEY (program_id) REFERENCES programs (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'program_photos' AND column_name = 'caption_en') = 0,
+  'ALTER TABLE program_photos ADD COLUMN caption_en VARCHAR(160) NULL AFTER caption',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
 CREATE TABLE IF NOT EXISTS posts (
   id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
   slug         VARCHAR(190) NOT NULL,
   category     ENUM('ACTIVITY','UPDATE','MEDIA','AWARD') NOT NULL,
   title        VARCHAR(190) NOT NULL,
+  title_en     VARCHAR(190) NULL,
   excerpt      VARCHAR(300) NOT NULL,
+  excerpt_en   VARCHAR(300) NULL,
   content      MEDIUMTEXT NOT NULL,
+  content_en   MEDIUMTEXT NULL,
   cover_image  VARCHAR(255) NULL,
   author_name  VARCHAR(100) NOT NULL DEFAULT 'Tim Papua Future Project',
   meta_label   VARCHAR(120) NULL,
@@ -231,11 +399,42 @@ CREATE TABLE IF NOT EXISTS posts (
   KEY idx_posts_category_published (category, is_published, published_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'posts' AND column_name = 'title_en') = 0,
+  'ALTER TABLE posts ADD COLUMN title_en VARCHAR(190) NULL AFTER title',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'posts' AND column_name = 'excerpt_en') = 0,
+  'ALTER TABLE posts ADD COLUMN excerpt_en VARCHAR(300) NULL AFTER excerpt',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'posts' AND column_name = 'content_en') = 0,
+  'ALTER TABLE posts ADD COLUMN content_en MEDIUMTEXT NULL AFTER content',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
 CREATE TABLE IF NOT EXISTS post_photos (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
   post_id    INT UNSIGNED NOT NULL,
   file_path  VARCHAR(255) NOT NULL,
   caption    VARCHAR(160) NULL,
+  caption_en VARCHAR(160) NULL,
   sort_order INT NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -244,10 +443,22 @@ CREATE TABLE IF NOT EXISTS post_photos (
     FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'post_photos' AND column_name = 'caption_en') = 0,
+  'ALTER TABLE post_photos ADD COLUMN caption_en VARCHAR(160) NULL AFTER caption',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
 CREATE TABLE IF NOT EXISTS faqs (
   id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
   question     VARCHAR(300) NOT NULL,
+  question_en  VARCHAR(300) NULL,
   answer       TEXT NOT NULL,
+  answer_en    TEXT NULL,
   sort_order   INT NOT NULL DEFAULT 0,
   is_published TINYINT(1) NOT NULL DEFAULT 1,
   created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -255,6 +466,26 @@ CREATE TABLE IF NOT EXISTS faqs (
   PRIMARY KEY (id),
   KEY idx_faqs_published_sort (is_published, sort_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'faqs' AND column_name = 'question_en') = 0,
+  'ALTER TABLE faqs ADD COLUMN question_en VARCHAR(300) NULL AFTER question',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
+
+SET @pfp_ddl := IF(
+  (SELECT COUNT(*) FROM information_schema.columns
+   WHERE table_schema = DATABASE() AND table_name = 'faqs' AND column_name = 'answer_en') = 0,
+  'ALTER TABLE faqs ADD COLUMN answer_en TEXT NULL AFTER answer',
+  'SELECT 1'
+);
+PREPARE pfp_stmt FROM @pfp_ddl;
+EXECUTE pfp_stmt;
+DEALLOCATE PREPARE pfp_stmt;
 
 CREATE TABLE IF NOT EXISTS contact_messages (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -485,4 +716,5 @@ CREATE TABLE IF NOT EXISTS donations (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO schema_migrations (migration) VALUES
-  ('0021_create_donations.sql');
+  ('0021_create_donations.sql'),
+  ('0023_add_bilingual_content_fields.sql');

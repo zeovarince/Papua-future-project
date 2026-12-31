@@ -12,7 +12,7 @@ use Throwable;
 
 final class AssistantKnowledgeBase
 {
-    private const PUBLIC_DOCUMENTS_CACHE_KEY = 'assistant:public-documents:v2';
+    private const PUBLIC_DOCUMENTS_CACHE_KEY = 'assistant:public-documents:v3';
 
     private const PUBLIC_PAGE_LABELS = [
         '/' => 'Beranda PFP',
@@ -509,23 +509,41 @@ final class AssistantKnowledgeBase
             }
         };
 
+        $lines = static function (array $values): string {
+            $parts = [];
+            foreach ($values as $value) {
+                $text = trim((string) $value);
+                if ($text !== '') {
+                    $parts[] = $text;
+                }
+            }
+            return implode("\n", $parts);
+        };
+
         $aboutRows = $this->publicRows($pdo, 'about_content', [
             'story' => null, 'vision' => null, 'mission' => null,
+            'story_en' => 'NULL', 'vision_en' => 'NULL', 'mission_en' => 'NULL',
         ], 'WHERE id = 1 LIMIT 1');
         $about = $aboutRows[0] ?? null;
         if (is_array($about)) {
-            $add('Tentang Papua Future Project', 'Profil PFP', implode("\n", [$about['story'], $about['vision'], $about['mission']]));
+            $add('Tentang Papua Future Project', 'Profil PFP', $lines([
+                $about['story'], $about['vision'], $about['mission'],
+                $about['story_en'] ?? '', $about['vision_en'] ?? '', $about['mission_en'] ?? '',
+            ]));
         }
 
         $rows = $this->publicRows($pdo, 'programs', [
             'title' => null, 'category_label' => null, 'summary' => null, 'tagline' => null,
             'body' => null, 'activities' => 'NULL', 'partners' => 'NULL', 'info_rows' => 'NULL',
+            'title_en' => 'NULL', 'category_label_en' => 'NULL', 'summary_en' => 'NULL',
+            'tagline_en' => 'NULL', 'body_en' => 'NULL', 'activities_en' => 'NULL',
         ], 'WHERE is_published = 1 ORDER BY sort_order, title');
         foreach ($rows as $row) {
-            $add((string) $row['title'], 'Program PFP', implode("\n", [
-                (string) $row['category_label'], (string) $row['summary'], (string) $row['tagline'],
-                (string) $row['body'], (string) ($row['activities'] ?? ''), (string) ($row['partners'] ?? ''),
-                (string) ($row['info_rows'] ?? ''),
+            $add((string) $row['title'], 'Program PFP', $lines([
+                $row['category_label'], $row['summary'], $row['tagline'], $row['body'],
+                $row['activities'] ?? '', $row['partners'] ?? '', $row['info_rows'] ?? '',
+                $row['title_en'] ?? '', $row['category_label_en'] ?? '', $row['summary_en'] ?? '',
+                $row['tagline_en'] ?? '', $row['body_en'] ?? '', $row['activities_en'] ?? '',
             ]));
         }
 
@@ -536,30 +554,37 @@ final class AssistantKnowledgeBase
         $rows = $this->publicRows($pdo, 'team_members', [
             'name' => null, 'role' => null, 'university' => 'NULL', 'bio' => 'NULL',
             'long_bio' => 'NULL', 'member_group' => 'NULL', 'batch_id' => 'NULL',
+            'role_en' => 'NULL', 'bio_en' => 'NULL', 'long_bio_en' => 'NULL',
         ], 'WHERE is_published = 1 ORDER BY member_group, sort_order, name');
         foreach ($rows as $row) {
             $batchName = $batchNames[(int) ($row['batch_id'] ?? 0)] ?? '';
-            $add((string) $row['name'], 'Tim, relawan, atau peserta magang PFP', implode("\n", [
-                (string) $row['role'], (string) ($row['university'] ?? ''), (string) ($row['bio'] ?? ''),
-                (string) ($row['long_bio'] ?? ''), (string) ($row['member_group'] ?? ''), $batchName,
+            $add((string) $row['name'], 'Tim, relawan, atau peserta magang PFP', $lines([
+                $row['role'], $row['university'] ?? '', $row['bio'] ?? '', $row['long_bio'] ?? '',
+                $row['member_group'] ?? '', $batchName,
+                $row['role_en'] ?? '', $row['bio_en'] ?? '', $row['long_bio_en'] ?? '',
             ]));
         }
 
         $rows = $this->publicRows($pdo, 'posts', [
             'title' => null, 'excerpt' => null, 'content' => null, 'source_name' => 'NULL',
             'source_url' => 'NULL', 'category' => null, 'meta_label' => 'NULL',
+            'title_en' => 'NULL', 'excerpt_en' => 'NULL', 'content_en' => 'NULL',
         ], 'WHERE is_published = 1 AND published_at <= CURRENT_TIMESTAMP ORDER BY published_at DESC');
         foreach ($rows as $row) {
-            $add((string) $row['title'], trim((string) ($row['source_name'] ?? '')) ?: 'Konten publik PFP', implode("\n", [
-                (string) ($row['category'] ?? ''), (string) $row['excerpt'], (string) $row['content'],
+            $add((string) $row['title'], trim((string) ($row['source_name'] ?? '')) ?: 'Konten publik PFP', $lines([
+                $row['category'] ?? '', $row['excerpt'], $row['content'],
+                $row['title_en'] ?? '', $row['excerpt_en'] ?? '', $row['content_en'] ?? '',
             ]), (string) ($row['source_url'] ?? ''), (string) ($row['category'] ?? ''), (string) ($row['meta_label'] ?? ''));
         }
 
         $rows = $this->publicRows($pdo, 'faqs', [
             'question' => null, 'answer' => null,
+            'question_en' => 'NULL', 'answer_en' => 'NULL',
         ], 'WHERE is_published = 1 ORDER BY sort_order, id');
         foreach ($rows as $row) {
-            $add((string) $row['question'], 'FAQ PFP', (string) $row['answer']);
+            $add((string) $row['question'], 'FAQ PFP', $lines([
+                $row['answer'], $row['question_en'] ?? '', $row['answer_en'] ?? '',
+            ]));
         }
 
         $rows = $this->publicRows($pdo, 'partners', [
@@ -571,14 +596,17 @@ final class AssistantKnowledgeBase
 
         $rows = $this->publicRows($pdo, 'batches', [
             'batch_type' => null, 'name' => null, 'is_open' => null, 'google_form_url' => 'NULL',
-            'registration_details' => 'NULL', 'deadline_at' => 'NULL', 'opened_at' => 'NULL', 'closed_at' => 'NULL',
+            'registration_details' => 'NULL', 'registration_details_en' => 'NULL',
+            'deadline_at' => 'NULL', 'opened_at' => 'NULL', 'closed_at' => 'NULL',
         ], 'ORDER BY batch_type, id DESC');
         foreach ($rows as $row) {
             $type = $row['batch_type'] === 'INTERN' ? 'Program magang' : 'Program relawan';
             $open = (int) $row['is_open'] === 1 ? 'sedang dibuka' : 'sedang ditutup';
-            $add($type . ' ' . (string) $row['name'], 'Informasi pendaftaran PFP', implode("\n", [
+            $registrationDetailsEn = trim((string) ($row['registration_details_en'] ?? ''));
+            $add($type . ' ' . (string) $row['name'], 'Informasi pendaftaran PFP', $lines([
                 'Status pendaftaran ' . $open . '.',
                 'Detail pendaftaran: ' . (string) ($row['registration_details'] ?? 'belum dicantumkan.'),
+                $registrationDetailsEn !== '' ? 'Registration details (English): ' . $registrationDetailsEn : '',
                 'Deadline: ' . (string) ($row['deadline_at'] ?? 'belum dicantumkan.'),
                 'Tautan pendaftaran: ' . (string) ($row['google_form_url'] ?? 'belum tersedia.'),
                 'Mulai dibuka: ' . (string) ($row['opened_at'] ?? 'belum tercatat.'),
@@ -587,13 +615,21 @@ final class AssistantKnowledgeBase
         }
 
         foreach ($this->captionRows($pdo, 'about_gallery_photos', 'is_published = 1') as $row) {
-            $add('Dokumentasi Papua Future Project', 'Galeri PFP', (string) $row['caption']);
+            $add('Dokumentasi Papua Future Project', 'Galeri PFP', $lines([
+                $row['caption'] ?? '', $row['caption_en'] ?? '',
+            ]));
         }
         foreach ($this->captionRows($pdo, 'program_photos', 'programs.is_published = 1') as $row) {
-            $add((string) $row['title'] . ' — dokumentasi', 'Program PFP', (string) $row['caption']);
+            $title = trim((string) ($row['title'] ?? '')) ?: 'Program PFP';
+            $add($title . ' — dokumentasi', 'Program PFP', $lines([
+                $row['caption'] ?? '', $row['caption_en'] ?? '', $row['title_en'] ?? '',
+            ]));
         }
         foreach ($this->captionRows($pdo, 'post_photos', 'posts.is_published = 1 AND posts.published_at <= CURRENT_TIMESTAMP') as $row) {
-            $add((string) $row['title'] . ' — dokumentasi', 'Berita dan kegiatan PFP', (string) $row['caption'], '', (string) $row['category']);
+            $title = trim((string) ($row['title'] ?? '')) ?: 'Berita PFP';
+            $add($title . ' — dokumentasi', 'Berita dan kegiatan PFP', $lines([
+                $row['caption'] ?? '', $row['caption_en'] ?? '', $row['title_en'] ?? '',
+            ]), '', (string) ($row['category'] ?? ''));
         }
 
         foreach ($this->publicPageEntries() as $page) {
@@ -803,15 +839,44 @@ final class AssistantKnowledgeBase
             return [];
         }
         $columns = $this->columnsFor($pdo, $table);
-        if ($columns === [] || !isset($columns['caption'])) {
+        if ($columns === [] || (!isset($columns['caption']) && !isset($columns['caption_en']))) {
             return [];
         }
 
-        $sql = match ($table) {
-            'about_gallery_photos' => 'SELECT caption, NULL AS title, NULL AS category FROM about_gallery_photos WHERE ' . $publishedFilter . ' AND caption <> \'\' ORDER BY sort_order, id',
-            'program_photos' => 'SELECT program_photos.caption, programs.title, \'PROGRAM\' AS category FROM program_photos JOIN programs ON programs.id = program_photos.program_id WHERE ' . $publishedFilter . ' AND program_photos.caption IS NOT NULL AND program_photos.caption <> \'\' ORDER BY program_photos.sort_order, program_photos.id',
-            default => 'SELECT post_photos.caption, posts.title, posts.category FROM post_photos JOIN posts ON posts.id = post_photos.post_id WHERE ' . $publishedFilter . ' AND post_photos.caption IS NOT NULL AND post_photos.caption <> \'\' ORDER BY post_photos.sort_order, post_photos.id',
-        };
+        $caption = isset($columns['caption']) ? $table . '.caption' : 'NULL';
+        $captionEn = isset($columns['caption_en']) ? $table . '.caption_en' : 'NULL';
+        $captionFilter = [];
+        if (isset($columns['caption'])) {
+            $captionFilter[] = $table . '.caption IS NOT NULL AND ' . $table . '.caption <> \'\'';
+        }
+        if (isset($columns['caption_en'])) {
+            $captionFilter[] = $table . '.caption_en IS NOT NULL AND ' . $table . '.caption_en <> \'\'';
+        }
+        $hasCaption = '(' . implode(' OR ', $captionFilter) . ')';
+        $selectCaptions = $caption . ' AS caption, ' . $captionEn . ' AS caption_en';
+
+        if ($table === 'about_gallery_photos') {
+            $sql = 'SELECT ' . $selectCaptions . ', NULL AS title, NULL AS title_en, NULL AS category '
+                . 'FROM about_gallery_photos WHERE ' . $publishedFilter . ' AND ' . $hasCaption
+                . ' ORDER BY sort_order, id';
+        } elseif ($table === 'program_photos') {
+            $parentColumns = $this->columnsFor($pdo, 'programs');
+            $title = isset($parentColumns['title']) ? 'programs.title' : 'NULL';
+            $titleEn = isset($parentColumns['title_en']) ? 'programs.title_en' : 'NULL';
+            $sql = 'SELECT ' . $selectCaptions . ', ' . $title . ' AS title, ' . $titleEn . ' AS title_en, \'PROGRAM\' AS category '
+                . 'FROM program_photos JOIN programs ON programs.id = program_photos.program_id '
+                . 'WHERE ' . $publishedFilter . ' AND ' . $hasCaption
+                . ' ORDER BY program_photos.sort_order, program_photos.id';
+        } else {
+            $parentColumns = $this->columnsFor($pdo, 'posts');
+            $title = isset($parentColumns['title']) ? 'posts.title' : 'NULL';
+            $titleEn = isset($parentColumns['title_en']) ? 'posts.title_en' : 'NULL';
+            $category = isset($parentColumns['category']) ? 'posts.category' : 'NULL';
+            $sql = 'SELECT ' . $selectCaptions . ', ' . $title . ' AS title, ' . $titleEn . ' AS title_en, ' . $category . ' AS category '
+                . 'FROM post_photos JOIN posts ON posts.id = post_photos.post_id '
+                . 'WHERE ' . $publishedFilter . ' AND ' . $hasCaption
+                . ' ORDER BY post_photos.sort_order, post_photos.id';
+        }
 
         try {
             return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);

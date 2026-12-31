@@ -36,6 +36,9 @@ File di `database/migrations/` adalah riwayat internal untuk `bin/migrate.php`. 
 | `0018_create_partners.sql` | Tabel dan seed nama/logo mitra, termasuk draf mitra tanpa logo | Logo Mitra |
 | `0020_add_batch_registration_details.sql` | Detail pendaftaran dan deadline untuk setiap batch magang/relawan | Asisten AI dan Bergabung |
 | `0021_create_donations.sql` | Catatan nominal dan status transaksi donasi Midtrans tanpa data identitas donatur | Donasi |
+| `0023_add_bilingual_content_fields.sql` | Kolom `*_en` opsional untuk konten utama berbahasa Inggris | Program, Berita, Tentang Kami, FAQ, Galeri, Tim, Batch |
+
+Kolom `*_en` bersifat `NULL`: Admin mengisi versi Inggris per konten, dan bila kosong halaman publik berbahasa Inggris memakai teks Indonesia beserta kamus `app/Lang/en.php` sebagai fallback. Kolom Inggris hanya tersedia untuk konten utama, yaitu `about_content` (`story_en`, `vision_en`, `mission_en`), `about_gallery_photos.caption_en`, `batches.registration_details_en`, `team_members` (`role_en`, `bio_en`, `long_bio_en`), `programs` (`category_label_en`, `title_en`, `summary_en`, `tagline_en`, `body_en`, `activities_en`), `program_photos.caption_en`, `posts` (`title_en`, `excerpt_en`, `content_en`), `post_photos.caption_en`, dan `faqs` (`question_en`, `answer_en`). Tabel `partners` serta kolom pendukung seperti `partners`, `info_rows`, `stat1_label`, `stat2_label`, `meta_label`, `university`, dan `batches.name` tidak memiliki kolom Inggris.
 
 ## 3. Tabel infrastruktur migrasi
 
@@ -88,8 +91,11 @@ CREATE TABLE rate_limits (
 CREATE TABLE about_content (
   id         TINYINT UNSIGNED NOT NULL DEFAULT 1,
   story      MEDIUMTEXT NOT NULL,
+  story_en   MEDIUMTEXT NULL,
   vision     TEXT NOT NULL,
+  vision_en  TEXT NULL,
   mission    TEXT NOT NULL,
+  mission_en TEXT NULL,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   CONSTRAINT chk_about_content_single CHECK (id = 1)
@@ -107,6 +113,7 @@ CREATE TABLE about_gallery_photos (
   id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
   image_source VARCHAR(500) NOT NULL,
   caption      VARCHAR(160) NOT NULL DEFAULT '',
+  caption_en   VARCHAR(160) NULL,
   image_width  SMALLINT UNSIGNED NOT NULL DEFAULT 4,
   image_height SMALLINT UNSIGNED NOT NULL DEFAULT 3,
   sort_order   INT NOT NULL DEFAULT 0,
@@ -169,6 +176,7 @@ CREATE TABLE batches (
   name       VARCHAR(60) NOT NULL,
   google_form_url VARCHAR(500) NULL,
   registration_details TEXT NULL,
+  registration_details_en TEXT NULL,
   deadline_at DATE NULL,
   is_open    TINYINT(1) NOT NULL DEFAULT 0,
   opened_at  DATETIME NULL,
@@ -188,9 +196,12 @@ CREATE TABLE team_members (
   batch_id     INT UNSIGNED NULL,
   name         VARCHAR(100) NOT NULL,
   role         VARCHAR(120) NOT NULL,
+  role_en      VARCHAR(120) NULL,
   university   VARCHAR(120) NULL,
   bio          VARCHAR(400) NULL,
+  bio_en       VARCHAR(400) NULL,
   long_bio     TEXT NULL,
+  long_bio_en  TEXT NULL,
   photo_path   VARCHAR(255) NULL,
   home_photo_path VARCHAR(255) NULL,
   is_founder   TINYINT(1) NOT NULL DEFAULT 0,
@@ -222,11 +233,17 @@ CREATE TABLE programs (
   id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
   slug           VARCHAR(160) NOT NULL,
   category_label VARCHAR(40) NOT NULL,
+  category_label_en VARCHAR(40) NULL,
   title          VARCHAR(160) NOT NULL,
+  title_en       VARCHAR(160) NULL,
   summary        VARCHAR(400) NOT NULL,
+  summary_en     VARCHAR(400) NULL,
   tagline        VARCHAR(220) NOT NULL,
+  tagline_en     VARCHAR(220) NULL,
   body           MEDIUMTEXT NOT NULL,
+  body_en        MEDIUMTEXT NULL,
   activities     TEXT NULL,
+  activities_en  TEXT NULL,
   partners       TEXT NULL,
   info_rows      JSON NULL,
   stat1_value    VARCHAR(20) NULL,
@@ -250,6 +267,7 @@ CREATE TABLE program_photos (
   program_id INT UNSIGNED NOT NULL,
   file_path  VARCHAR(255) NOT NULL,
   caption    VARCHAR(160) NULL,
+  caption_en VARCHAR(160) NULL,
   sort_order INT NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -282,8 +300,11 @@ CREATE TABLE posts (
   slug         VARCHAR(190) NOT NULL,
   category     ENUM('ACTIVITY','UPDATE','MEDIA','AWARD') NOT NULL,
   title        VARCHAR(190) NOT NULL,
+  title_en     VARCHAR(190) NULL,
   excerpt      VARCHAR(300) NOT NULL,
+  excerpt_en   VARCHAR(300) NULL,
   content      MEDIUMTEXT NOT NULL,
+  content_en   MEDIUMTEXT NULL,
   cover_image  VARCHAR(255) NULL,
   author_name  VARCHAR(100) NOT NULL DEFAULT 'Tim Papua Future Project',
   meta_label   VARCHAR(120) NULL,
@@ -304,6 +325,7 @@ CREATE TABLE post_photos (
   post_id    INT UNSIGNED NOT NULL,
   file_path  VARCHAR(255) NOT NULL,
   caption    VARCHAR(160) NULL,
+  caption_en VARCHAR(160) NULL,
   sort_order INT NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -335,7 +357,9 @@ Catatan kolom `posts`:
 CREATE TABLE faqs (
   id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
   question     VARCHAR(300) NOT NULL,
+  question_en  VARCHAR(300) NULL,
   answer       TEXT NOT NULL,
+  answer_en    TEXT NULL,
   sort_order   INT NOT NULL DEFAULT 0,
   is_published TINYINT(1) NOT NULL DEFAULT 1,
   created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
